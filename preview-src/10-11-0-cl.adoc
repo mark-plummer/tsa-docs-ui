@@ -1,0 +1,143 @@
+= 10.11.0.cl release notes
+:page-last_updated: 6/30/2025
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.11.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in July 2025.
+
+== ThoughtSpot Cloud 10.11.0.cl
+
+[#10-11-0-cl-business-user]
+=== For the Business User
+
+// Naomi. jira: SCAL-248151. docs jira: SCAL-259931
+// PM: Aaghran
+[#why-questions]
+Why questions in Spotter [.badge.badge-early-access-relnotes]#Early Access#::
+When you want to investigate further on a chart in Spotter, you can now ask direct questions like, "Why did my sales drop last month?" or "Why did sales drop in Q2?" Spotter identifies the key attributes and leverages the change analysis engine to provide a clear, natural language summary identifying the key drivers, supported by detailed visualizations. To enable this feature, contact your administrator.
++
+For more information, see xref:spotter-why.adoc[] and xref:spotter-enable.adoc[].
+
+////
+// Naomi. jira: SCAL-243498. docs jira: SCAL-264117
+// PM: Alok
+Expand charts in Spotter::
+You can now click the expand button in the top right corner of a Spotter Answer to see the chart or table in full screen. For more information, see xref:spotter-getting-started.adoc#expand[Getting started with Spotter].
+////
+
+// Mary. jira: SCAL-243283. docs jira: SCAL-263798
+// PM: Dilip Pitchika
+[#liveboard-styling]
+Liveboard styling and grouping [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot introduces new styling and grouping options for Liveboards. Styles can be applied to a Liveboard, a tile, or a group of tiles to improve readability, differentiate specific content, or apply organizational branding guidelines.
+To enable this feature, contact {support-url}.
++
+For more information, see xref:liveboard-grouping-styling.adoc[Liveboard grouping and Liveboard styling].
+
+// Mary. jira: SCAL-255323. docs jira: SCAL-262980
+// PM: Reshma
+[#style-customization]
+Style customization for Orgs [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces new style customization capabilities for Orgs. If your organization uses multi-tenancy with Orgs, you can apply global style customizations on the *All Orgs* tab in *Admin settings* and this applies to all Orgs. An Org administrator can set style customizations for individual Orgs which will override the global settings.
++
+For more information, see xref:style-customization.adoc[Style customization].
+
+// Mark. jira: SCAL-239787. docs jira: SCAL-261671
+// PM: Manan. add gif.
+
+[#filtering-a]
+Filtering a Liveboard for users with limited access to its Worksheets or Models [.badge.badge-early-access-relnotes]#Early Access#::
+When viewing a Liveboard, you can now do the following:
++
+--
+* Filter columns from a Worksheet or Model you have access to.
+* See parameters and filters from a Worksheet or Model that you don't have access to, but you can't re-order them.
+* Select a hidden column used as a filter from a Worksheet or Model. It only shows the selected values, and you can't change them.
+--
++
+When editing a Liveboard, you can now do the following:
++
+--
+* Add, edit, and remove filters and parameters from a Worksheet or Model you have access to. You can't link filters to a Worksheet or Model that you don’t have access to.
+--
++
+For more information, see
+xref:liveboard-filters.adoc[Liveboard filters].
+
+// Mary. jira: SCAL-230770. docs jira: SCAL-258785.
+// PM: Dilip Pitchika
+[#show-only]
+Show only relevant filters and parameters on Liveboards [.badge.badge-ga-relnotes]#GA#::
+This feature is now on by default and available to all users. Filters and parameters that are not relevant to a tab are hidden by default when you open and view a Liveboard. You can choose to view all filters and parameters, including those that are not relevant to the tab, so that you can quickly create a new View or download the Liveboard without needing to switch tabs and apply filters individually.
++
+For more information, see
+xref:liveboard-filters.adoc[Apply filters to specific visualizations or tabs].
+
+// Rani. jira: SCAL-136817. docs jira: SCAL-256725
+// PM: Rahul PJP.
+[#add-kpi]
+Add KPI to the watchlist from Liveboards and Answers [.badge.badge-ga-relnotes]#GA#::
+You can now add KPIs to your watchlist directly from the Liveboards or Answers page. Click the More menu icon in the upper-right corner of any Liveboard KPI or saved Answer, then select *Add to watchlist*. This allows you to track important KPIs without leaving the page you’re viewing.
+
+
+// Mary. jira: SCAL-252924, SCAL-251870,SCAL-241698. docs jira: SCAL-259925
+// PM: Rahul PJP
+[#kpi-monitor]
+KPI monitor alerts in Slack [.badge.badge-early-access-relnotes]#Early Access#::
+Monitor alerts can send alert triggers directly to Slack to ensure better visibility and immediate action within your workflows. You can set up notifications to send to Slack when you create an alert.
+To enable this feature, contact your administrator.
++
+For more information, see xref:monitor.adoc#slack[KPI monitor alerts in Slack Early Access].
+
+
+
+[#10-11-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. jira: SCAL-248197. docs jira: SCAL-260111
+// PM: Damian. edit image down, close measures and attributes.
+[#copy-formulas]
+Copy formulas and parameters in Search data [.badge.badge-ga-relnotes]#GA#::
+You can now easily copy formulas and parameters in Search data. The copied object opens a pop-up window so you can easily edit and save as a new object.
++
+For more information, see xref:formula-add.adoc#copy-formula[Copy a formula] and xref:parameters-create.adoc#copy-parameter[Copy a parameter].
+
+// Mary. jira: SCAL-230636. docs jira: SCAL-238563
+// PM: Arpit
+[#reorder-parameters]
+Reorder parameters in Liveboards and Answers [.badge.badge-ga-relnotes]#GA#::
+This feature is now enabled by default and available to all users. You can now edit a Liveboard or Answer to reorder the parameters along with filters and save your changes. The new order is reflected when anyone opens the Liveboard or Answer.
++
+For more information, see xref:parameters-use.adoc#reorder-parameters[Reorder parameters in Liveboards and Answers].
+
+[#10-11-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Rani. jira: SCAL-224360. docs jira: SCAL-252796, SCAL-260476
+// PM: Shreyash Sharma, Robert Davis
+[#ai-and]
+AI and BI System Liveboard [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces a new System Liveboard providing comprehensive visibility into query usage, user adoption, object usage, and query performance across your organization. You must have admin privileges to view this Liveboard. For more information, see xref:ai-bi-stats.adoc[AI and BI System Liveboard].
+
+// Naomi. jira: SCAL-246258. docs jira: SCAL-260476
+// PM: Robert Davis, Shreyash Sharma.
+[#analyst-studio]
+Analyst Studio query tagging [.badge.badge-ga-relnotes]#GA#::
+Analyst Studio queries now appear within the AI and BI System Liveboard, allowing you to easily track your consumption of queries and data set refreshes.
+
+// Naomi. jira: SCAL-214783. docs jira: SCAL-264368.
+// PM: Prayansh
+[#federated-data]
+Federated data source for Amazon Athena [.badge.badge-ga-relnotes]#GA#::
+We now support link:https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html[query federation,window=_blank] for Amazon Athena.
+
+
+// [#10-11-0-cl-it-ops]
+// === For the IT/Ops Engineer
+
+[#10-11-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

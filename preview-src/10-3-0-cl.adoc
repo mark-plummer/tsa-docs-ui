@@ -1,0 +1,135 @@
+= 10.3.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.3.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in October 2024.
+
+== ThoughtSpot Cloud 10.3.0.cl
+
+[#10-3-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. jira: SCAL-211323. docs jira: SCAL-225087
+[#analyst-studio]
+Analyst Studio [.badge.badge-beta-relnotes]#Beta#:: ThoughtSpot introduces Analyst Studio, where you can write SQL queries to create reusable Datasets. You can set schedules to refresh Datasets, or publish them to the Data workspace, where you can join multiple Datasets to query as a whole.
++
+For more information, see
+xref:analyst-studio-getting-started.adoc[Analyst Studio].
+
+// Mary. jira: SCAL-160492. docs jira: SCAL-223961
+// PM: Arpit.
+[#liveboard-schedule]
+Liveboard schedule available to all users [.badge.badge-early-access-relnotes]#Early Access#::
+
+ThoughtSpot introduces access to Liveboard schedules on the home page. Users can now see all Liveboard schedules that they are subscribed to in a new section on the home page. From this page, you can edit Liveboard schedules that you created. Administrators can edit the Liveboard schedule for all schedules from this page.
++
+For more information, see xref:thoughtspot-homepage.adoc[New home page and persona-based navigation].
+
+
+
+[#10-3-0-cl-business-user]
+=== For the Business User
+
+// Naomi. jira: SCAL-210305. docs jira: SCAL-221925
+[#natural-language]
+Natural language search and object search [.badge.badge-ga-relnotes]#GA#:: Natural language search and object search are now separated. To search for an AI-generated answer using natural language, enter your question in the search bar marked *Ask a business question in natural language*  on the home page. To search for related Answers and Liveboards, enter your question in the search bar marked *Find existing Answers and Liveboards* in the top navigation bar.
++
+For information on the changes in ThoughtSpot Embedded, see https://developers.thoughtspot.com/docs/full-app-customize#_search_experience[Search experience^] in the ThoughtSpot developer documentation.
++
+For any questions or concerns, contact {support-url}.
+
+////
+// Naomi. jira: SCAL-212737. docs jira: SCAL-226578
+Compact Liveboard header [.badge.badge-early-access-relnotes]#Early Access#:: We have streamlined the design of Liveboard headers to ensure maximum visibility of Liveboard visualizations no matter the size of the screen. To enable this feature, contact your administrator.
+////
+
+// Naomi. docs jira: SCAL-220633.
+[#portuguese-keywords]
+Portuguese (Brazil) keywords [.badge.badge-ga-relnotes]#GA#::
+We have updated the Portuguese date keyword synonyms. For more information, see
+xref:keywords-pt-BR.adoc[Português (Brasil) Keyword reference].
+
+// Naomi. docs jira: SCAL-220682
+[#keywords-known]
+Keywords known issue:: When entering keywords in the search bar, you may see different keywords reflected in the filter chips of the resulting chart (for example, `última hora` and `último 1 hora`). Accuracy of the search result is not affected.
+
+// Mary. jira: SCAL-199338. docs jira: SCAL-224679
+[#create-alert]
+Create an alert from the Watchlist on the home page [.badge.badge-early-access-relnotes]#Early Access#:: You can now create alerts directly from the *Watchlist* on the home page.
++
+For more information, see xref:thoughtspot-one-homepage.adoc[Home page] and xref:monitor.adoc[Monitor Key Performance Indicators in your data].
+[#manage-tags]
+Manage tags for Answers and Liveboards [.badge.badge-ga-relnotes]#GA#::
+You can now manage all your Answer and Liveboard tags from one convenient window. Just click the *Manage tags* button at the top of your list of Liveboards or Answers, then create, edit, and delete tags. To delete and edit tags you must have administrator privileges or the *can manage tags* role if RBAC is enabled. For more information, see
+xref:tags.adoc[Use tags to organize].
+
+[#10-3-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. jira: SCAL-207602. docs jira: SCAL-219033
+[#categorization-connections]
+Categorization for Connections [.badge.badge-early-access-relnotes]#Early Access#:: You can now choose to sort Connections by type rather than order added to ThoughtSpot. To enable this feature, contact your administrator. For more information, see
+xref:connectors-categorization.adoc[Categorizing Connections].
+
+// Naomi. jira: SCAL-212191. docs jira: SCAL-227574
+[#sage-coach]
+Sage Coach enhancements [.badge.badge-ga-relnotes]#GA#::
+Filters improvement:::
+Filters for Worksheets, feedback providers, and editors have been refined to display only relevant values when managing feedback. For example, only Worksheets with existing feedback entries will appear in the filter options, rather than showing all Worksheets in the system.
+This enhancement improves the filtering process, making it more efficient and user-friendly.
+
+// Mary. jira: SCAL-210151.
+[#monitor-rls]
+Monitor the application of row-level security [.badge.badge-ga-relnotes]#GA#::
+
+You can now track whether or not row-level security is applied to queries. Risk and compliance analysts can track the volume of queries with row-level security applied versus those without. A row-level security tag is included in the sql query. This provides the ability to determine the number of queries that have included row-level security via the underlying database.
++
+Each query log contains a comment as follows:
++
+----
+isRLSApplied: true/false.
+----
+
+
+// Mary. jira: SCAL-212742. docs jira: SCAL-223959
+[#allow-only]
+Allow only ThoughtSpot users and groups to be added to schedules [.badge.badge-ga-relnotes]#GA#::
+
+ThoughtSpot schedules can be configured to prevent new and existing schedules from being sent to external emails. To enable this feature, contact {support-url}.
++
+For more information, see xref:liveboard-schedule.adoc[Schedule a Liveboard job]
+
+
+[#10-3-0-cl-it-ops]
+=== For the IT/Ops Engineer
+[#option-set-nav]
+Option to set new navigation and home page experience as default [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark. jira: SCAL-223658. docs jira: SCAL-226711
+// PM: Mohil
+Administrators now have the ability to set the new navigation and home page experience as the default UI for all users of the cluster, if it is enabled for the cluster. To enable this feature, go to the *Admin > Early access features* page and enable _New Experience (Default UI)_. For more information, see
+xref:early-access-enable.adoc[Enable Early Access features].
+
+// Mary. JIRA: SCAL-202402. docs JIRA: SCAL-212285
+[#org-specific]
+Org-specific URLs [.badge.badge-early-access-relnotes]#Early Access#::
+
+ThoughtSpot introduces Org-specific URLs. URLs in emails now include Org context so that users are taken directly to the correct Liveboard in the correct Org even if they belong to multiple Orgs.
+You can also move between different browser tabs that point to different Orgs.
+
+// Mary. JIRA: SCAL-197810. docs JIRA: SCAL-216615
+[#local-auth]
+Local authentication support with IAMv2 [.badge.badge-early-access-relnotes]#Early Access#::
+
+ThoughtSpot allows customers to enable or disable local authentication at the Org and cluster levels. To enable local authentication at the cluster level, administrators require the *Can manage authentication* privilege. To enable local authentication at the Org level, contact {support-url}.
++
+NOTE: Org level settings override cluster level settings.
++
+For more information, see xref:authentication-local.adoc[Managing local authentication].
+
+[#10-3-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

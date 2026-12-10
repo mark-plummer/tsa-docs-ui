@@ -1,0 +1,438 @@
+= 26.5.0.cl release notes
+:experimental:
+:page-last_updated: May 12, 2026
+:linkattrs:
+:page-aliases:
+:description: These release notes include information about new and enhanced features.
+:jira: SCAL-277691, SCAL-305410
+
+++++
+<style>
+h2#_new_navigation_and_homepage_coming_soon {
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    margin-top: -.6rem !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    padding: .4rem 1rem .1rem !important;
+    border-bottom: 0px solid #e1e1e1;
+}
+
+h2#_new_navigation_and_homepage_coming_soon::after {
+    content: " " !important;
+    display: block !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    height: 1px !important;
+    margin-top: 0px !important;
+}
+
+h4#_highlights_of_the_new_navigation_and_homepage.discrete {
+    color: #444 !important;
+    font-weight: 500 !important;
+    font-family: Optimo-Plain, sans-serif !important;
+    -ms-hyphens: none !important;
+    hyphens: none !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    margin: 1rem 0 0 !important;
+}
+
+.doc-snippet h3 {
+    color: #444;
+    font-weight: 500;
+    font-family: Optimo-Plain, sans-serif;
+    -ms-hyphens: none;
+    hyphens: none;
+    line-height: 1.3;
+    margin: 1rem 0 0;
+}
+
+.doc-snippet .sidebarblock {
+    position: relative !important;
+    /* background-color: #e1e1e1 !important; */
+    background-color: #fef19f !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.7rem !important;
+}
+
+.doc-snippet .sidebarblock::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    left: -2px !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+}
+
+.doc-snippet .sidebarblock>.content>.title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: -.3em;
+    text-align: left;
+}
+
+.doc-snippet .sidebarblock>.content>.title:not(.discrete)::after {
+    content: " ";
+    display: block;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9));
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%);
+    height: 1px;
+    margin-top: 0px;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-home .admonitionblock td.icon {
+    padding-left: .1rem;
+    margin-top: 0 !important;
+}
+
+.doc-home .admonitionblock {
+    margin-top: 1rem;
+}
+
+.doc .admonitionblock > table {
+    background-color: #fff3e2 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    border-left: 0 !important;
+    height: 52px !important;
+    width: 90% !important;
+    display: table !important;
+}
+
+.doc-home .admonitionblock > table > tbody,
+.doc-home .admonitionblock > table > tbody > tr > td {
+    padding-left: 2px !important;
+    /* display: block !important; */
+}
+
+.doc-home .admonitionblock>table>tbody>tr {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-snippet i.fac {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 5px;
+}
+
+i.fa.icon-announce {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 50px;
+}
+
+.doc-snippet .admonitionblock td.icon-announce i::before {
+    background: no-repeat;
+    content: "";
+    margin-top: -10px;
+    margin-left: 10px;
+    margin-right: -3px;
+    display: block;
+    height: 18px;
+    width: 18px;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+
+.doc-home .admonitionblock.announce td.content::before, .doc-snippet .admonitionblock.announce td.content::before, .doc .admonitionblock.announce td.content::before {
+    color: #00aeef;
+}
+
+.doc-snippet .admonitionblock td.content::before {
+    font-weight: 500;
+    content: "" !important;
+}
+
+.doc-snippet .admonitionblock td.content>:first-child {
+    margin-top: 1px;
+}
+
+.doc-home .admonitionblock td.icon i::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    vertical-align: middle !important;
+    padding-left: 25px !important;
+}
+
+i.fa.icon-announce::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    /* background: no-repeat; */
+    content: "";
+    margin-top: -19px !important;
+    margin-left: 10px !important;
+    margin-right: -3px !important;
+    display: block;
+    height: 29px !important;
+    width: 33px !important;
+}
+
+.doc .admonitionblock>announce-table>tbody>tr>td {
+    padding-left: 2px;
+}
+
+.doc-snippet table.wide_table, td, th {
+    border: none !important;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+</style>
+++++
+ifdef::preview-docs[]
+++++
+<div class="admonitionblock announce">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-announce" title="Announce"></i>
+</td>
+<td class="content">
+<h2 id="_new_navigation_and_homepage_coming_soon"><a class="anchor" href="#_new_navigation_and_homepage_coming_soon"></a>26.5.0.cl preview documentation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These release notes include draft information about the new and updated features in the 26.5.0.cl release.</p><br>
+<p>Each time information is added or updated we will <mark>highlight</mark> it below.</p><br><p>As new or updated feature articles are added, we will add links to them in the corresponding sections describing them.</p>
+</tr>
+</tbody></table>
+</div>
+++++
+endif::[]
+
+
+These new and enhanced features of ThoughtSpot Cloud were released in May 2026.
+
+== ThoughtSpot Cloud 26.5.0.cl
+
+[#26-5-0-cl-business-user]
+
+.ThoughtSpot Sage removal in 26.6.0.cl
+[.announce-box-narrow]
+--
+ThoughtSpot Sage is deprecated and has reached end-of-life. It will be removed from ThoughtSpot in the 26.6.0.cl release.
+
+When 26.6.0.cl is released, all clusters currently on Sage will be automatically upgraded to Spotter 2. Your AI usage preferences — including whether AI answer generation is enabled or disabled will be retained as part of the migration. We recommend all administrators migrate to Spotter as soon as possible.
+
+For customers using the ThoughtSpot Embed SDK, ensure your SDK is updated to the latest version before upgrading to 26.6.0.cl. Refer to xref:deprecation.adoc[Deprecated and removed features] for details.
+--
+
+[#26-5-0-cl-business-user]
+=== For the Business User
+[#spotterviz]
+SpotterViz [.badge.badge-early-access-relnotes]#Early Access#::
+// Naomi. jira: SCAL-287205. docs jira: SCAL-297930.
+// PM: Rahul PJP.
+ThoughtSpot can now automatically create Liveboards based on your prompts, populating them with relevant visualizations and KPIs. In response to your prompt, ThoughtSpot evaluates available data sources, creates visualizations, and lays out the information for you. After creating a Liveboard, you can enter more prompts in SpotterViz at any time to revise and refine it. To enable this feature, contact your administrator. For more information, see xref:spotter-viz.adoc[].
+[#about-your]
+About your cluster [.badge.badge-ga-relnotes]#GA#::
+The new *About* menu item in the *Help* menu is now generally available (GA). This feature allows you to see the *Cluster ID*, *Version*, and *Cluster Timezone* for your cluster.
+// Mary. jira: SCAL-296801. docs jira: SCAL-296802
+// PM: Rudram Piplad.
+[#edit-an]
+Edit an Answer in a Liveboard [.badge.badge-ga-relnotes]#GA#::
+Editing an Answer in a Liveboard is now generally available (GA). This feature adds an *Edit* button to the Answer toolbar in a Liveboard in edit mode. Click *Edit* image:edit-answer-float.png[Edit Answer from LB] to open the *Edit Answer* page, where you can modify columns, filters, and formulas. You can save or cancel changes without leaving the Liveboard.
++
+For more information, see xref:liveboard-layout-edit.adoc#answer-edit[Edit an Answer from your Liveboard].
+// Mary. jira: SCAL-299794. docs jira: SCAL-299795
+// PM: Dilip.
+[#kpi-chart]
+KPI chart settings [.badge.badge-ga-relnotes]#GA#::
+// Naomi – jira: SCAL-301560. docs jira: SCAL-301561
+// PM: Anshul Mehta. make a video showing all of it.
+ThoughtSpot introduces more granular controls for KPI charts. You can now:
++
+--
+* Set different colors for anomalies, indicating whether they are above or below the expected value.
+* Choose to display null data as 'zero' or 'no data found'.
+--
++
+For more information, see
+xref:chart-kpi.adoc#advanced[Advanced KPI display options].
+[#collections]
+Collections [.badge.badge-ga-relnotes]#GA#::
+
+Collections are now generally available (GA). Collections in ThoughtSpot are organizational containers that can group and manage different ThoughtSpot objects into nested hierarchies similar to folders on a computer.
+These objects can be Liveboards, Answers, data models, tables, and even other Collections. Collections help with content organization, curated and structured content sharing and collaboration. Additionally, you can assign different levels of access permissions for users you share your Collections with. For more information, see: xref:collections.adoc[Collections in ThoughtSpot].
+
+// Rani – jira: SCAL-290657, docs jira: SCAL-290660
+// PM: Sidharth
+[#tml-support]
+TML support for Collections [.badge.badge-ga-relnotes]#GA#::
+You can now use ThoughtSpot Modeling Language (TML) to export Collections along with their hierarchy. Additionally, you can import Collections into new environments while retaining their complete folder structure.
++
+For more information, see xref:tml-collections.adoc[TML for Collections].
+// Rani. jira: SCAL-289617. docs jira: SCAL-289618
+// PM: Sidharth
+[#customizable-home]
+Customizable home page announcement [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces the option to add a custom note tile to the home page where administrators can communicate important information, such as scheduled maintenance or new features to their users. This feature is generally available (GA).
++
+For more information, see xref:custom-announcement-banners.adoc#homepage-announcement[Custom home page announcement].
+// Mary. jira: SCAL-286342. docs jira: SCAL-286343
+// PM: Rudram Piplad.
+
+
+[#26-5-0-cl-analyst]
+=== For the Analyst
+[#continuous-liveboard]
+Continuous Liveboard PDF experience [.badge.badge-beta]#Beta#::
+This feature eliminates page breaks and preserves the layout of the original Liveboard, ensuring the exported PDF remains true to the on-screen experience. To enable this feature, contact {support-url}.
++
+For more information, see xref:liveboard-download.adoc[Download a Liveboard].
+// Mary. jira: SCAL-236224. docs jira: SCAL-301910
+// PM: Siddhant.
+[#send-now]
+Send now option in scheduling [.badge.badge-early-access-relnotes]#Early Access#::
+You can now send Liveboard schedule emails immediately. Unlike recurring schedules, you can now trigger immediate delivery for a one-time email or send an existing schedule instantly without altering its cadence.
++
+For more information, see xref:liveboard-schedule.adoc#scheduling_a_liveboard[Scheduling a Liveboard].
+// Rani. jira: SCAL-248908. docs jira: SCAL-301646.
+// PM: Siddhant. re-style image to use red box.
+[#model-sharing]
+Model sharing enhancement [.badge.badge-early-access-relnotes]#Early Access#::
+The Model sharing experience enhancement is now in Early Access. ThoughtSpot introduces an improved sharing experience. When you share a Model with *Edit* access, it now automatically includes *View* access to all referenced tables and Views. This prevents you from encountering any potential access errors. To enable this feature, contact your administrator. For more information, see xref:share-models.adoc[Share Models].
+
+[#26-5-0-cl-data-engineer]
+=== For the Data Engineer
+[#spotter-memory]
+Spotter memory [.badge.badge-early-access-relnotes]#Early Access#::
+// Naomi. jira: SCAL-289466, SCAL-290782. docs jira: SCAL-300551, SCAL-289467, SCAL-303800
+// PM: Anant. lay out process, add video.
+Spotter can now build its own memory to improve answer quality over time. Memory can be generated in two ways:
+[#learn-from-conversations]
+Learn from conversations::: If you have coaching access, anything you ask Spotter to remember is saved as a rule and applied to future sessions. For example, telling Spotter that "active users" means users with at least three sessions. For more information, see
+xref:spotter-conversation-learn.adoc[Learn from conversations].
+[#learn-from-liveboard]
+Learn from Liveboard::: Generate memory from your trusted Liveboards, capturing the business rules and query patterns behind your visualizations. For more information, see
+xref:spotter-liveboard-learn.adoc[Learn from a Liveboard].
++
+For more information, see xref:spotter-memory.adoc[]. Note that memory is only supported for Spotter 3. To enable this feature, contact your administrator.
+
+// Naomi. docs jira: SCAL-310769
+[#spotter-web]
+Spotter web search connector [.badge.badge-ga-relnotes]#GA#:: The web search connector for Spotter is now a default connector, and available to all ThoughtSpot customers. The Web Search connector enables ThoughtSpot users to augment analytics workflows with real-time web search results. This allows users to bring live, external context to inform analysis in Spotter. For more information, see xref:spotter-connectors.adoc[].
+[#snowflake-driver]
+Snowflake driver update [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-296362. docs jira: SCAL-296363
+// PM: Prayansh.
+We have updated the Snowflake driver version to 4.0.1. For more information, see xref:connections-driver-reference.adoc[].
+[#column-property]
+Column property sync [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark. jira: SCAL-221340. docs jira: SCAL-300476
+// PM: Akshat Shah add image or gif.
+Column property sync is now Early Access. ThoughtSpot allows you to keep parts of a Model in sync with the underlying tables in the cloud data warehouse (CDW). Previously, as tables from the CDW were updated with new information from the CDW, it would cause the link for some column properties from the table to the Model to break. If there were multiple Models on the same table, for changes like renaming a column or updating a description, you would have to go into each Model and update the values individually. To enable this feature, contact your administrator. For more information, see
+xref:model-column-property-sync.adoc[Model column property sync].
+[#login-activity]
+Login Activity Tracking [.badge.badge-ga-relnotes]#GA#::
+// Rani. jira: SCAL-291576. docs jira: SCAL-291577
+// PM: Shreyash.
+ThoughtSpot now has a new data model, *Login Activity Tracking*, to capture login activity of users for a ThoughtSpot instance.
+Administrators can leverage this data model to build custom monitoring Liveboards, providing visibility into login timestamps, success rates, and additional session details.
+For more information, see xref:system-model.adoc[System Models, tables, and views].
+[#group-privilege]
+Group privilege for TS:AI and BI stats data model [.badge.badge-ga-relnotes]#GA#::
+// Rani. jira: SCAL-291576. docs jira: SCAL-291577
+// PM: Shreyash.
+*TS:AI and BI stats* now includes privilege information for each group, giving administrators a single place to review what each group is permitted to do in ThoughtSpot. For more information, see xref:data-workspace.adoc#aibistats[AI and BI Stats].
+
+[#snowflake-semantic]
+Snowflake Semantic Views integration [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces Snowflake Semantic Views integration. This allows you to import external semantic model definitions from Snowflake Semantic Views that are then converted into fully functional, native ThoughtSpot Models. This eliminates the need to manually recreate Models and ensures consistency. To enable this feature, contact your administrator.
++
+For more information, see xref:snowflake-semantic-integration.adoc[Integrate with Snowflake Semantic Views].
+
+[#dbt-metricflow]
+dbt MetricFlow integration [.badge.badge-early-access-relnotes]#Early Access#::
+// Mary. jira: SCAL-295065. docs jira: SCAL-295066
+// PM: Prayansh
+ThoughtSpot introduces support for ratio metrics in dbt MetricFlow that allow you to import semantic definitions like formulas, measures, dimensions, and metrics from dbt. This eliminates the need to maintain separate models in dbt and ThoughtSpot.
++
+For more information, see xref:dbt-integration.adoc[Integrate with dbt MetricFlow].
+[#row-level]
+Row-level security support in explore workflow filters [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira: SCAL-295659. docs jira: SCAL-295803
+// PM: Damian - PM suggest only a WN article for this one - I'm wondering if it should be a RN only article? Clarify.
+//Decouple mechanism of fetching filter values in explore workflow from sage indexing
+Support for row-level security in explore workflow filters is now generally available (GA). Search suggestions continue to leverage the index functionality.
+
+[#26-5-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-5-0-cl-analyst-studio]
+=== For Analyst Studio users
+[#dataset-rename]
+Dataset rename and deletion sync [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-279596. docs jira: SCAL-279597
+// PM: Harviish
+Datasets from Analyst Studio that you rename or delete in ThoughtSpot are now renamed or deleted in Analyst Studio. If you rename a Dataset in Analyst Studio, the name changes in ThoughtSpot. If you attempt to delete an Analyst Studio Dataset with dependent objects (Answers, Liveboards) in ThoughtSpot, you see a message warning you not to delete.
++
+For more information, see
+xref:analyst-studio-datasets.adoc#dependencies[Dataset dependencies].
+
+[#thoughtspot-analyst]
+ThoughtSpot Analyst Studio user and group sync [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira:SCAL-290510. docs jira: SCAL-290511
+// PM: Harviish
+ThoughtSpot has enhanced how users and groups are synced between ThoughtSpot and Analyst Studio. The following improvements are included to help you to administer and secure Analyst Studio:
+
+* When a new Analyst Studio Workspace is created, users and groups in the linked ThoughtSpot Org are created in Analyst Studio.
+* Users and groups created in ThoughtSpot are also created in Analyst Studio.
+* Analyst Studio privileges are determined based on the privileges available to the user in ThoughtSpot.
+* User group membership in ThoughtSpot is accurately reflected in Analyst Studio as well.
+* If a group is deleted from ThoughtSpot, the group is also deleted from the Analyst Studio Workspace.
+* If a user is deleted from ThoughtSpot or loses access to Analyst Studio, the corresponding Analyst Studio user also loses access to the Analyst Studio Workspace.
++
+For more information, see
+xref:analyst-studio-datasets.adoc#dependencies[Access control and permissions].
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#26-5-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

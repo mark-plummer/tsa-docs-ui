@@ -1,0 +1,562 @@
+/* What's new popup (carousel + "all updates" cards).
+   Section 1 is the design team's whats-new.css, converted mechanically: wn- -> wn2- (the older
+   whats-new-widget.css owns wn-), and their Plain @font-face dropped in favour of the site's Optimo-Plain.
+   Section 2 adapts it to markup generated from asciidoc (see src/js/19-whats-new.js). */
+
+/* The site's Optimo-Plain only declares 300 and 500, so regular (400) text would resolve to Medium. The design's own
+   font setup is Light for regular text and Medium for 600, so mirror that with a widget-local family. */
+@font-face {
+  font-family: "Optimo-Plain-WN";
+  font-style: normal;
+  font-weight: 300 400;
+  src: url(../font/Plain-Light.ttf) format("truetype");
+}
+
+@font-face {
+  font-family: "Optimo-Plain-WN";
+  font-style: normal;
+  font-weight: 500 700;
+  src: url(../font/Plain-Medium.ttf) format("truetype");
+}
+
+.wn2-root {
+  position: relative;
+  width: 788px;
+  height: 550px;
+  box-sizing: border-box;
+  background: #fff;
+  font-family: "Optimo-Plain-WN", "Optimo-Plain", -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  outline: none;
+}
+
+.wn2-media-viewport {
+  flex: none;
+  position: relative;
+  width: 788px;
+  height: 381px;
+  overflow: hidden;
+  border-bottom: 1px solid #eaedf2;
+}
+
+.wn2-media-track {
+  position: absolute;
+  inset: 0;
+}
+
+.wn2-media-cell {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.wn2-light {
+  background: #dee8fa;
+}
+
+.wn2-dark {
+  background: #1f2632;
+}
+
+.wn2-media-el {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.wn2-light .wn2-media-el {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.wn2-text-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.wn2-text-cell {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 24px 24px 40px;
+  overflow-y: auto;
+}
+
+.wn2-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wn2-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #1d232f;
+  white-space: nowrap;
+}
+
+.wn2-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #1d232f;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  position: relative;
+  top: 4px;
+}
+
+/* Colours match the site's existing badges (badge.css .badge-beta / .badge-early-access) rather than the
+   designer's pastel tints; the designer's size and shape are kept. */
+/* Optimo Plain's capitals sit slightly above the middle of its line box, so shift the label down a pixel to
+   centre it optically inside the badge. */
+.doc .wn2-shell .wn2-tag {
+  padding: 3px 6px 1px;
+
+  /* the designer's top: 4px was tuned for their Plain font; with Optimo Plain this centres the badge on the title */
+  top: -1.4px;
+}
+
+.wn2-tag-beta {
+  background: #06bf7f;
+  color: #fff;
+}
+
+.wn2-tag-ea {
+  background: #8c62f5;
+  color: #fff;
+}
+
+.wn2-desc {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #1d232f;
+}
+
+.wn2-bullets {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wn2-bullet {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 375;
+  color: #1d232f;
+}
+
+.wn2-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.wn2-row .wn2-titlerow {
+  flex: 0 0 50%;
+  align-items: flex-start;
+}
+
+.wn2-row .wn2-title {
+  white-space: normal;
+}
+
+.wn2-hbody {
+  flex: 1;
+}
+
+.wn2-hbody .wn2-desc {
+  margin-top: 0;
+}
+
+.wn2-hbullets {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wn2-nav {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wn2-prev,
+.wn2-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777e8b;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.wn2-prev:hover,
+.wn2-next:hover {
+  background: #eaedf2;
+  color: #1d232f;
+}
+
+.wn2-prev:disabled,
+.wn2-next:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wn2-prev:disabled:hover,
+.wn2-next:disabled:hover {
+  background: transparent;
+  color: #777e8b;
+}
+
+.wn2-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wn2-dot {
+  flex: none;
+  height: 5px;
+  width: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #c0c6cf;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.wn2-dot.is-active {
+  width: 20px;
+  background: #c0c6cf;
+}
+
+.wn2-dot-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 24px;
+  background: #777e8b;
+}
+
+.wn2-shell {
+  width: 788px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 0 4px 0 rgba(25, 35, 49, 0.1), 0 24px 32px 0 rgba(25, 35, 49, 0.16);
+  overflow: hidden;
+  font-family: "Optimo-Plain-WN", "Optimo-Plain", -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wn2-header {
+  height: 68px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eaedf2;
+}
+
+.wn2-header-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: #1d232f;
+}
+
+.wn2-footer {
+  height: 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #f6f8fa;
+}
+
+.wn2-see {
+  border: 0;
+  background: transparent;
+  color: #2770ef;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wn2-done {
+  border: 0;
+  background: #2770ef;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.wn2-body {
+  width: 788px;
+  height: 550px;
+}
+
+.wn2-root[hidden] {
+  display: none !important;
+}
+
+.wn2-all {
+  width: 788px;
+  height: 550px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  background: #fff;
+}
+
+.wn2-all[hidden] {
+  display: none !important;
+}
+
+.wn2-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.wn2-card-titlerow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wn2-card-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  color: #1d232f;
+}
+
+.wn2-card-desc {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #1d232f;
+}
+
+.wn2-card-media {
+  margin: 16px 0 0;
+  width: 100%;
+  height: 320px;
+  box-sizing: border-box;
+  border: 1px solid #eaedf2;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #dee8fa;
+}
+
+.wn2-card-media .wn2-card-asset {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.wn2-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wn2-notes {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 16px;
+  border: 1px solid #c0c6cf;
+  border-radius: 16px;
+  background: #fff;
+  color: #1d232f;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* ---- Section 2: adapting the design to asciidoc-generated markup --------------------------------------------- */
+
+/* The snippet layout wraps everything in article.doc, whose generic heading/paragraph/list/image rules (doc.css,
+   snippet-layout.css) outrank the flat class selectors above. Restate the design's values with higher specificity. */
+.doc .wn2-shell {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* doc.css colours every heading from --heading-font-color, which is near-white under the site's dark theme (a saved
+   theme preference still applies on snippet pages), so pin the design's colour and weight on the widget headings. */
+.doc .wn2-shell h2,
+.doc .wn2-shell h3 {
+  padding: 0;
+  letter-spacing: normal;
+  color: #1d232f;
+  font-weight: 600;
+}
+
+.doc .wn2-shell h2::after,
+.doc .wn2-shell h3::after {
+  content: none;
+}
+
+.doc .wn2-shell h2.wn2-header-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+}
+
+.doc .wn2-shell h2.wn2-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.doc .wn2-shell h3.wn2-card-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+/* Description = arbitrary asciidoc blocks (paragraphs, lists, admonitions, ...) rather than a single <p> */
+.doc .wn2-shell .wn2-desc {
+  margin: 8px 0 0;
+}
+
+.doc .wn2-shell .wn2-card-desc {
+  margin: 16px 0 0;
+}
+
+.doc .wn2-shell .wn2-desc,
+.doc .wn2-shell .wn2-card-desc {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #1d232f;
+}
+
+.doc .wn2-shell .wn2-desc > *,
+.doc .wn2-shell .wn2-card-desc > * {
+  margin: 0;
+}
+
+.doc .wn2-shell .wn2-desc > * + *,
+.doc .wn2-shell .wn2-card-desc > * + * {
+  margin-top: 8px;
+}
+
+.doc .wn2-shell .wn2-desc p,
+.doc .wn2-shell .wn2-desc li,
+.doc .wn2-shell .wn2-card-desc p,
+.doc .wn2-shell .wn2-card-desc li {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: #1d232f;
+}
+
+.doc .wn2-shell .wn2-desc ul,
+.doc .wn2-shell .wn2-desc ol,
+.doc .wn2-shell .wn2-card-desc ul,
+.doc .wn2-shell .wn2-card-desc ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.doc .wn2-shell .wn2-desc li + li,
+.doc .wn2-shell .wn2-card-desc li + li {
+  margin-top: 0;
+}
+
+.doc .wn2-shell .wn2-desc a,
+.doc .wn2-shell .wn2-card-desc a {
+  color: #2770ef;
+}
+
+/* The designer's footer links/buttons should not pick up the doc link styling */
+.doc .wn2-shell a.wn2-notes {
+  color: #1d232f;
+  text-decoration: none;
+}
+
+.doc .wn2-shell button {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.doc .wn2-shell .wn2-card-desc p {
+  font-weight: 400;
+}
+
+.doc .wn2-shell a.wn2-notes,
+.doc .wn2-shell button.wn2-done,
+.doc .wn2-shell button.wn2-see {
+  font-weight: 400;
+}

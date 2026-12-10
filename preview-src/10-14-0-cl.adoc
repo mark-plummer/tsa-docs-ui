@@ -1,0 +1,126 @@
+= 10.14.0.cl release notes
+:page-last_updated: 11/3/2025
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.14.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in November 2025.
+
+== ThoughtSpot Cloud 10.14.0.cl
+
+[#10-14-0-cl-business-user]
+=== For the Business User
+
+// Mary. jira: SCAL-261454. docs jira: SCAL-275188
+// PM: Manan
+[#custom-sorting]
+Custom sorting on Answers [.badge.badge-ga-relnotes]#GA#::
+Custom sorting on Answers is now on by default and available to all users. You can now define and modify a custom sort order for attributes directly in an Answer. Sort order defined in the Answer overrides the sort order defined in the Model for that particular Answer.
++
+For more information, see
+ifndef::pendo-links[]
+xref:answer-custom-sort.adoc[Define or edit a custom sort order for an Answer].
+endif::[]
+ifdef::pendo-links[]
+xref:answer-custom-sort.adoc[Define or edit a custom sort order for an Answer,window=_blank].
+endif::[]
+//[.bordered]
+//image::custom-sort-order-answers.png[Custom sort order on Answers]
+
+[#10-14-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. jira: SCAL-234908. docs jira: SCAL-267410, SCAL-268946
+// PM: Anant. waiting on info
+[#spotter-coaching]
+Spotter coaching access [.badge.badge-ga-relnotes]#GA#::
+You can now delegate Spotter coaching responsibilities without granting data model editing permissions. This feature is available for all data model editors and administrators. From the More menu image:icon-more-10px.png[more menu icon] on any Spotter-enabled data model, you can now grant the "Spotter Coaching Access" to other users or groups. Providing this access enables these users to manage all aspects of Spotter's coaching, including the ability to view, modify and promote coaching from all users on that data model.
+
+
+// Naomi. jira: SCAL-264453. docs jira: SCAL-264454
+// PM: Anant.
+[#spotter-context]
+Spotter context in reference questions [.badge.badge-ga-relnotes]#GA#::
+Adding Spotter context in reference questions is now on by default and available to all users. Rather than simply coaching Spotter to recognize search tokens in reference questions, you can now improve accuracy and generalize the coaching by adding context, natural language explanations of how to apply these tokens in similar queries. For example, you could tell Spotter to always add 'user name', 'user id', and 'user role' when asked about the list of users.
++
+For more information, see xref:spotter-context.adoc[Context in Spotter].
+
+// Naomi – Jira: SCAL-267923. docs jira: SCAL-267924
+// PM: Anant.
+[#data-model]
+Data model instructions [.badge.badge-early-access-relnotes]#Early Access#::
+You can now teach Spotter core concepts, default behaviors, and specific data nuances by adding data model instructions directly to a data model. These standalone directives act as global rules for Spotter to follow. For example, you can create a rule that makes Spotter automatically apply a "last 30 days" date filter if a user's query doesn't specify a time frame. To enable this feature, contact your administrator.
++
+For more information, see xref:data-model-instructions.adoc[Data model instructions in Spotter].
+
+// Naomi. jira: SCAL-269830. docs jira: SCAL-269831
+// PM: Anant.
+[#ai-context]
+AI context for Models [.badge.badge-beta-relnotes]#Beta#::
+You can now add AI context to columns in any Model where you have `Can Edit` access. This context helps Spotter better interpret a column and its values, using this knowledge to differentiate between similar columns and answer your data questions more accurately. You can auto-generate this context automatically with a single click to get started.
++
+Unlike Spotter context added to reference questions, which helps with similar queries, AI context for each column helps Spotter choose the correct columns and values for all queries. To enable this feature, contact {support-url}.
++
+For more information, see xref:spotter-ai-context.adoc[AI Context].
+
+// Naomi. jira: PDM-2197,  SCAL-267595. docs jira: SCAL-276577
+// PM: Mayur Selukar
+[#bring-your]
+Bring your own LLM Key [.badge.badge-ga-relnotes]#GA#::
+In addition to selecting OpenAI Azure and Google Gemini as the LLM for your Spotter experience, you can now connect your own LLM by providing the LLM Key for one of the supported providers (Azure, Vertex) or via your own gateway. This option allows you to exercise full control over your AI stack, by connecting ThoughtSpot directly to your private LLM endpoints.
++
+For more information, see xref:spotter-byollmk.adoc[].
+
+// Naomi – Jira ID: SCAL-251015. docs jira: SCAL-273076
+// PM: Damian. waiting on info.
+[#tenant-based]
+Tenant-based column aliasing [.badge.badge-early-access-relnotes]#Early Access#::
+Tenant-based column aliasing introduces the capability to define a column name or description based upon the user's membership in a ThoughtSpot Org or group. For example, Client 1 may refer to a column as Region, whilst Client 2 may refer to this as State. This feature is an extension of the language-based aliasing. Data analysts can define these aliases via CSV upload or with TML. This feature is particularly useful for embedded scenarios where the same underlying Model is leveraged across multiple clients.
++
+For more information, see xref:column-aliases-tenant.adoc[Tenant-based column aliases].
+
+// Mary. jira: SCAL-255873. docs jira: SCAL-273001
+// PM: Damian
+[#progressive-model]
+Progressive Model filters [.badge.badge-ga-relnotes]#GA#::
+Progressive Model filters are now available to all users and on by default. Previously, any filter defined at the Model level applied to every query based on that Model. Now, you can define which table a filter applies to in the Model TML. Once defined, the filter only applies to queries that include columns from that specific table.
++
+For more information, see
+ifndef::pendo-links[]
+xref:tml-models.adoc#apply_on_tables[TML for Models].
+endif::[]
+ifdef::pendo-links[]
+xref:tml-models.adoc#apply_on_tables[TML for Models,window=_blank].
+endif::[]
+
+// Mary. jira: SCAL-268528. docs jira: SCAL-268530
+// PM: Damian
+[#row-level]
+Row-level security support in explore workflow filters [.badge.badge-ga-relnotes]#GA#::
+//Decouple mechanism of fetching filter values in explore workflow from sage indexing
+ThoughtSpot now supports row-level security in explore workflow filters independent of the index functionality.
++
+NOTE: Search suggestions continue to leverage the index functionality.
+[#groups-level]
+Groups level data inclusion in the AI and BI system Liveboard [.badge.badge-ga-relnotes]#GA#::
+The AI and BI system Liveboard now features group-level filters and a Group tab with visualizations like Group Champions, Most Popular Data Model, and Group Breakdown. Provisioned user information, including both active and inactive users, is now a primary KPI, and replaces the earlier Daily Active Users KPI.
+
+//Naomi. jira: SCAL-257924. docs jira: SCAL-268027
+// PM: Damian
+[#variables]
+Variables in row-level security rules [.badge.badge-beta-relnotes]#Beta#:: You can now create xref:rls-variables-reference.adoc[variables] for use in row-level security definitions, assigning values individually to users rather than using the xref:security-rls-concept.adoc#examples-of-rls-rules[ts_username, ts_groups, or ts_groups_int system variables]. To enable this feature, contact support-url.
+
+[#groups-level]
+Groups level data inclusion in the AI and BI system Liveboard [.badge.badge-ga-relnotes]#GA#::
+The AI and BI system Liveboard now features group-level filters and a Group tab with visualizations like Group Champions, Most Popular Data Model, and Group Breakdown. Provisioned user information, including both active and inactive users, is now a primary KPI, and replaces the earlier Daily Active Users KPI.
+
+[#10-14-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#10-14-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

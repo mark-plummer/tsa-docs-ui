@@ -14,10 +14,10 @@
 {{else if (eq page.layout 'default-cloud-spotter-3')}}
 {{> toc}}
 {{> article-spotter3}}
-{{else if (eq page.layout 'default-agentspot-release-notes')}}
+{{else if (or (eq page.layout 'default-agentspot-release-notes') (eq page.layout 'default-agentspot-docs-release-notes') (eq page.layout 'default-cloud-release-notes'))}}
 {{> release-nav}}
 {{> article}}
-{{else if (eq page.layout 'home-branch-agentspot-no-index')}}
+{{else if (or (eq page.layout 'home-branch-agentspot-no-index') (eq page.layout 'home-branch-agentspot-docs'))}}
 {{> toc}}
 {{> article-agentspot}}
 {{else}}

@@ -1,9 +1,28 @@
-/* Snippet layout — no navbar, no nav, white background, light mode only */
+/* Snippet layout — no navbar, no nav, white background with a colored wash at the top. Light by default;
+   snippet-dark.css switches it to the dark scheme. */
+
+:root {
+  /* Radiance glow, light: the product's wash (same layers and colors as the in-product Help), with the product's
+     fade-out mask baked in as a final white overlay so it blends into the white page base */
+  --snippet-glow-light:
+    radial-gradient(58% 36% at 22% -4%, rgba(80, 220, 180, 0.043), rgba(80, 220, 180, 0.015) 44%, rgba(0, 0, 0, 0) 78%),
+    radial-gradient(66% 38% at 38% -2%, rgba(255, 118, 154, 0.155), rgba(255, 118, 154, 0.06) 38%, rgba(255, 118, 154, 0.018) 64%, rgba(0, 0, 0, 0) 88%),
+    radial-gradient(72% 42% at 62% 2%, rgba(165, 102, 255, 0.148), rgba(165, 102, 255, 0.06) 42%, rgba(165, 102, 255, 0.018) 66%, rgba(0, 0, 0, 0) 90%),
+    radial-gradient(70% 44% at 84% 4%, rgba(88, 150, 255, 0.166), rgba(88, 150, 255, 0.066) 40%, rgba(88, 150, 255, 0.018) 66%, rgba(0, 0, 0, 0) 90%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.16) 42%, rgba(255, 255, 255, 0.56) 78%, #fff 100%),
+    linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.06) 26%, rgba(255, 255, 255, 0.46) 58%, rgba(255, 255, 255, 0.84) 84%, #fff 100%);
+}
 
 body.snippet {
   background: #fff;
   color: #191919;
   padding-top: 0;
+
+  /* the wash stays put while the content scrolls, like the in-product Help */
+  background-image: var(--snippet-glow-light);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
 }
 
 body.snippet .snippet-main {

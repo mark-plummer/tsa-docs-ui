@@ -11,6 +11,10 @@ Author Name
 
 == Filter syntax
 
+Click the [.ui-icon.ui-icon-dices]##{nbsp}## button.
+Circled variant: [.ui-icon.ui-icon-dices.ui-icon-circle]##{nbsp}##
+
+
 Each filter clause has the form `{Column name} {operator} {values}`. Separate multiple values with commas. Spaces inside a value are kept.
 
 [width="100%",cols="1,2,2"]
@@ -844,7 +848,7 @@ CAUTION: Whatever you do, don't do this!
 
 IMPORTANT: Don't forget this step!
 
-SPOTTER: New Spotter feature!! SpotterModel 2.0!!!
+`SPOTTER:` New Spotter feature!! SpotterModel 2.0!!!
 
 == Frequently asked questions
 

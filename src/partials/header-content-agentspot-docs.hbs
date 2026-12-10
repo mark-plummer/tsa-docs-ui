@@ -1,0 +1,73 @@
+{{!-- Header for the AgentSpot docs layouts (default-agentspot-docs*, home-branch-agentspot-docs).
+      "AgentSpot | Docs" lockup, search in the same place as the standard header, no subnav, no version menu,
+      no Cloud/Software/Mobile section dropdown (this site only ever contains the latest AgentSpot docs). --}}
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item agentspot-docs-brand" href="{{{site.url}}}/" aria-label="AgentSpot Docs home">
+        <img class="agentspot-docs-brand-logo light-only" src="{{{uiRootPath}}}/img/agentspot-docs-logo.svg" alt="AgentSpot" width="170" height="40">
+        <img class="agentspot-docs-brand-logo dark-only" src="{{{uiRootPath}}}/img/agentspot-docs-logo-dark.svg" alt="AgentSpot" width="170" height="40">
+        <span class="agentspot-docs-brand-divider" aria-hidden="true"></span>
+        <span class="agentspot-docs-brand-word">Docs</span>
+      </a>
+      <div class="mobile-controls">
+        <button class="mobile-nav-toggle" aria-label="Open navigation" aria-expanded="false"></button>
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="theme-icon theme-icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon theme-icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="navbar-search-wrapper hide-for-print">
+      <div class="navbar-search-inner">
+        <div id="algolia-search" class="algolia_search_wrapper"></div>
+        {{!-- SpotLine AI button: switched off for the AgentSpot docs layouts until the feature is ready.
+              To bring it back, restore the markup below, and remove the AgentSpot layouts from the spottercode.js
+              exclusion in footer-scripts.hbs (the script is also what binds this button).
+        <a class="ask-ai-btn" href="#">
+          <svg class="ask-ai-icon" viewBox="-0.87 0.84 20.37 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M13 4.5L15.08 8.92L19.5 11L15.08 13.08L13 17.5L10.92 13.08L6.5 11L10.92 8.92Z"/>
+            <path d="M3.5 1.63L4.77 4.73L7.87 6L4.77 7.27L3.5 10.37L2.23 7.27L-0.87 6L2.23 4.73Z"/>
+            <path d="M5.1 13.95L6.32 15.78L8.15 17L6.32 18.22L5.1 20.05L3.88 18.22L2.05 17L3.88 15.78Z"/>
+          </svg>
+          SpotLine AI
+        </a>
+        --}}
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item">
+          <button class="theme-toggle" aria-label="Toggle dark mode">
+            <svg class="theme-icon theme-icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon theme-icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

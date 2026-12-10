@@ -12,7 +12,9 @@
   },
   "scripts": {
     "preview": "gulp preview",
-    "hash_intercom": "gulp hash_intercom"
+    "hash_intercom": "gulp hash_intercom",
+    "build:spottercode": "npm --prefix widgets/spottercode ci && npm --prefix widgets/spottercode run build",
+    "test:spottercode": "npm --prefix widgets/spottercode test"
   },
   "browserslist": [
     "last 2 versions"

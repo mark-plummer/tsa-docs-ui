@@ -1,0 +1,200 @@
+= 10.4.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.4.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in November 2024.
+
+== ThoughtSpot Cloud 10.4.0.cl
+
+.Features removed and deprecated in 10.4.0.cl
+[IMPORTANT]
+====
+The following features are removed from the *Data workspace*:
+
+- Search Assist
+
+- SpotIQ Insights on the Worksheet detail page
+
+- Profile
+
+- Review Suggestions
+
+The following feature is deprecated from the *Data workspace*, and will be removed in a future release:
+
+- *+ Create new* > *Worksheet*
+
+Existing Worksheets continue to be available, but Worksheet creation is disabled by default. To enable Worksheet creation, you must contact your ThoughtSpot administrator.
+====
+
+[#10-4-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. JIRA: SCAL-171986. docs jira: SCAL-225582
+[#configuring-color-gradients]
+Configuring color gradients [.badge.badge-early-access-relnotes]#Early Access#::
+You can now choose multiple colors to define a gradient in charts that support gradients -- geo heatmap, geo area, heatmap, and treemap charts. You can control the low, mid, and high values, and numerical value points to customize the gradient. For more information, see
+xref:chart-color-change.adoc#charts-with-gradients[Change chart colors].
+
+// Mary. jira: SCAL-224070. docs jira: SCAL-229753
+[#thoughtspot-sync]
+ThoughtSpot Sync: send full image of Liveboard to Slack [.badge.badge-beta]#Beta#::
+ThoughtSpot introduces the ability for users to choose to export a Liveboard as a PDF or a PNG image when creating a new sync pipeline. PDFs include the complete Liveboard. PNG images are of the first page of the Liveboard.
+To enable this feature, contact {support-url}.
+For more information, see xref:sync-slack.adoc[Sync data from ThoughtSpot to Slack].
+
+
+[#10-4-0-cl-business-user]
+=== For the Business User
+
+// Naomi. jira: SCAL-223692, SCAL-222817. docs jira: SCAL-228500
+[#spotter-for-cloud]
+Spotter for Cloud [.badge.badge-ga-relnotes]#GA#::
+Introducing Spotter, our new AI-powered, unified conversational search experience. This feature replaces the previous Sage search experience. When enabled, you can enter the Spotter interface from the search bar on the Home page, or by clicking *Spotter* on any visualization pinned to a Liveboard.
++
+You can ask successive questions to hone in on business insights, open a preview of the underlying data, drill down, edit or undo changes to the resulting AI-generated Answers, see what terms Spotter changed from question to question, and submit feedback to train Spotter's interpretations. Analysts can also coach Spotter on how to interpret certain terms from the Admin page.
++
+For more information, see
+xref:spotter.adoc[Spotter for Cloud].
+
+// Naomi. jira: SCAL-222476. docs jira: SCAL-225755
+[#chart-visualization]
+Chart visualization enhancements [.badge.badge-ga-relnotes]#GA#::
+We made the following changes to visualizations on Liveboards:
++
+--
+* You can now hover over items in a visualization's legend to highlight the data that corresponds to that column.
+* You can hover over a truncated legend to see the corresponding column name in a tooltip.
+* We improved the readability for the smallest size of Liveboard visualizations. Now, minimum-sized visualizations display only the chart, omitting the x- and y-axes and labels. You can hover over select data points to see the values.
+--
++
+For more information, see
+xref:liveboard.adoc[Basic Liveboard usage].
+
+// Naomi. docs jira: SCAL-229731
+[#liveboard-breakpoints]
+Liveboard breakpoints [.badge.badge-ga-relnotes]#GA#:: We have updated the Liveboard breakpoints. Windows narrower than 639 pixels now display one column of visualizations. Windows wider than 639 pixels but narrower than 1033 pixels display two columns of visualizations.
+
+// Naomi. jira: SCAL-212737. docs jira: SCAL-226578
+[#compact-liveboard-header]
+Compact Liveboard header [.badge.badge-early-access-relnotes]#Early Access#:: We have streamlined the design of Liveboard headers to ensure maximum visibility of Liveboard visualizations no matter the size of the screen. To enable this feature, contact your administrator. For more information, see
+xref:liveboard.adoc#compact-header[Liveboards].
+
+
+[#10-4-0-cl-data-engineer]
+=== For the Data Engineer
+[#models]
+Models [.badge.badge-ga-relnotes]#GA#::
+// Mark. jira: SCAL-217598. docs jira: SCAL-225747
+// PM: Samridh
+Models are now available to all customers and enabled by default. Worksheets are now deprecated and will be removed in a future release. Existing Worksheets continue to be available and editable, but Worksheet creation is disabled by default. To enable Worksheet creation, you must contact your ThoughtSpot administrator. You can migrate an individual Worksheet to a Model. Bulk migration of Worksheets to Models will be available in the 10.5.0.cl release. For more information, see xref:models.adoc[Models].
+[#model-knowledge-cards]
+Model knowledge cards [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark. jira: SCAL-220257. docs jira: SCAL-221549
+// PM: Samridh.
+With knowledge cards, you can now see more detail about tables and columns before you add them to a Model. To view the knowledge card, click the knowledge card button image:knowledge-card-button.png[knowledge card button,width="30"], and then click the table or column. To enable this feature, contact your ThoughtSpot administrator. For more information, see xref:models.adoc#knowledge-cards[Knowledge cards].
+[#updated-joins-tab]
+Updated joins tab for Worksheets and Models [.badge.badge-ga-relnotes]#GA#::
+// Mark. jira: SCAL-220324. docs jira: SCAL-224681
+// PM: Anjali
+The joins tab for Worksheets and Models in the _Data workspace_ is now updated to match the join creation UI for Models.
+
+// Naomi. jira: SCAL-210169. docs jira: SCAL-229394
+[#control-default-chart]
+Control default and available chart types [.badge.badge-beta-relnotes]#Beta#::
+You can now control the default display mode for Answers (table or chart). You can also decide which chart types are available and default for your cluster. For example, you can set the default chart type for an Answer as a bar chart. You could also decide to remove pie charts from your cluster. To enable this feature, contact {support-url}. For more information, see
+xref:charts.adoc#control-default[Control default and available chart types].
+
+// Naomi. jira: SCAL-189319. docs jira: SCAL-228671
+[#thoughtspot-status]
+ThoughtSpot Status [.badge.badge-beta-relnotes]#Beta#::
+Admin users can now navigate to the ThoughtSpot Status page to monitor the health of services on their cluster. We have updated the user interface to make it more user-friendly. The Status page displays the status of different ThoughtSpot services, like Authentication, Data Connections, Infrastructure Services, KPI Monitor, Search Data, Search Service, SpotIQ, Sync, and Spotter. The page also shares scheduled maintenance timelines, outage notifications, and incident reporting and updates.
++
+To access the status page, add `/status` to the end of your cluster url (for example, `https://<clustername>.thoughtspot.cloud/#/status`). To enable this feature, contact {support-url}. For more information, see
+xref:status.adoc[Status page].
+
+// Naomi. jira: SCAL-202688. docs jira: SCAL-213195.
+[#version-control-permissions]
+Version control permissions [.badge.badge-ga-relnotes]#GA#::
+We made the following changes to permissions regarding version control:
++
+--
+* Admin users can now assign the *Can set up version control* privilege to allow non-admin users to access the version control settings under *Admin > Application settings*, and to use Version Control REST v2 APIs.
+
+* We renamed the previous *Can manage version control* permission to *Can toggle version control for objects*. Users with this permission and edit access to a ThoughtSpot object can enable or disable version history for that object.
+--
++
+For more information, see
+xref:git-version-control.adoc[Version control for Liveboards and Answers].
+
+// Naomi. jira: SCAL-224017, SCAL-210554. docs jira: SCAL-210659
+[#data-panel-column-groups]
+Data panel column groups [.badge.badge-ga-relnotes]#GA#::
+Analysts can now set definitions in a Model's TML file to group columns together in the Data panel for Search Data. You can also use TML properties to enable or disable alphabetical sorting of the groups. For more information, see
+xref:tml-models.adoc#column-groups[TML for Models].
+
+// Naomi. jira: SCAL-197812. docs jira: SCAL-224478
+[#download-custom-calendar]
+Download custom calendar [.badge.badge-ga-relnotes]#GA#::
+In the *Create a custom calendar* interface, you can now set up a template calendar and download it as a CSV file with all columns, based on the values you inputted. You can then modify the file and share it with your ThoughtSpot administrator to upload it to your database. Once the CSV is uploaded to the database, you can set up the calendar by directly mapping the table. For more information, see
+xref:connections-cust-cal-create.adoc[Create a custom calendar].
+
+////
+// Mary -- SCAL-229115
+Granular privileges::
+ThoughtSpot Role-Based Access Control (RBAC) is now available to all users. RBAC enhances the granularity of permissions. RBAC is disabled by default. To enable this feature, contact {support-url}. For more information see, xref:rbac.adoc[Understand RBAC and privileges].
+////
+
+// Mary. jira: SCAL-221312. docs jira: SCAL-230838
+[#utilities-schema-viewer]
+Utilities schema viewer connection picker [.badge.badge-early-access]#Early Access#::
+ThoughtSpot introduces a connection picker to the schema viewer. You can now use the dropdown or search to select your connection in the schema viewer.
++
+NOTE: You can no longer view objects across all connections. You must filter by a specific connection.
++
+For more information, see xref:schema-viewer.adoc[Schema viewer connection picker].
+
+
+[#10-4-0-cl-it-ops]
+=== For the IT/Ops Engineer
+
+////
+// Mary. JIRA: SCAL-202402. docs JIRA: SCAL-212285
+Org-specific URLs::
+Org-specific URLs are now available to all users and on by default. URLs in emails now include Org context so that users are taken directly to the correct Liveboard in the correct Org even if they belong to multiple Orgs.
+You can also move between browser tabs that point to different Orgs.
++
+For more information, see
+xref:orgs-overview.adoc[Multi-tenancy with Orgs].
+
+////
+
+// Mary JIRA: SCAL-228611
+[#default-org-enablement]
+Default Org enablement in new clusters [.badge.badge-ga-relnotes]#GA#::
+All new clusters are enabled with Orgs by default. However, your environment remains a single-tenant environment until you create an Org. You can also delete all the Orgs you created and use only the Primary Org if you want a single-tenant environment with Orgs enabled.
+Once enabled Orgs cannot be disabled.
++
+NOTE: You can see the Org you are in displayed in the top navigation bar. If there are no Orgs created, you will see *Primary* indicating that you are in the primary Org.
++
+For more information, see xref:orgs-overview.adoc[Multi-tenancy with Orgs].
+
+// Mary JIRA: SCAL-228932
+[#thoughtspot-enterprise-clusters]
+ThoughtSpot Enterprise clusters with IAMv2 [.badge.badge-ga-relnotes]#GA#::
+All new ThoughtSpot Enterprise clusters are enabled with Enhanced Identity and Access Management (IAMv2). Advantages for customers:
+
+* Security compliance benefits
+* Support for advanced functionality with SAML, OIDC per Org, and Org and Group mapping
+* Increased speed of deployment for advanced identity features into ThoughtSpot Cloud
+* Improved password policy management with increased flexibility and features
+
++
+For more information, see xref:okta-iam.adoc[Identity and Access Management V2].
+
+[#10-4-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

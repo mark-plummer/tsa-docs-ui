@@ -1,0 +1,196 @@
+= 10.15.0.cl release notes
+:page-last_updated: 12/4/2025
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.15.0.cl release notes
+:jira: SCAL-286914
+
+These new and enhanced features of ThoughtSpot Cloud were released in December 2025.
+
+== ThoughtSpot Cloud 10.15.0.cl
+
+[#10-15-0-cl-business-user]
+=== For the Business User
+[#new-navigation]
+New navigation and homepage [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot is excited to announce that our brand-new navigation and homepage experience is now enabled by default for all users in the 10.15.0.cl release. This change *does not apply* to users of ThoughtSpot in an embedded environment.
++
+Highlights of the new navigation and homepage
+
+* *Enhanced navigation*: commonly accessed features are now in a left-side navigation menu, providing a more intuitive and consistent user experience across all product areas
+* *Fewer clicks*: faster and easier to move between key areas, such as between Liveboards, or from a Model to searching data
+* *Favorites and Liveboard schedule access*: now available with a single click from the homepage navigation menu, allowing you to quickly find your most important data
+* *Modern homepage*: clean, contemporary, and customizable design
++
+The classic navigation and homepage experience is no longer available. For more information, see xref:thoughtspot-homepage.adoc[].
+[#new-chart]
+New chart settings experience [.badge.badge-early-access-relnotes]#Early Access#::
+The chart settings panel is completely redesigned with a more intuitive layout and easier access. With over 50 advanced settings available across different chart types, you’ll have pixel-perfect control over every aspect of your visualizations - including data label sizes, colors, font styles, grid lines, tooltips, and more. To enable this feature, please contact your administrator. For more information, see
+xref:charts-new.adoc[New chart settings experience].
+
+// Naomi – jira: SCAL-271517, docs jira: SCAL-271518
+// PM: Arpit
+[#ai-auto]
+AI auto-translation for Liveboards and Answers [.badge.badge-beta-relnotes]#Beta#:: We now support locale-specific translations for all written text on saved Answers and Liveboards, apart from column names. Translations are matched with the locale chosen in the user profile. To enable this feature, contact {support-url}.
++
+For more information, see xref:auto-translation.adoc[Translations of Answers and Liveboards].
+
+// Mary. jira: SCAL-265379. docs jira: SCAL-265380
+// PM: Dilip Pitchika.
+
+[#collections]
+Collections [.badge.badge-beta-relnotes]#Beta#::
+Collections in ThoughtSpot are organizational containers that can group and manage different ThoughtSpot objects into nested hierarchies similar to folders on a computer.
+These objects can be Liveboards, Answers, data models, tables, and even other Collections. Collections help with content organization, curated and structured content sharing and collaboration. Additionally, you can assign different levels of access permissions for users you share your Collections with. To enable this feature, contact {support-url}.
++
+For more information, see xref:collections.adoc[Collections].
+
+////
++++
+<div class="border">
+<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/9fxgs1b41y.js" async type="module"></script><style>wistia-player[media-id='9fxgs1b41y']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/9fxgs1b41y/swatch'); display: block; filter: blur(5px); padding-top:56.67%; }</style> <wistia-player media-id="9fxgs1b41y" aspect="1.7647058823529411"></wistia-player>
+</div>
++++
+////
+
+
+// Rani – jira: SCAL-256530, docs jira: SCAL-265102
+// PM: Reshma
+
+[#liveboard-styling]
+Liveboard styling and grouping [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces new styling and grouping options for Liveboards. Styles can be applied to a Liveboard, a tile, or a group of tiles to improve readability, differentiate specific content, or apply organizational branding guidelines. You can group relevant content together within a Liveboard using grouping.
+To enable this feature, contact your administrator.
++
+For more information, see
+xref:liveboard-grouping-styling.adoc[Liveboard grouping and Liveboard styling].
+
+
+// Mary. jira: SCAL-259460. docs jira: SCAL-278301
+// PM: Dilip Pitchika.
+[#filtering-a]
+Filtering a Liveboard for users with limited access to its Models [.badge.badge-ga-relnotes]#GA#::
+Filtering a Liveboard for users with limited access to its Models is now enabled by default. We've made the following changes to how you can filter a Liveboard that uses at least one Model that you don't have access to.
++
+When viewing a Liveboard, you can now do the following:
+
+* Filter columns and change parameters from a Model you have access to. Filters and parameters from an inaccessible Model remain read-only.
+* Select a hidden column used as a filter from a Model. It only shows the selected values, and you can't change them.
++
+When editing a Liveboard, you can now do the following:
+
+* Add, edit, and remove filters and parameters from a Model you have access to. You can't link filters to a Model that you don’t have access to.
+
+// Mark. jira: SCAL-268559. docs jira: SCAL-279049
+[#ai-highlights]
+AI Highlights in scheduled Liveboards [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now automatically includes AI-generated highlights in your scheduled Liveboard emails. AI Highlights summarize the most significant data trends and changes detected in your Liveboard, helping you quickly understand key insights without opening ThoughtSpot. This feature is now enabled by default for all users.
+
+
+// Mary. jira: SCAL-261384. docs jira: SCAL-273396
+// PM: Siddhant Rohela
+[#granular-download]
+Granular download privileges [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces more granular download privileges to improve data security controls. You can now assign download privileges for visual downloads (PDF/PNG) or data exports (XLSX/CSV) separately. These download privileges are respected for scheduling.
+To enable this feature, contact your administrator.
++
+For more information, see xref:rbac.adoc[Data download control privileges Early Access].
+
+// Mary. jira: SCAL-246097. docs jira: SCAL-264000
+// PM: Siddhant.
+[#include-or]
+Include or exclude cover and filter pages from a Liveboard PDF [.badge.badge-ga-relnotes]#GA#::
+
+The option to exclude cover and filter pages from Liveboard PDFs is now on by default. ThoughtSpot Liveboard PDFs include a cover page and filter pages that contain information about the filters applied. You can now use the *PDF Options* checkboxes to choose to include or exclude these pages when downloading or scheduling a Liveboard PDF. Cover and filter pages can be excluded for a schedule or download by the user. An administrator can also set cover and filter pages to be included or excluded by default in *Admin settings* under *Downloads & Schedules*.
++
+For more information, see
+xref:liveboard-download-pdf.adoc[Download a Liveboard as a PDF].
+
+[#10-15-0-cl-analyst]
+
+=== For the Analyst
+
+// Naomi. jira: SCAL-273103. docs jira: SCAL-273104
+// PM: Anant
+[#ai-context]
+AI context for Models [.badge.badge-ga-relnotes]#GA#:: AI context for Models is now on by default. You can now add AI context to columns in any Model where you have `Can Edit` access. This context helps Spotter better interpret a column and its values, using this knowledge to differentiate between similar columns and answer your data questions more accurately. You can auto-generate this context automatically with a single click to get started.
++
+Unlike Spotter context added to reference questions, which helps with similar queries, AI context for each column helps Spotter choose the correct columns and values for all queries.
++
+For more information, see xref:spotter-ai-context.adoc[AI Context].
+
+// Naomi – Jira: SCAL-271363, SCAL-272829. docs jira: SCAL-271364, SCAL-272830
+// PM: Anant
+[#data-model]
+Data model instructions [.badge.badge-ga-relnotes]#GA#:: Data model instructions are now on by default. You can now teach Spotter core concepts, default behaviors, and specific data nuances by adding data model instructions directly to a data model. These standalone directives act as global rules for Spotter to follow. For example, you can create a rule that makes Spotter automatically apply a "last 30 days" date filter if a user's query doesn't specify a time frame. Access this option below the Spotter search bar or in the Instructions tab on the Model.
++
+For more information, see
+xref:data-model-instructions.adoc[Data model instructions in Spotter].
+
+// Mark. jira: SCAL-256237. docs jira: SCAL-279677
+// PM: Damian. add screenshot?
+[#make-a]
+Make a copy in the Answer data panel [.badge.badge-ga-relnotes]#GA#::
+You can now copy formulas, parameters and sets in the Answer data panel. This saves time and eliminates the errors that can be caused when copying and pasting.
+
+// Naomi. jira: SCAL-212747. docs jira: SCAL-281207
+// PM: Siddhant
+[#png-screenshots]
+PNG screenshots in scheduled emails [.badge.badge-early-access-relnotes]#Early Access#:: You can now view a snapshot of a Liveboard tab directly within your scheduled email, without opening the attachment or clicking a link to view it in ThoughtSpot. Currently only one tab's snapshot can be embedded in the email. To enable this feature, contact {support-url}.
++
+For more information, see xref:liveboard-schedule.adoc[Schedule a Liveboard job].
+
+[#10-15-0-cl-data-engineer]
+=== For the Data Engineer
+
+
+
+// Naomi. jira: SCAL-270846, docs jira: SCAL-270847
+// PM: Prayansh
+[#personal-access]
+Personal Access Token (PAT) authentication for Snowflake [.badge.badge-ga-relnotes]#GA#:: We now support Personal Access Token authentication for Snowflake. For more information, see xref:connections-snowflake-add.adoc#pat[Add a Snowflake connection].
+
+// Naomi. jira: SCAL-241438 docs jira: SCAL-275547
+// PM: Prayansh
+[#databricks-csv]
+Databricks CSV upload [.badge.badge-ga-relnotes]#GA#:: You now have a quick and easy way to complete data loads of files that are not present in your cloud data warehouse. You can now upload a CSV file to your Databricks connection that can be joined to other tables in your connection. To use this feature, go to *Data* > *Utilities*, and click *Upload CSV*.
++
+For more information, see xref:connections-databricks-csv-upload.adoc[].
+
+// Naomi. jira: SCAL-276011, docs jira: SCAL-276012
+// PM: Sujay Narayana
+[#indexing-queries]
+Indexing queries default frequency change to weekly [.badge.badge-ga-relnotes]#GA#:: The default indexing frequency has been changed from daily to weekly. Administrators can change this frequency via the *Search and SpotIQ* settings.
++
+For more information, see xref:search-spotiq-settings.adoc[Managing search and SpotIQ settings].
+[#create-your]
+Create your own charts with Muze Studio [.badge.badge-early-access-relnotes]#Early Access#::
+
+
+Utilize ThoughtSpot’s in-house charting library, Muze, to build custom charts on the fly. Developers can create new chart types by using the code builder. To enable this feature, contact your administrator. For more information, see xref:chart-create.adoc[Creating charts with Muze Studio].
+
+// Mary. jira: SCAL-236370. docs jira: SCAL-278165
+// PM: Siddhant
+
+[#link-parameters]
+Link parameters across Models [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot now allows Liveboard creators to link parameters of the same type across multiple different Models. This reduces the repetitive effort required for Liveboard users to individually set identical parameters for each Model. To enable this feature, contact your administrator.
++
+For more information, see xref:parameters-use.adoc[Link parameters across Models]
+
+
+[#10-15-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#10-15-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#10-15-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

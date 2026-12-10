@@ -3,6 +3,7 @@
 const autoprefixer = require('autoprefixer')
 const browserify = require('browserify')
 const concat = require('gulp-concat')
+const crypto = require('crypto')
 const cssnano = require('cssnano')
 const fs = require('fs-extra')
 const imagemin = require('gulp-imagemin')
@@ -101,9 +102,37 @@ module.exports = (src, dest, preview) => () => {
     ),
     vfs.src('helpers/*.js', opts),
     vfs.src('layouts/*.hbs', opts),
-    vfs.src('partials/*.hbs', opts),
+    vfs.src('partials/*.hbs', opts).pipe(stampCssVersion(cssVersion(ospath.join(src, 'css')))),
     vfs.src('static/**/*[!~]', { ...opts, base: ospath.join(src, 'static'), dot: true })
   ).pipe(vfs.dest(dest, { sourcemaps: sourcemaps && '.' }))
+}
+
+// Short hash of every CSS source file; changes only when the styles change.
+function cssVersion (cssDir) {
+  const files = []
+  const walk = (dir) =>
+    fs
+      .readdirSync(dir, { withFileTypes: true })
+      .sort((a, b) => (a.name < b.name ? -1 : 1))
+      .forEach((entry) => {
+        const entryPath = ospath.join(dir, entry.name)
+        if (entry.isDirectory()) walk(entryPath)
+        else if (entry.name.endsWith('.css')) files.push(entryPath)
+      })
+  walk(cssDir)
+  const hash = crypto.createHash('sha1')
+  files.forEach((file) => hash.update(ospath.relative(cssDir, file)).update(fs.readFileSync(file)))
+  return hash.digest('hex').slice(0, 10)
+}
+
+// Replaces the @@CSS_VERSION@@ token in partials/head-styles.hbs so the stylesheet URL changes with its content.
+function stampCssVersion (version) {
+  return map((file, enc, next) => {
+    if (file.basename === 'head-styles.hbs' && file.isBuffer()) {
+      file.contents = Buffer.from(file.contents.toString().replace(/@@CSS_VERSION@@/g, version))
+    }
+    next(null, file)
+  })
 }
 
 function bundle ({ base: basedir, ext: bundleExt = '.bundle.js' }) {

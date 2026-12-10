@@ -1,0 +1,138 @@
+/* Dark color scheme for the in-product What's new (snippet layout).
+   Activated by <html data-color-scheme="dark">, set in partials/head-color-scheme.hbs from the ?color-scheme= param
+   the ThoughtSpot app passes to the iframe URL. Same palette as the in-product Help: the product's Radiant dark
+   tokens (--rd-sys-color-*, [data-theme="dark"]), token names noted next to each value.
+   Scoped to the snippet layout, so the docs site's own data-theme dark mode is untouched. */
+
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
+
+  --body-background: #1f2024; /* background-base */
+  --body-font-color: #dfe0e2; /* content-primary */
+  --panel-background: #26282c; /* background-on-base */
+  --panel-border-color: #34363c; /* border-subtle */
+  --doc-font-color: #dfe0e2; /* content-primary */
+  --heading-font-color: #dfe0e2; /* content-primary */
+  --link-font-color: #71a1f4; /* content-brand */
+  --link_hover-font-color: #9bbcf7;
+
+  /* Radiance glow, dark: the product's wash (same layers as the in-product Help). Gradient geometry is the product's
+     "spotter-radiance-background" wash layer, fading into #1f2024. Alphas are 3x the product's wash because the
+     product also layers an animated canvas on top that a static page can't reproduce. */
+  --snippet-glow-dark:
+    radial-gradient(58% 34% at 20% -4%, rgba(45, 220, 177, 0.081), rgba(45, 220, 177, 0.03) 42%, rgba(0, 0, 0, 0) 78%),
+    radial-gradient(66% 38% at 38% -2%, rgba(255, 93, 142, 0.18), rgba(255, 93, 142, 0.072) 36%, rgba(255, 93, 142, 0.024) 62%, rgba(0, 0, 0, 0) 86%),
+    radial-gradient(72% 42% at 62% 2%, rgba(138, 93, 255, 0.201), rgba(138, 93, 255, 0.081) 38%, rgba(138, 93, 255, 0.024) 64%, rgba(0, 0, 0, 0) 88%),
+    radial-gradient(70% 44% at 84% 4%, rgba(39, 140, 255, 0.24), rgba(39, 140, 255, 0.09) 40%, rgba(39, 140, 255, 0.024) 66%, rgba(0, 0, 0, 0) 90%),
+    linear-gradient(rgba(18, 20, 22, 0.08) 0%, rgba(18, 20, 22, 0.24) 38%, rgba(18, 20, 22, 0.62) 70%, #1f2024 100%);
+}
+
+/* page and fallback (un-enhanced) content */
+[data-color-scheme="dark"] body.snippet {
+  background: #1f2024; /* background-base */
+  color: #dfe0e2; /* content-primary */
+  background-image: var(--snippet-glow-dark);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 560px;
+}
+
+[data-color-scheme="dark"] body.snippet .doc {
+  color: #dfe0e2; /* content-primary */
+}
+
+/* widget surfaces */
+[data-color-scheme="dark"] .wn2-root,
+[data-color-scheme="dark"] .wn2-all {
+  background: #26282c; /* background-on-base */
+}
+
+[data-color-scheme="dark"] .wn2-shell {
+  background: #26282c; /* background-on-base */
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.4), 0 24px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+[data-color-scheme="dark"] .wn2-header {
+  background: #26282c; /* background-on-base */
+  border-bottom-color: #34363c; /* border-subtle */
+}
+
+[data-color-scheme="dark"] .wn2-footer {
+  background: #1f2024; /* background-base */
+}
+
+/* media: the backdrop only shows around letterboxed images and video */
+[data-color-scheme="dark"] .wn2-media-viewport {
+  border-bottom-color: #34363c; /* border-subtle */
+}
+
+[data-color-scheme="dark"] .wn2-light,
+[data-color-scheme="dark"] .wn2-card-media {
+  background: #2f3137; /* background-raised */
+}
+
+[data-color-scheme="dark"] .wn2-card-media {
+  border-color: #34363c; /* border-subtle */
+}
+
+/* text */
+[data-color-scheme="dark"] .wn2-title,
+[data-color-scheme="dark"] .wn2-desc,
+[data-color-scheme="dark"] .wn2-bullet,
+[data-color-scheme="dark"] .wn2-header-title,
+[data-color-scheme="dark"] .wn2-card-title,
+[data-color-scheme="dark"] .wn2-card-desc,
+[data-color-scheme="dark"] .doc .wn2-shell h2,
+[data-color-scheme="dark"] .doc .wn2-shell h3,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-desc,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-desc p,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-desc li,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-card-desc,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-card-desc p,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-card-desc li {
+  color: #dfe0e2; /* content-primary */
+}
+
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-desc a,
+[data-color-scheme="dark"] .doc .wn2-shell .wn2-card-desc a {
+  color: #71a1f4; /* content-brand */
+}
+
+/* carousel arrows and dots */
+[data-color-scheme="dark"] .wn2-prev,
+[data-color-scheme="dark"] .wn2-next {
+  color: #9c9ea5; /* content-secondary */
+}
+
+[data-color-scheme="dark"] .wn2-prev:hover,
+[data-color-scheme="dark"] .wn2-next:hover {
+  background: #464a4e; /* background-secondary-hover */
+  color: #dfe0e2; /* content-primary */
+}
+
+[data-color-scheme="dark"] .wn2-prev:disabled:hover,
+[data-color-scheme="dark"] .wn2-next:disabled:hover {
+  background: transparent;
+  color: #9c9ea5; /* content-secondary */
+}
+
+[data-color-scheme="dark"] .wn2-dot,
+[data-color-scheme="dark"] .wn2-dot.is-active {
+  background: #464a4e; /* background-secondary-hover */
+}
+
+[data-color-scheme="dark"] .wn2-dot-fill {
+  background: #9c9ea5; /* content-secondary */
+}
+
+/* footer controls */
+[data-color-scheme="dark"] .wn2-see {
+  color: #71a1f4; /* content-brand */
+}
+
+[data-color-scheme="dark"] .wn2-notes,
+[data-color-scheme="dark"] .doc .wn2-shell a.wn2-notes {
+  background: transparent;
+  border-color: #60656c; /* border-bold */
+  color: #dfe0e2; /* content-primary */
+}

@@ -1,0 +1,229 @@
+= 9.2.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 9.2.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in May 2023.
+
+== ThoughtSpot Cloud 9.2.0.cl
+
+[#help-support]
+.[.badge .badge-outlined.badge-secondary]#Help and support features#
+****
+This release introduces important enhancements to provide help and support for all ThoughtSpot users.
+[#9-2-0-cl-help]
+[discrete]
+=== In-product help
+
+With the new in-product help, you can search the documentation, training and community sites to find the information you're looking for. Links to documentation open in a window inside ThoughtSpot, so you can read the documentation while never leaving ThoughtSpot.
+
+To use the help, click the question mark icon image:icon-question-mark.png[Question Mark icon] to open the Information Center, and then click *Help*.
+
+[#9-2-0-cl-support]
+[discrete]
+=== AI-assisted chat support
+
+Now you can get live, chat-based support from anywhere, in a small self-contained window that floats on top of the ThoughtSpot UI. You can send a message, book a call with a product specialist, or search for answers in our documentation, training and community sites. Messages can be a product question, sales inquiry, feedback, or even a product idea.
+
+To use the chat-based support, click the support icon image:icon-chat-support.png[Chat support icon] in the lower-right corner of ThoughtSpot.
+
+Chat support is available to all customers in North America for the 9.2.0.cl release.
+****
+
+[#9-2-0-cl-first]
+=== For the First User
+
+Getting started with ThoughtSpot Cloud [.badge.badge-ga-relnotes]#GA#::
+The first user on the account has to complete a series of steps before other people can start using ThoughtSpot with your organization's data.
+For these instructions, see xref:ts-cloud-getting-started.adoc[Getting Started with ThoughtSpot Cloud].
+
+[#9-2-0-cl-analyst]
+=== For the Analyst
+[#ai-generated]
+AI-generated Worksheet column synonyms [.badge.badge-private-preview-relnotes]#Private Preview#::
+
+When you create a Worksheet, ThoughtSpot automatically creates synonyms for each column name. Users can easily start searching on your data, without knowing the exact names for every column. For example, if you have a column named `Product type`, ThoughtSpot might create a synonym such as `Product Category`. When a user searches for revenue by product category, for example, ThoughtSpot returns sales by product type. This feature must be enabled by {support-url}.
+For more information, see
+xref:data-modeling-visibility.adoc#automatic-synonyms[Create synonyms for a column].
+[#liveboard-note]
+Liveboard note tiles [.badge.badge-early-access-relnotes]#Early Access#::
+
+Add notes to your Liveboards, so that viewers of your Liveboards can quickly understand how to use the data and visualizations you gathered. Note tiles can provide an overview of a Liveboard or visualization, company branding through images, definitions of terms used in the Liveboard, and so on. This feature must be enabled by your administrator. See xref:liveboard-notes.adoc[Liveboard note tiles].
+[#upload-custom]
+Upload custom geo maps [.badge.badge-ga-relnotes]#GA#::
+Upload your own custom maps and visualize data on xref:chart-geo.adoc[geo charts] with regions that are specific to you and your organization.
++
+For more information, see xref:geomaps-custom.adoc[].
+[#parameters]
+Parameters [.badge.badge-ga-relnotes]#GA#::
+The Parameters feature is now GA and on by default. Any user can now create Parameters at the Answer level to optimize their data inquiries. Analysts can also create Worksheet Parameters that are available to all Worksheet users. Use Parameters to run different scenarios with adjustable values, without creating or modifying the constants in formulas for each new value. For more information, refer to xref:parameters-create.adoc[] and xref:parameters-use.adoc[].
+[#change-filter]
+Change filter order for Liveboard filters [.badge.badge-ga-relnotes]#GA#::
+
+Arrange Liveboard filters in the filter bar so that they are in a logical, coherent order, by dragging and dropping them to different spots in the list. This makes it easier for viewers of the Liveboard to understand and use the filters on the Liveboard. For more information, see xref:liveboard-filters.adoc#order[Change the filter order].
+[#tml-for]
+TML for Monitor alerts [.badge.badge-ga-relnotes]#GA#::
+TML for Monitor alerts is now GA and on by default. Export, edit, and import xref:monitor.adoc[KPI Monitor alerts] programmatically, using ThoughtSpot Modeling Language. For more information, see xref:tml-alerts.adoc#syntax-alerts[Syntax of the Monitor alert TML file].
+[#remove-attached]
+Remove attached files from scheduled emails [.badge.badge-ga-relnotes]#GA#:: For data security, you may choose to remove attached files from scheduled Liveboard emails. When this feature is enabled, scheduled Liveboard email recipients will receive an email with a link to the Liveboard, which they will need to sign in to see.To ensure that only signed-in users can access your data, contact {support-url} to enable this option. For more information, see xref:schedule-liveboards.adoc#disable-csv-pdf[Scheduled Liveboards].
+[#add-a]
+Add a custom message in the alert notification [.badge.badge-ga-relnotes]#GA#:: When creating an alert for a KPI chart, you can now include a custom message in the alert update email. You can use this feature to specify next steps the alert subscribers should take once the KPI reaches a certain threshold.
+[#disable-heatmap]
+Disable heatmap data labels [.badge.badge-ga-relnotes]#GA#::
+
+Optionally disable heatmap charts' data labels, and understand the chart quickly by scanning the heatmap colors. This makes complex heatmap charts with many data values easier to read. See xref:chart-heatmap.adoc#labels[Heatmap charts].
+[#show-timezone]
+Show timezone in scheduled Liveboards modal [.badge.badge-ga-relnotes]#GA#:: When scheduling Liveboards, you can now specify your timezone.
+[#search-suggestions]
+Search suggestions on columns with many values [.badge.badge-ga-relnotes]#GA#::
+For any column with a high cardinality, which is defined as more than 100,000 unique column values, ThoughtSpot does not index the column if the index type is `DEFAULT`. This means the column values do not show up in search suggestions. Previously, this limit was 1 million unique column values. This change improves performance, and reduces index times and memory usage.
++
+If you have existing columns with a cardinality between 100,000 and 1 million, and you use these columns' search suggestions regularly, ThoughtSpot will continue to index these columns.
++
+For more information, see xref:data-modeling-index.adoc#high-cardinality[High cardinality and performance].
+[#parameter-runtime]
+Parameter runtime overrides [.badge.badge-ga-relnotes]#GA#::
+
+Adjust Parameter values at runtime from Liveboard or Answer URLs, or using REST API v1 requests. For more information, see xref:parameters-use.adoc#runtime-overrides[Runtime overrides for Parameters] and https://developers.thoughtspot.com/docs/?pageid=runtime-params[Runtime Parameters^].
+[#scheduled-or]
+Scheduled or downloaded Liveboard PDF width [.badge.badge-ga-relnotes]#GA#::
+
+By default, scheduled and downloaded Liveboard PDFs now render at a width of 1920 px. This ensures that most Liveboard PDFs you download or schedule look the same as the Liveboards you see in ThoughtSpot. You can also change this default width to a different width for your company, by contacting {support-url}. See xref:liveboard-download.adoc#pdf-width[Download a Liveboard as a PDF] and xref:liveboard-schedule.adoc#pdf-width[Schedule a Liveboard job].
+[#specify-time]
+Specify time zone when scheduling Liveboards [.badge.badge-ga-relnotes]#GA#::
+
+When scheduling Liveboards, you can now specify your time zone. For more information, see xref:liveboard-schedule.adoc#frequency[Schedule a Liveboard job].
+
+[#group-aggregate]
+Group aggregate enhancements: filters [.badge.badge-ga-relnotes]#GA#:: Group aggregate filter enhancements are GA and on by default. Previously, when using group_aggregate formulas, users could use query_filters to include filters entered in the search bar in the formula's value, but it was difficult to write a formula that accepted filters from only a single column. +
+Starting with this release, you can specify column names within the ‘filters’ section of a group_aggregate formula, and any filter in your search bar referencing that column will be added to the formula. Filters entered in the search bar that are not on columns specified in the third argument of the group_aggregate formula will be ignored. For details, see xref:formulas-aggregation-flexible.adoc#groupagg-filters-enhancement[Group aggregation filters].
+[#group-aggregate-reag]
+Group aggregate enhancement: reaggregation [.badge.badge-beta-relnotes]#Beta#:: To reduce confusion when using aggregate formulas, the level of detail defined in group formulas is now respected at query level. For more information, see xref:formulas-aggregation-flexible.adoc#reaggregation-enhancement[Flexible aggregation functions]. +
+To reduce confusion when using aggregate formulas, the level of detail defined in group formulas is now respected at query level. For example, when trying to calculate the contribution of each store’s sales to the entire region, you might use a group_sum formula, where the sales at store level is divided by the sales at regional level. Your search would include the following columns: `Revenue`, `Customer nation`, `Regional Revenue formula`, and `Customer region`, where `Regional Revenue formula =  group_sum(Revenue, Customer Region)`. +
+According to the old reaggregation behavior, if a customer removed `Customer region` from the search bar, the level of detail in the formula would no longer be respected and the formula’s denominator would re-aggregate up to the total. In this case, the formula result would display revenue as a percentage of total revenue, rather than as a percentage of regional revenue. +
+Under the new aggregation behavior, the formula result will continue to display revenue as a percentage of each region, even if you remove `Customer region` from the search bar. Visualizations will also display the correct aggregation even if the grouping column is not added to the X-axis. +
+For more information, see xref:formulas-aggregation-flexible.adoc#reaggregation-enhancement[Flexible aggregation functions].
+
+[#data-labels]
+Data labels on a dark background [.badge.badge-ga-relnotes]#GA#::
+Data labels on a dark background are now GA and on by default. Labels that appear on a dark background now display in a lighter text color, making them easier to read.
+[#text-keywords]
+Text keywords enhancements [.badge.badge-ga-relnotes]#GA#::
+
+We improved the syntax of our text keywords, such as `begins with` and `contains`, to provide users with more flexibility. For example, the `contains` keyword now accepts expressions such as `product name contains 'shoes' or 'snickers'`. See the xref:keywords.adoc#text[Keyword reference].
++
+Additionally, if your query includes two or more `contains` phrases that modify the same column, ThoughtSpot now combines the phrases using `or` logic, instead of `and`. If you have existing Answers or visualizations using this `and` logic, ThoughtSpot will automatically update your queries after you upgrade to 9.2.0.cl, to ensure they return the same information. See xref:keywords.adoc#contains[the contains keyword].
+
+[#9-2-0-cl-business-user]
+=== For the Business User
+[#ai-generated-answers]
+AI-generated answers [.badge.badge-private-preview-relnotes]#Private Preview#:: You can now use natural language to search for answers to your business questions. To try it out, navigate to the Home page, select the search bar labeled *Ask any business question you have* and type your question. When you enter your question, you will see the AI generated answer appear, along with a list of related Answers created by users in your team.
++
+You can select the Worksheet to search on by clicking the Worksheet title in the left side of the search bar and selecting a new Worksheet from the dropdown. Worksheets with AI answers enabled display a triangular icon to the left of the Worksheet name: image:icon-ai-answer.png[AI answer enabled icon].
++
+To try out this feature, you must contact {support-url}.
+[#ai-suggested]
+AI-suggested searches [.badge.badge-private-preview-relnotes]#Private Preview#::
+The AI-suggested searches feature helps you think of relevant questions to ask of your own data source, by providing examples of searches. This feature is designed to help you get started if you are a new user of Search Data, or if you are working with a new Worksheet.
+For more information, see xref:search-ai-suggested.adoc[AI-suggested searches]. This feature must be enabled by {support-url}.
+[#liveboard-cross]
+Liveboard cross filters [.badge.badge-early-access-relnotes]#Early Access#::
+
+Click on any data point in your Liveboard and easily filter the entire Liveboard by that value. For example, if you select *California* in a geo chart on your Liveboard, and then select *Filter*, all the other visualizations only show data from California. A visualization for *Total sales by city*, for example, would only show sales for cities in California. This feature is also called _brushing and linking_. This feature must be enabled by your administrator. For more information about cross filters, see
+xref:liveboard-filters-cross.adoc[Liveboard cross filters].
+[#mandatory-liveboard]
+Mandatory Liveboard filters [.badge.badge-ga-relnotes]#GA#::
+
+Mandatory Liveboard filters are now GA. Mark certain filters in your Liveboard as mandatory. If you add mandatory filters to a Liveboard, the visualizations will only load after Liveboard viewers select values for the mandatory filters. Use mandatory filters for Liveboards that contain data that may not be relevant for everyone who must view and consume the Liveboard. Mandatory filters also lower query and performance costs.
++
+For more information, see xref:liveboard-filters-mandatory.adoc[].
+[#custom-comparison]
+Custom comparison points for KPI charts [.badge.badge-ga-relnotes]#GA#:: You can now set your KPI chart to display a percent change comparison between the most recent data point and a custom comparison point. For example, when searching for `sales monthly`, you can choose to see percent change between this month and the previous month, previous quarter, or previous year. For more information, see
+xref:chart-kpi.adoc#kpi-custom-comparison[Custom comparison points].
+[#change-analysis]
+Change analysis for KPI charts [.badge.badge-ga-relnotes]#GA#::
+KPI change analysis is now GA and on by default. You can now use change analysis to directly identify the key drivers for change in your KPIs.
++
+To access this feature, go to your KPI chart and select the caret icon to the right of the percent change label. The *Run change analysis* pop-up allows you to customize the attribute columns ThoughtSpot analyzes. ThoughtSpot runs change analysis for the most recent data point and the past comparison data point as per the KPI chart's configuration. For more information on change analysis, see xref:spotiq-change.adoc[Comparative analysis].
+Note that you need SpotIQ privileges to use the KPI change analysis feature.
+[#anomaly-detection]
+Anomaly detection for time-series KPI charts [.badge.badge-early-access-relnotes]#Early Access#:: You can now see anomalies in time-series KPI charts. Our new anomaly detection algorithm detects data which does not fall within the expected confidence intervals, while allowing for seasonal changes and growth over time. This feature must be enabled by your administrator. To try it out, open your KPI chart as an Answer, open the chart configuration menu, and select *Show anomalies*. See xref:time-series-anomaly.adoc[].
+[#thoughtspot-sync]
+ThoughtSpot Sync [.badge.badge-ga-relnotes]#GA#::
+You can now use ThoughtSpot Sync to sync data directly from an Answer or custom SQL view to the following apps: +
++
+--
+* xref:sync-gainsight.adoc[Gainsight]
+* xref:sync-zoho.adoc[Zoho]
+--
++
+Using ThoughtSpot Sync, you can push insights directly to your selected app, notify your teams, and view data in context. ThoughtSpot Sync automatically establishes a secure pipeline to the destination app and thus eliminates the need for building custom connectors.
+[#schedule-thoughtspot]
+Schedule ThoughtSpot Sync [.badge.badge-ga-relnotes]#GA#:: When scheduling a sync with an external app, you can now choose to schedule every 5, 10, 15, 20, 30, and 45 minutes, in addition to the other existing schedule options.
+
+[#hubspot-sync]
+HubSpot Sync mapping fields [.badge.badge-ga-relnotes]#GA#:: When creating a sync to HubSpot, you can now use email as a mapping field on the Contacts object type, as well as ContactID.
+[#apply-multiple]
+Apply multiple changes to charts at once [.badge.badge-ga-relnotes]#GA#:: The apply multiple changes feature is now GA and on by default. In previous releases, every time a user reordered the fields in the chart configuration panel, the chart reloaded. When creating a visualization with multiple fields, users often need to make multiple rearrangements to reach a desired chart. Now users can make multiple configurations and apply them at the same time rather than waiting in between each configuration. For more information, see
+xref:chart-x-axis.adoc[Reorder labels on the axis or legend].
+[#specify-format]
+Specify format when downloading charts and tables [.badge.badge-ga-relnotes]#GA#::
+
+We streamlined the file format options when downloading tables and charts from ThoughtSpot. You can download tables in XLSX, CSV, or PDF format, and download charts in XLSX, CSV, or PNG format. To try it out, open a chart or table, and select *Download* from the *more options* menu image:icon-more-10px.png[ellipsis icon]. For more information, see
+xref:search-download.adoc#download-chart-table[Download a chart or table].
+[#mobile-app]
+Mobile app Liveboard experience [.badge.badge-ga-relnotes]#GA#:: ThoughtSpot is updating the Liveboard experience for the mobile app. Mobile app users can now view KPI charts in Liveboards.
+
+[#mobile-app-load]
+Mobile app Load More button [.badge.badge-ga-relnotes]#GA#:: When using ThoughtSpot Mobile, you can now press the *Load More* button at the bottom of a table to see the next 100 rows of data.
+[#improvements-to-french]
+Improvements to French keywords [.badge.badge-ga-relnotes]#GA#::
+This release improves the translated French keywords. See xref:keywords-fr-FR.adoc[].
+[#notification-preferences]
+Notification preferences [.badge.badge-ga-relnotes]#GA#::
+In your user profile, you can now set the option of receiving email notifications when other users share Liveboards or answers with you, or when they request access to Liveboards or answers which you edit. These new preferences are enabled by default. See xref:user-profile.adoc#notification-prefs[Notification preferences].
+
+[#9-2-0-cl-data-engineer]
+=== For the Data Engineer
+[#sql-server]
+SQL Server connection [.badge.badge-ga-relnotes]#GA#:: You can now create connections from ThoughtSpot to SQL Server. For details, see xref:connections-sql-server.adoc[SQL Server].
+[#generic-jdbc]
+Generic JDBC connection [.badge.badge-ga-relnotes]#GA#:: You can now create connections from ThoughtSpot to Generic JDBC databases. For details, see xref:connections-genericjdbc.adoc[Generic JDBC].
+[#certify-amazon]
+Certify Amazon Aurora and Amazon Relational Database Service (RDS) for PostgreSQL [.badge.badge-ga-relnotes]#GA#:: You can now connect to and query Amazon Aurora and Amazon RDS for PostgreSQL databases.
+[#databricks-catalog]
+Databricks Catalog field [.badge.badge-ga-relnotes]#GA#:: When creating a connection to Databricks, you can now enter your catalog name under the *Catalog* field. For more information, see xref:connections-databricks-add.adoc[Add a Databricks connection].
+[#create-a-sync]
+Create a sync as an admin [.badge.badge-ga-relnotes]#GA#:: When creating a sync to an external app, admin users will no longer see destinations created by other users in the *Destinations* dropdown menu. Admin users will still be able to see a list of all destinations created by users in their organization when they navigate to the *Destinations* tab in the Data workspace.
+[#delete-table]
+Delete table columns using TML [.badge.badge-ga-relnotes]#GA#::
+
+Remove columns from tables in ThoughtSpot by deleting them in the tables' TML files. We support deleting a column from a TML file and removing that column's dependencies in the same zip file import. Note that if the deletion of a column fails, the whole import will fail. For more information, see xref:scriptability.adoc#delete[Deleting columns, joins, and RLS rules].
+[#edit-join]
+Edit join conditions using TML [.badge.badge-ga-relnotes]#GA#::
+
+Use TML to directly edit a join condition by editing the TML file's `on` parameter. This replaces the existing process of deleting and recreating the join in TML or the ThoughtSpot application. For more information, see xref:tml-joins.adoc#syntax-joins[TML join syntax].
+[#join-creation]
+Join creation for views [.badge.badge-beta-relnotes]#Beta#::
+We standardized the method of creating joins for all data objects in ThoughtSpot. When creating a join from a view, users are now directed to a *Create join* page where they can choose a connection, name the join, and map the source and destination columns.
+
+[#9-2-0-cl-it-ops-engineer]
+=== For the IT/Ops Engineer
+[#private-preview]
+Private Preview features [.badge.badge-ga-relnotes]#GA#::
+In this release, administrators can contact {support-url} to enable Private Preview features, which are complete, and available for select customers to try before they reach GA, when they are enabled by default. Then, administrators can selectively enable or disable this feature set for users and groups, using the *Can preview ThoughtSpot Sage* user privilege. For more information, see xref:release-lifecycle.adoc#private-preview[Private Preview features] and xref:privileges-end-user.adoc#preview-sage[Understanding privileges].
+[#cross-region]
+Cross-Region Disaster Recovery [.badge.badge-ga-relnotes]#GA#::
+
+Cross-Region Disaster Recovery allows ThoughtSpot to recover your ThoughtSpot instance in a secondary cloud region in the case of a failure of the primary cloud region where ThoughtSpot is running. This ensures that if one cloud region fails, ThoughtSpot can start in another region, guaranteeing minimal downtime.
+//See xref:business-continuity.adoc#disaster-recovery[Data Protection and Disaster Recovery].
+[#object-usage]
+Object Usage Liveboard [.badge.badge-ga-relnotes]#GA#:: Use the Object Usage Liveboard to easily track how specific objects (Liveboards, Answers, Worksheets, or tables) are trending over time. Our new visualizations allow you to understand adoption on the object-level, and filter on a specific user or users to see usage on the user-level. For more information, see xref:object-usage-liveboard.adoc[Object Usage Liveboard].
+
+
+[#9-2-0-cl-developer]
+=== For the Developer
+
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

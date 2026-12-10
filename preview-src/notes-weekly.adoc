@@ -1,22 +1,187 @@
 = Weekly release notes
 :experimental:
-:page-last_updated: Feb 23, 2026
+:page-last_updated: Oct 30, 2026
 :linkattrs:
-:page-role: borderless-tables dated-updates
 :description: These weekly release notes include information about enhanced features and fixes which are released on a weekly basis.
-:jira: SCAL-278217, SCAL-280996, SCAL-281927, SCAL-280886, SCAL-281156, SCAL-283473, SCAL-278723, SCAL-284023, SCAL-264083, SCAL-280423, SCAL-288834, SCAL-293915, SCAL-296024, SCAL-296606, SCAL-221340, SCAL-299403, SCAL-301088, SCAL-301041, SCAL-298693, SCAL-301658, SCAL-301811, SCAL-299991, SCAL-313211, SCAL-312267, SCAL-313800, SCAL-315352
+:jira: SCAL-278217, SCAL-280996, SCAL-281927, SCAL-280886, SCAL-281156, SCAL-283473, SCAL-278723, SCAL-284023, SCAL-264083, SCAL-280423, SCAL-288834, SCAL-293915, SCAL-296024, SCAL-296606, SCAL-221340, SCAL-299403, SCAL-301088, SCAL-301041, SCAL-298693, SCAL-301658, SCAL-301811, SCAL-299991, SCAL-313211, SCAL-312267, SCAL-313800, SCAL-315352, SCAL-337359, SCAL-344923, SCAL-312012, SCAL-327254
+
+++++
+<style>
+.badge-enhance-relnotes {
+    display: inline-block;
+    margin-top: -5px;
+    margin-right: -8px;
+    font-size: 13px;
+    text-align: center;
+    position: relative;
+    padding: 4.5px 5px 3px;
+    top: -1px;
+    color: #0d652d;
+    background-color: #bcf7d7;
+    font-weight: 500;
+    border-radius: 6px;
+    width: 96px;
+}
+
+.badge-fix-relnotes {
+    display: inline-block;
+    margin-top: -5px;
+    margin-right: -8px;
+    font-size: 13px;
+    text-align: center;
+    position: relative;
+    padding: 4.5px 5px 3px;
+    top: -1px;
+    color: #174ea6;
+    background-color: #a9e8ff;
+    font-weight: 500;
+    border-radius: 6px;
+    width: 96px;
+}
+
+.badge-early-access-relnotes {
+    margin-top: -5px;
+}
+
+.doc table.tableblock, .doc table.tableblock>*>tr>* {
+    border-bottom: 0px solid #e1e1e1 !important;
+    margin-top: 0px;
+}
+</style>
+++++
 
 The following release notes cover weekly changes to the ThoughtSpot Cloud release. These enhancements and fixes are automatically deployed to customer instances. For the latest monthly release notes see the xref:notes.adoc[{version} release notes].
 
+[#oct-30-2026]
+== Oct 30, 2026
+// jira: SCAL-327253, SCAL-336755. docs jira: SCAL-327254
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| When you import a Snowflake semantic view, ThoughtSpot can now bring its `verified_queries` and `ai_sql_generation` instructions into Spotter memory. ThoughtSpot uses AI to translate these fields into memory on the Model it creates, so Spotter applies the same example questions and SQL guidance that you defined in Snowflake.
+
+This feature is in Early Access. To enable it, contact {support-url}. For more information, see xref:snowflake-semantic-integration.adoc#spotter-memory[Import Spotter memory from semantic views].
+|====================
+
+// [#oct-23-2026]
+// == Oct 23, 2026
+////
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The `POST /api/rest/2.0/metadata/search` endpoint now accepts an optional `liveboard_details` parameter. You can use it to choose which parts of a Liveboard's metadata details (filters, tabs, layouts, visualizations, parameter overrides, personalized views) are returned in the response.
+
+Leaving out parts you don't need, especially visualizations, can make responses smaller and faster. The parameter applies when `include_details` is `true` and `liveboard_response_version` is `V2`. If you don't send it, the response is the same as before, and personalized views are only included when you request them.
+|====================
+////
+
+[#oct-19-2026]
+== Oct 19, 2026
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now effortlessly create Models in ThoughtSpot– with no more need to take things step by step, you can now select your connection, describe your ideal use case, and SpotterModel handles the rest. For more information, see xref:spotter-model-create.adoc#auto-model[Autonomous Model generation].
+|====================
+
+
+
+[#oct-09-2026]
+== Oct 09, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now access memory generation for Liveboards from the Spotter optimization tab on a Model. Click View added Liveboards to see all Liveboards with current memory on the Memory sources tab. For more information, see xref:spotter-liveboard-learn.adoc#memory-model[Generate Liveboard memory from a Model].
+|====================
+
+[#oct-05-2026]
+== Oct 05, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter fast mode:: Spotter now recognizes when a question can be answered without deeper reasoning effort and takes a shorter route to the answer. You don't have to do anything differently — you ask the same way, and Spotter decides. Questions that need deeper analysis continue through the standard path automatically.
+
+What you get::
+
+Noticeably faster answers (<15s) on the everyday analytical questions that make up most of a session.
++
+The chart appears fast, so you can start reading the result while the supporting  written commentary finish loading.
++
+Your data model context,  instructions, and Spotter memory are all still applied.
++
+Follow-up questions carry the full context of the conversation, so they stay fast too.
+
+For more information, see xref:spotter-getting-started.adoc#fast-mode[Spotter fast mode].
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Improved liveboard performance and filter response times for complex models when rendering Liveboards and processing interactive filter selections.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When you publish an object from the primary org to one or more orgs, ThoughtSpot no longer sends notification emails to the admins of the receiving orgs. Published objects still appear in each receiving org as before. This change avoids a large number of notification emails during bulk publishing.
+|====================
+
+[#sep-28-2026]
+== Sep 28, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Updating the value of a connection variable bound to a password field did not take effect on the connection. After a password variable was updated, the connection continued to use the old credential because the internal credential cache was not invalidated when the variable value changed. Non-sensitive variable fields such as database name and username were unaffected. This issue is resolved. Password variable updates are now correctly propagated to the connection on next use, without requiring a workaround.
+|====================
+
 [#sep-21-2026]
-== September 21, 2026
+== Sep 21, 2026
 [cols="10%,90%a", grid=none, frame=none]
 |====================
 |[.badge.badge-enhance-relnotes]#Enhancement#| We now support OAuth and OAuth with PKCE for Snowflake connections in Analyst Studio. For more information, see xref:analyst-studio-connect-snowflake.adoc[].
 |====================
 
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the Spotter Analytics Liveboard showed a blank model name for some conversations when used in *Auto Mode*. Spotter now captures and records the model name for all conversation types, including *Auto Mode* sessions.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where Spotter Analyst did not follow admin-configured instructions for selecting a model when responding to user questions. Spotter Analyst now correctly follows the configured routing instructions to select the appropriate model.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where download permissions were not correctly enforced for Spotter-generated files when role-based access control (RBAC) was enabled. Users could download files they did not have permission to access, while users with the correct permissions were blocked from downloading. Download permissions for Spotter-generated files are now applied correctly based on the user's assigned privileges.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where manually triggering a data build did not pick up the latest metadata changes, causing Search, Spotter, and Liveboard results to reflect outdated data. This issue is resolved. Manual data build triggers now correctly use the latest available metadata.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue in embedded deployments where Liveboard filter dropdowns showed empty or incorrect values when runtime filters were applied via the embed configuration. Filter dropdowns now correctly reflect runtime filter values.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where  where token requests passing user attributes with `persist_option: REPLACE` caused intermittent authentication failures and service instability. This issue is now resolved.
+|====================
+
+[#sep-14-2026]
+== Sep 14, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the indexing service experienced a rapid surge in memory usage when processing high-cardinality columns with long text or URL values (>2000 bytes). This caused cluster instability and intermittent degradation in rendering Search, Spotter, and Liveboard for instance. The indexing service now handles high-cardinality data without unbounded memory growth.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where background queries tagged as `SECURE_SAMPLING` were not routed to the Snowflake warehouse configured in Connection Configuration. Secure sampling queries are now routed correctly according to the configured Connection Configuration settings.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where Japanese-locale users could not complete the Org deletion flow. When using an IME (Input Method Editor) to type the required confirmation word in the Org deletion flow, intermediate composition keystrokes were processed incorrectly, producing garbled text that never matched the required confirmation string and deletion operation could not be performed. The confirmation dialog now correctly handles IME composition input for Japanese locale.
+|====================
+
 [#sep-07-2026]
-== September 07, 2026
+== Sep 07, 2026
 [cols="10%,90%a", grid=none, frame=none]
 |====================
 |[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where importing a Table TML with Row-Level Security (RLS) rules that reference columns in joined tables failed with an Invalid GUID error or lost join paths. TML exports and imports across clusters and Orgs now correctly preserve join path metadata for secured tables.
@@ -28,14 +193,14 @@ The following release notes cover weekly changes to the ThoughtSpot Cloud releas
 |====================
 
 [#aug-31-2026]
-== August 31, 2026
+== Aug 31, 2026
 [cols="10%,90%a", grid=none, frame=none]
 |====================
 |[.badge.badge-fix-relnotes]#Fix#|Fixed an issue in multi-org deployments where the Model unpublish wizard incorrectly blocked unpublishing even when a Model had no actual dependents. The *Unpublish* wizard now correctly evaluates Model-level dependencies, consistent with the information shown on the Model's *Dependents* tab.
 |====================
 
 [#aug-17-2026]
-== August 17, 2026
+== Aug 17, 2026
 [cols="10%,90%a", grid=none, frame=none]
 |====================
 |[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where Snowflake connections configured with a variable-based password could cause intermittent authentication failures and temporary account lockouts. Connections using variable-based secret fields are now correctly resolved before indexing queries are dispatched to Snowflake.
@@ -60,7 +225,7 @@ This update will roll out gradually throughout August 2026, with completion expe
 |====================
 
 [#aug-10-2026]
-== August 10, 2026
+== Aug 10, 2026
 [cols="10%,90%a", grid=none, frame=none]
 |====================
 |[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the indexing service could run out of memory due to an excessive number of retained metadata snapshots, particularly in multi-org deployments. This caused intermittent failures in Search, Spotter, and Liveboard rendering. The number of snapshots pinned by indexing processes is now limited, reducing memory pressure and improving indexing stability.
@@ -279,7 +444,7 @@ and Group Admins can now retrieve full group role details via the v2.0 API as ex
 === Spotter
 [cols="10%,90%a", grid=none, frame=none]
 |====================
-|[.badge.badge-fix-relnotes]#Fix#| Because Asana has sunset its previous MCP server, we have removed Asana as a default connector in Spotter. You can still xref:spotter-connectors.adoc#register[register Asana as a connector], but an Asana admin must first link:https://developers.asana.com/docs/integrating-with-asanas-mcp-server[create and configure an OAuth app in Asana^].
+|[.badge.badge-enhance-relnotes]#Fix#| Because Asana has sunset its previous MCP server, we have removed Asana as a default connector in Spotter. You can still xref:spotter-connectors.adoc#register[register Asana as a connector], but an Asana admin must first link:https://developers.asana.com/docs/integrating-with-asanas-mcp-server[create and configure an OAuth app in Asana^].
 |====================
 
 [#may-11-2026]

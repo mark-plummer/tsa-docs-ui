@@ -1,0 +1,31 @@
+<script>
+  /* Color scheme handoff from the ThoughtSpot app (what's new, snippet layout), same contract as the in-product Help.
+     The app appends ?color-scheme=light|dark to the iframe URL. Only the values light and dark are valid. If the
+     param is missing the page is light, unless the user arrived from another page on this origin, in which case the
+     scheme kept in sessionStorage is reused. Runs in <head> so the first paint is already correct.
+     Sets data-color-scheme (what snippet-dark.css keys off). data-theme is pinned to light: that is the docs site's
+     own theme switch (saved preference / OS setting) and must not leak into the in-product frame. */
+  (function () {
+    var scheme = null;
+    try {
+      var m = /[?&]color-scheme=(light|dark)(?:&|#|$)/.exec(window.location.search ? window.location.search : '');
+      if (m) {
+        scheme = m[1];
+        try { window.sessionStorage.setItem('color-scheme', scheme); } catch (e) {}
+      } else {
+        var internal = false;
+        try {
+          internal = !!document.referrer && new URL(document.referrer).origin === window.location.origin;
+        } catch (e) {}
+        if (internal) {
+          try { scheme = window.sessionStorage.getItem('color-scheme'); } catch (e) {}
+        } else {
+          try { window.sessionStorage.removeItem('color-scheme'); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    if (scheme !== 'dark') scheme = 'light';
+    document.documentElement.setAttribute('data-color-scheme', scheme);
+    document.documentElement.setAttribute('data-theme', 'light');
+  })();
+</script>

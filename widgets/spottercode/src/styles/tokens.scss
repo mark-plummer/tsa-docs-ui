@@ -1,0 +1,90 @@
+// Theme tokens. The --fa-* structure comes from developer-docs; surfaces are remapped onto the docs
+// site's own variables (defined on :root, which still reach into the shadow tree). The accent stays
+// SpotterCode blue so it is recognisably the same assistant on both sites.
+:host {
+    --fa-bg:                 var(--panel-background, #fff);
+    --fa-panel-bg:           var(--panel-background, #fff);
+    --fa-surface:            #F6F8FA;
+    --fa-surface-hover:      #eef1f5;
+    --fa-border:             var(--panel-border-color, #EAEDF2);
+    --fa-border-strong:      var(--panel-border-color, #e3e6eb);
+    --fa-text:               var(--body-font-color, #1d232f);
+    --fa-text-secondary:     #5f6368;
+    --fa-text-muted:         #7b8190;
+    --fa-accent:             #2770ef;
+    --fa-accent-hover:       #1a5fd4;
+    --fa-btn-primary-pressed: #1a5fd4;
+    --fa-btn-secondary-bg:         #fff;
+    --fa-btn-secondary-bg-hover:   #F6F8FA;
+    --fa-btn-secondary-bg-pressed: #eef1f5;
+    --fa-user-bubble-bg:     #e8eaed;
+    --fa-user-bubble-border: #e8eaed;
+    --fa-scrollbar:          #d0d4db;
+    --fa-scrollbar-hover:    #a5acb9;
+    --fa-scroll-btn-bg:      #fff;
+    --fa-scroll-btn-border:  #e0e4ea;
+    --fa-shadow:             0 4px 16px 0 rgba(25, 35, 49, 0.10);
+    --fa-shadow-hover:       0 8px 24px 0 rgba(25, 35, 49, 0.16);
+    --fa-panel-shadow:       -4px 0 24px 0 rgba(25, 35, 49, 0.10);
+    --fa-input-border-idle:  #d0d4db;
+    --fa-input-row-border:   #dfe3ea;
+    --fa-conversation-bg:    #f2f6fa;
+    --fa-header-border:      #eaedf2;
+    // The site's .subnav::after glow is hidden where the panel overlaps it, so the panel redraws it at its top
+    // edge (see .floating-assistant__panel::before) at the site's own strength: 25% in light mode, 15% in dark.
+    --fa-top-accent:         0.25;
+    --fa-suggestion-bg:      #e8eaed;
+    --fa-suggestion-bg-hover: #dcdfe4;
+    --fa-fade-color:         var(--fa-conversation-bg);
+    --fa-code-inline-bg:     #f1f4f8;
+    --fa-code-inline-border: #e3e6eb;
+    --fa-hover-overlay:      rgba(0, 0, 0, 0.06);
+    --fa-panel-wash-1:       rgba(255, 120, 160, 0.3);
+    --fa-panel-wash-2:       rgba(160, 100, 255, 0.2);
+    --fa-panel-wash-3:       rgba(100, 160, 255, 0.3);
+}
+
+:host([data-theme='dark']) {
+    --fa-bg:                 #26282C;
+    --fa-panel-bg:           var(--panel-background, #252525);
+    --fa-surface:            #26282C;
+    --fa-surface-hover:      #2f333b;
+    --fa-border:             var(--panel-border-color, #3d3d3d);
+    --fa-border-strong:      var(--panel-border-color, #3d3d3d);
+    --fa-text:               var(--body-font-color, #d4d4d4);
+    --fa-text-secondary:     #9098a8;
+    --fa-text-muted:         #8b949e;
+    --fa-accent:             #71a1f4;
+    --fa-accent-hover:       #abc7f9;
+    --fa-btn-primary-pressed: #cedcf5;
+    --fa-btn-secondary-bg:         #2f3237;
+    --fa-btn-secondary-bg-hover:   #3a3d43;
+    --fa-btn-secondary-bg-pressed: #60656c;
+    --fa-user-bubble-bg:     #26282C;
+    --fa-user-bubble-border: #34363C;
+    --fa-scrollbar:          #3a3f4b;
+    --fa-scrollbar-hover:    #545b6b;
+    --fa-scroll-btn-bg:      #2a3142;
+    --fa-scroll-btn-border:  #3a4255;
+    --fa-shadow:             0 4px 16px 0 rgba(0, 0, 0, 0.4);
+    --fa-shadow-hover:       0 8px 24px 0 rgba(0, 0, 0, 0.5);
+    // Black alone barely shows against the near-black page, so pair a larger, stronger shadow with a
+    // faint light hairline on the panel's left edge.
+    --fa-panel-shadow:       -12px 0 48px 0 rgba(0, 0, 0, 0.75), -2px 0 12px 0 rgba(0, 0, 0, 0.6), -1px 0 0 0 rgba(255, 255, 255, 0.1);
+    --fa-input-border-idle:  #3a3f4b;
+    --fa-input-row-border:   var(--fa-header-border); // matches the header's bottom border
+    --fa-conversation-bg:    #0a082d;
+    --fa-header-border:      #34363c;
+    --fa-top-accent:         0.15;
+    --fa-suggestion-bg:      var(--fa-surface);
+    --fa-suggestion-bg-hover: var(--fa-surface-hover);
+    --fa-fade-color:         var(--fa-conversation-bg);
+    --fa-code-inline-bg:     #2a3142;
+    --fa-code-inline-border: #3a4255;
+    --fa-hover-overlay:      rgba(255, 255, 255, 0.08);
+    // Same wash hues at much lower opacity: on the dark panel the light-mode opacities read as a
+    // saturated band instead of a soft glow.
+    --fa-panel-wash-1:       rgba(255, 120, 160, 0.10);
+    --fa-panel-wash-2:       rgba(160, 100, 255, 0.07);
+    --fa-panel-wash-3:       rgba(100, 160, 255, 0.10);
+}

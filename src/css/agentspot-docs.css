@@ -1,0 +1,636 @@
+/*
+ * AgentSpot docs layouts: default-agentspot-docs, default-agentspot-docs-wide, default-agentspot-docs-release-notes
+ * and home-branch-agentspot-docs. Everything is scoped to `body.agentspot-docs`, so the original agentspot layouts
+ * (default-agentspot-no-index*, home-branch-agentspot-no-index, ...) are untouched.
+ *
+ * Light mode follows https://www.thoughtspot.com/agentspot: white page, lavender -> peach gradient across the top
+ * 500px, near-black text, indigo accent (#6360bd).
+ * Dark mode follows the AgentSpot app's dark theme: #16161a -> #0f0f13 page with peach glows near the top, white
+ * text, #24242a surfaces.
+ *
+ * Theme selection uses the same mechanism as vars.css: `:root[data-theme="dark"]` when the reader picked dark,
+ * `:root:not([data-theme="light"])` + prefers-color-scheme when they follow the OS.
+ */
+
+/* ---------- Palette: light (default) ---------- */
+body.agentspot-docs {
+  background-color: var(--as-page-bg);
+
+  --as-accent: #6360bd;
+  --as-accent-strong: #4842a6;
+  --as-ink: #09090b;
+  --as-ink-soft: #3f3f46;
+  --as-ink-muted: #71717a;
+  --as-line: rgba(9, 9, 11, 0.1);
+  --as-line-strong: rgba(9, 9, 11, 0.18);
+  --as-header-line: rgba(247, 169, 138, 0.35);
+  --as-surface: #fff;
+  --as-surface-soft: #faf7f5;
+  --as-surface-hover: rgba(99, 96, 189, 0.07);
+  --as-field-bg: rgba(9, 9, 11, 0.035);
+  --as-field-bg-hover: rgba(9, 9, 11, 0.06);
+  --as-field-border: rgba(9, 9, 11, 0.09);
+  --as-popover-bg: #fff;
+  --as-popover-shadow: 0 16px 40px rgba(72, 66, 166, 0.16), 0 2px 6px rgba(9, 9, 11, 0.06);
+  --as-tag-bg: rgba(99, 96, 189, 0.12);
+  --as-tag-fg: #4842a6;
+  --as-focus-ring: rgba(99, 96, 189, 0.25);
+  --as-header-bg: rgba(255, 255, 255, 0.72);
+  --as-nav-bg: #fff;
+  --as-page-bg: #fff;
+  --as-page-gradient:
+    linear-gradient(rgba(255, 255, 255, 0) 70%, #fff 100%),
+    linear-gradient(195.25deg, #d7d5ff 2.67%, #fceddd 47.92%, #fff 100.61%);
+  --as-page-glow:
+    radial-gradient(520px 340px at 12% 640px, rgba(255, 223, 190, 0.3) 0%, rgba(255, 223, 190, 0) 70%),
+    radial-gradient(480px 320px at 88% 760px, rgba(255, 223, 190, 0.26) 0%, rgba(255, 223, 190, 0) 68%);
+
+  /* Existing site variables, re-pointed at the AgentSpot palette */
+  --body-background: var(--as-page-bg);
+  --body-font-color: var(--as-ink-soft);
+  --panel-background: var(--as-surface-soft);
+  --panel-border-color: var(--as-line);
+  --scrollbar-track-color: transparent;
+  --scrollbar-thumb-color: rgba(9, 9, 11, 0.18);
+  --scrollbar_hover-thumb-color: rgba(9, 9, 11, 0.32);
+  --navbar-background: var(--as-header-bg);
+  --navbar-font-color: var(--as-ink);
+  --navbar_hover-background: var(--as-surface-hover);
+  --navbar-button-background: var(--as-surface);
+  --navbar-button-border-color: var(--as-line-strong);
+  --navbar-button-font-color: var(--as-ink);
+  --navbar-menu-border-color: var(--as-header-line);
+  --navbar-menu-background: var(--as-surface);
+  --navbar-menu-font-color: var(--as-ink);
+  --navbar-menu_hover-background: var(--as-surface-hover);
+  --nav-background: transparent;
+  --nav-border-color: var(--as-line);
+  --nav-heading-font-color: var(--as-ink);
+  --nav-muted-color: var(--as-ink-muted);
+  --nav-panel-divider-color: var(--as-line);
+  --nav-secondary-background: var(--as-surface-soft);
+  --nav-item-hover-background: var(--as-surface-hover);
+  --toolbar-background: transparent;
+  --toolbar-border-color: var(--as-line);
+  --toolbar-font-color: var(--as-ink-muted);
+  --toolbar-muted-color: var(--as-ink-muted);
+  --doc-font-color: var(--as-ink-soft);
+  --heading-font-color: var(--as-ink);
+  --section-divider-color: var(--as-line);
+  --link-font-color: var(--as-accent-strong);
+  --link_hover-font-color: var(--as-accent);
+  --toc-font-color: var(--as-ink-muted);
+  --toc-heading-font-color: var(--as-ink);
+  --toc-border-color: var(--as-line);
+  --footer-background: var(--as-surface-soft);
+  --search-input-color: var(--as-ink);
+  --search-input-background: var(--as-surface);
+  --search-input-border-color: var(--as-line-strong);
+
+  /* No subnav in these layouts */
+  --subnav-height: 0;
+  --body-top: var(--navbar-height);
+}
+
+/* ---------- Palette: dark ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs {
+    --as-accent: #f9c4a3;
+    --as-accent-strong: #f9c4a3;
+    --as-ink: rgba(255, 255, 255, 0.92);
+    --as-ink-soft: rgba(255, 255, 255, 0.78);
+    --as-ink-muted: rgba(255, 255, 255, 0.55);
+    --as-line: rgba(255, 255, 255, 0.08);
+    --as-line-strong: rgba(255, 255, 255, 0.16);
+    --as-header-line: rgba(255, 255, 255, 0.08);
+    --as-surface: #24242a;
+    --as-surface-soft: #1c1c21;
+    --as-surface-hover: rgba(255, 255, 255, 0.07);
+    --as-field-bg: rgba(255, 255, 255, 0.05);
+    --as-field-bg-hover: rgba(255, 255, 255, 0.08);
+    --as-field-border: rgba(255, 255, 255, 0.1);
+    --as-popover-bg: #2c2c32;
+    --as-popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --as-tag-bg: rgba(249, 196, 163, 0.16);
+    --as-tag-fg: #f9c4a3;
+    --as-focus-ring: rgba(249, 196, 163, 0.28);
+    --as-header-bg: rgba(22, 22, 26, 0.72);
+    --as-nav-bg: #16161a;
+    --as-page-bg: #0f0f13;
+    --as-page-gradient: linear-gradient(#16161a 0%, #0f0f13 100%);
+    --as-page-glow:
+      radial-gradient(1088px 480px at 38.6% 88px, rgba(249, 196, 163, 0.38) 0%, rgba(249, 196, 163, 0.2) 32%, rgba(249, 196, 163, 0.06) 60%, rgba(0, 0, 0, 0) 88%),
+      radial-gradient(864px 384px at 52.3% 128px, rgba(247, 170, 138, 0.2) 0%, rgba(247, 170, 138, 0.07) 46%, rgba(0, 0, 0, 0) 80%),
+      radial-gradient(832px 320px at 56.8% 104px, rgba(255, 246, 239, 0.2) 0%, rgba(255, 246, 239, 0.063) 34%, rgba(0, 0, 0, 0) 68%),
+      radial-gradient(736px 288px at 65.9% 168px, rgba(251, 218, 164, 0.106) 0%, rgba(251, 218, 164, 0.035) 34%, rgba(0, 0, 0, 0) 74%),
+      radial-gradient(480px 224px at 34.1% 224px, rgba(242, 157, 126, 0.07) 0%, rgba(0, 0, 0, 0) 74%);
+    --scrollbar-thumb-color: rgba(255, 255, 255, 0.2);
+    --scrollbar_hover-thumb-color: rgba(255, 255, 255, 0.35);
+    --panel-background: #1c1c21;
+    --navbar-button-background: #24242a;
+    --navbar-menu-background: #24242a;
+    --nav-secondary-background: #1c1c21;
+    --footer-background: #0c0c0f;
+    --link-font-color: #f9c4a3;
+    --link_hover-font-color: #ffdcc4;
+    --search-input-background: #24242a;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs {
+  --as-accent: #f9c4a3;
+  --as-accent-strong: #f9c4a3;
+  --as-ink: rgba(255, 255, 255, 0.92);
+  --as-ink-soft: rgba(255, 255, 255, 0.78);
+  --as-ink-muted: rgba(255, 255, 255, 0.55);
+  --as-line: rgba(255, 255, 255, 0.08);
+  --as-line-strong: rgba(255, 255, 255, 0.16);
+  --as-header-line: rgba(255, 255, 255, 0.08);
+  --as-surface: #24242a;
+  --as-surface-soft: #1c1c21;
+  --as-surface-hover: rgba(255, 255, 255, 0.07);
+  --as-field-bg: rgba(255, 255, 255, 0.05);
+  --as-field-bg-hover: rgba(255, 255, 255, 0.08);
+  --as-field-border: rgba(255, 255, 255, 0.1);
+  --as-popover-bg: #2c2c32;
+  --as-popover-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --as-tag-bg: rgba(249, 196, 163, 0.16);
+  --as-tag-fg: #f9c4a3;
+  --as-focus-ring: rgba(249, 196, 163, 0.28);
+  --as-header-bg: rgba(22, 22, 26, 0.72);
+  --as-nav-bg: #16161a;
+  --as-page-bg: #0f0f13;
+  --as-page-gradient: linear-gradient(#16161a 0%, #0f0f13 100%);
+  --as-page-glow:
+    radial-gradient(1088px 480px at 38.6% 88px, rgba(249, 196, 163, 0.38) 0%, rgba(249, 196, 163, 0.2) 32%, rgba(249, 196, 163, 0.06) 60%, rgba(0, 0, 0, 0) 88%),
+    radial-gradient(864px 384px at 52.3% 128px, rgba(247, 170, 138, 0.2) 0%, rgba(247, 170, 138, 0.07) 46%, rgba(0, 0, 0, 0) 80%),
+    radial-gradient(832px 320px at 56.8% 104px, rgba(255, 246, 239, 0.2) 0%, rgba(255, 246, 239, 0.063) 34%, rgba(0, 0, 0, 0) 68%),
+    radial-gradient(736px 288px at 65.9% 168px, rgba(251, 218, 164, 0.106) 0%, rgba(251, 218, 164, 0.035) 34%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(480px 224px at 34.1% 224px, rgba(242, 157, 126, 0.07) 0%, rgba(0, 0, 0, 0) 74%);
+  --scrollbar-thumb-color: rgba(255, 255, 255, 0.2);
+  --scrollbar_hover-thumb-color: rgba(255, 255, 255, 0.35);
+  --panel-background: #1c1c21;
+  --navbar-button-background: #24242a;
+  --navbar-menu-background: #24242a;
+  --nav-secondary-background: #1c1c21;
+  --footer-background: #0c0c0f;
+  --link-font-color: #f9c4a3;
+  --link_hover-font-color: #ffdcc4;
+  --search-input-background: #24242a;
+}
+
+/* ---------- Page background ---------- */
+/* The oval PNGs are replaced by the gradient: reuse the existing full-page .bg-ovals layer (it sits behind .body). */
+body.agentspot-docs .bg-oval {
+  display: none;
+}
+
+body.agentspot-docs .bg-ovals {
+  background-image: var(--as-page-gradient);
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: 100% 500px;
+}
+
+body.agentspot-docs .bg-ovals::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--as-page-glow);
+  background-repeat: no-repeat;
+  background-size: 100% 1200px;
+  filter: blur(40px);
+}
+
+/* ---------- Header ---------- */
+/* Transparent over the page gradient at the top; picks up a translucent blurred background and a hairline once the
+   page is scrolled (body.is-scrolled, set by src/js/20-agentspot-docs-header.js), so content slides behind it. */
+body.agentspot-docs .navbar {
+  background: transparent;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  border-bottom: 1px solid transparent;
+  color: var(--navbar-font-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease, backdrop-filter 0.2s ease, -webkit-backdrop-filter 0.2s ease;
+}
+
+body.agentspot-docs.is-scrolled .navbar {
+  background: var(--as-header-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--as-header-line);
+}
+
+body.agentspot-docs .subnav {
+  display: none;
+}
+
+/* AgentSpot | Docs lockup */
+body.agentspot-docs .navbar-brand .navbar-item.agentspot-docs-brand {
+  align-items: center;
+  align-self: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+}
+
+body.agentspot-docs .navbar-brand .agentspot-docs-brand :not(:last-child) {
+  padding-right: 0;
+}
+
+body.agentspot-docs .agentspot-docs-brand-logo {
+  display: block;
+  height: 28px; /* matches the logo on thoughtspot.com/agentspot (h-7) */
+  width: auto;
+  max-width: none;
+}
+
+body.agentspot-docs .agentspot-docs-brand-logo.dark-only {
+  display: none;
+}
+
+body.agentspot-docs .agentspot-docs-brand-divider {
+  align-self: center;
+  background: var(--as-ink);
+  display: block;
+  height: 25px;
+  /* space either side matches the ThoughtSpot | DOCS logo (~16.6px left, ~17.4px right, measured from the ink; the
+     AgentSpot logo file carries ~4px of its own padding on the right, hence the smaller left margin) */
+  margin-left: 12.5px;
+  opacity: 0.35;
+  width: 1px;
+}
+
+body.agentspot-docs .agentspot-docs-brand-word {
+  color: var(--as-ink);
+  font-family: var(--body-font-family);
+  /* sized to match the DOCS lettering in the ThoughtSpot | DOCS logo (about 39px wide, 10px cap height) */
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-left: 16.5px;
+  text-transform: uppercase;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .agentspot-docs-brand-logo.light-only {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) body.agentspot-docs .agentspot-docs-brand-logo.dark-only {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .agentspot-docs-brand-logo.light-only {
+  display: none;
+}
+
+:root[data-theme="dark"] body.agentspot-docs .agentspot-docs-brand-logo.dark-only {
+  display: block;
+}
+
+@media (max-width: 480px) {
+  body.agentspot-docs .agentspot-docs-brand-logo {
+    height: 24px;
+  }
+
+  body.agentspot-docs .agentspot-docs-brand-divider {
+    margin-left: 10px;
+  }
+
+  body.agentspot-docs .agentspot-docs-brand-word {
+    margin-left: 12px;
+  }
+}
+
+/* SpotLine AI button: the base rule hard-codes a dark-navy border and hover fill */
+body.agentspot-docs .ask-ai-btn {
+  background: var(--as-field-bg);
+  border: 1px solid var(--as-field-border);
+  border-radius: 9999px;
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .ask-ai-btn:hover {
+  background: var(--as-field-bg-hover);
+  border-color: var(--as-line-strong);
+  color: var(--as-ink);
+}
+
+/* Theme toggle + mobile menu icon: dark ink in light mode, white in dark mode */
+body.agentspot-docs .theme-toggle {
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .mobile-nav-toggle {
+  filter: brightness(0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .mobile-nav-toggle {
+    filter: brightness(0) invert(1);
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .mobile-nav-toggle {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- Sidebar nav ---------- */
+@media screen and (max-width: 1023.5px) {
+  /* the slide-over nav must be opaque on mobile, otherwise page content shows through it */
+  body.agentspot-docs .nav {
+    background: var(--as-nav-bg);
+  }
+}
+
+/* ---------- Search (Algolia) ----------
+ * The Algolia script skins the header search dark navy in BOTH of its themes (its "theme_docs_light" class is the
+ * navy one), and header.css hard-codes a navy border. These rules re-skin the input, the results dropdown and the
+ * full-screen results overlay from the AgentSpot palette so they work on the light page as well as the dark one.
+ * Selectors use [class*="theme_docs_"] to out-rank the script's `.algolia_search_wrapper.theme_docs_*` rules.
+ */
+body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper[class*="theme_docs_"].inline input[type="search"].ais-SearchBox-input,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline.header_algolia_search .ais-SearchBox-input {
+  background-color: var(--as-field-bg);
+  border: 1px solid var(--as-field-border);
+  border-radius: 9999px;
+  color: var(--as-ink);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper[class*="theme_docs_"].inline input[type="search"].ais-SearchBox-input:hover {
+  background-color: var(--as-field-bg-hover);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline.header_algolia_search .ais-SearchBox-input::placeholder {
+  color: var(--as-ink-muted);
+  opacity: 1;
+}
+
+body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper[class*="theme_docs_"].inline input[type="search"].ais-SearchBox-input.focused,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline.header_algolia_search .ais-SearchBox-input.focused {
+  background-color: var(--as-field-bg);
+  border-color: var(--as-accent);
+  box-shadow: 0 0 0 2px var(--as-focus-ring);
+  outline: none;
+}
+
+/* magnifier + clear (x) icons are white images: turn them into dark ink in light mode */
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .search_wrapper form::before,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .clear_search {
+  filter: brightness(0) opacity(0.4);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline.header_algolia_search .search_wrapper form::before {
+  left: 14px;
+}
+
+/* the Cmd+K hint chip */
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .search_wrapper form::after {
+  background-color: var(--as-field-bg-hover);
+  color: var(--as-ink-muted);
+}
+
+/* inline results dropdown */
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline .hits_parent_container {
+  background-color: var(--as-popover-bg);
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].inline .hits_parent_container.expanded {
+  border: 1px solid var(--as-line-strong);
+  border-radius: 1rem;
+  box-shadow: var(--as-popover-shadow);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] h2,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a h3,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a h4,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a h5,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container .ais-Hits--empty {
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container .ais-Hits--empty,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a p.matches {
+  color: var(--as-ink-muted);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a .tag {
+  background-color: var(--as-tag-bg);
+  color: var(--as-tag-fg);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] a.view_more {
+  color: var(--as-accent-strong);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container [data-hit-container] li > a:hover,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .hits_parent_container ol li.focused > a:first-child {
+  background-color: var(--as-surface-hover);
+}
+
+/* full-screen "View more" results */
+body.agentspot-docs .full_screen_search_wrapper {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search {
+  background-color: var(--as-popover-bg);
+  border: 1px solid var(--as-line-strong);
+  border-radius: 1rem;
+  box-shadow: var(--as-popover-shadow);
+  scrollbar-color: var(--scrollbar-thumb-color) transparent;
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .search_wrapper,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .filter_tabs,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refineme {
+  border-color: var(--as-line);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .ais-SearchBox-input {
+  background-color: var(--as-field-bg);
+  border: 1px solid var(--as-field-border);
+  border-radius: 9999px;
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .filter_tabs a {
+  background-color: var(--as-surface-hover);
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .filter_tabs a.active {
+  background-color: var(--as-accent);
+  color: #fff;
+}
+
+:root[data-theme="dark"] body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .filter_tabs a.active {
+  color: #16161a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .filter_tabs a.active {
+    color: #16161a;
+  }
+
+  :root:not([data-theme="light"]) body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .search_wrapper form::before,
+  :root:not([data-theme="light"]) body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .clear_search {
+    filter: none;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .search_wrapper form::before,
+:root[data-theme="dark"] body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"] .clear_search {
+  filter: none;
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refinement_filters h3,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refinement_filters h4,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refinement_filters ul li .ais-RefinementList-labelText,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .more_filters .ais-ToggleRefinement-labelText,
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .more_filters .ais-RefinementList-labelText {
+  color: var(--as-ink);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refinement_filters .ais-RefinementList-showMore {
+  color: var(--as-accent-strong);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .more_filters {
+  background-color: var(--as-surface-hover);
+}
+
+/* the script paints these borders the same navy as its panel background to hide/show them */
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .hits_parent_container.expanded {
+  border-bottom-color: var(--as-popover-bg);
+}
+
+body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_search .refinement_filters {
+  border-left-color: var(--as-line);
+}
+
+/* ---------- Desktop: line the search box up with the body text ----------
+ * The search box + SpotLine AI button start at the same x as the article text instead of being centred in the bar.
+ * .navbar-search-wrapper covers the area to the right of the sidebar (like <main>), and .navbar-search-inner mirrors
+ * `main > .content` (same max-width, centred, 2rem padding) plus the .doc 1rem padding, so the two share a left edge
+ * at every window width. (A calc()/max() version breaks the build's CSS minifier, hence the extra element.)
+ */
+.navbar-search-inner {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+@media screen and (min-width: 1024px) {
+  body.agentspot-docs .navbar-search-wrapper {
+    bottom: 0;
+    justify-content: center;
+    left: calc(300 / var(--rem-base) * 1rem); /* sidebar width */
+    padding: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  body.agentspot-docs .navbar-search-inner {
+    box-sizing: border-box;
+    flex: 0 1 auto;
+    max-width: calc(var(--doc-max-width--desktop) + var(--toc-width--widescreen) + 4rem);
+    padding-left: 3rem; /* main > .content 2rem + .doc 1rem */
+    padding-right: 6rem; /* clear of the theme toggle */
+    width: 100%;
+  }
+
+  body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper {
+    flex: 1 1 auto;
+    max-width: 600px;
+    min-width: 0;
+    width: auto;
+  }
+
+  /* let the search field shrink with its (max 600px) wrapper instead of holding a fixed 600px width */
+  body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper .search_wrapper,
+  body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper .ais-SearchBox,
+  body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper form {
+    width: 100%;
+  }
+
+  body.agentspot-docs .navbar-search-wrapper .algolia_search_wrapper input[type="search"] {
+    width: 100% !important;
+  }
+
+  body.agentspot-docs .navbar-menu {
+    margin-left: auto;
+  }
+}
+
+/* ---------- Card-link boxes ---------- */
+/* Warm tinted fill instead of the shared purplish/white default. Light: #fcf6ee (hover #f7ede2), dark: #312a28 (hover #40362f);
+   hover steps a little darker (light) / lighter (dark) so the card reads as interactive without a big colour jump. Borders: #efbba3 in light, the same colour at 50%
+   opacity in dark, unchanged on hover. */
+body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content,
+body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content {
+  background: #fcf6ee;
+  border-color: #efbba3;
+}
+
+body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover,
+body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover {
+  background: #f7ede2;
+  border-color: #efbba3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content,
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content {
+    background: #312a28;
+    border-color: rgba(239, 187, 163, 0.5);
+  }
+
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover,
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover {
+    background: #40362f;
+    border-color: rgba(239, 187, 163, 0.5);
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content,
+:root[data-theme="dark"] body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content {
+  background: #312a28;
+  border-color: rgba(239, 187, 163, 0.5);
+}
+
+:root[data-theme="dark"] body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover,
+:root[data-theme="dark"] body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover {
+  background: #40362f;
+  border-color: rgba(239, 187, 163, 0.5);
+}
+
+/* Hover arrow on card-links: same accent in both themes (the shared rules in doc.css use purple #3d2894 in light mode
+   and cyan #9fe9ff in dark mode; those are still there and apply to the other layouts). To go back to them, delete the
+   three rules below. */
+body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
+body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
+  background-color: #d08e68;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
+  :root:not([data-theme="light"]) body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
+    background-color: #d08e68;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
+:root[data-theme="dark"] body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
+  background-color: #d08e68;
+}

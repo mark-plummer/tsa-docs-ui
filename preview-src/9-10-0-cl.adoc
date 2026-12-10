@@ -1,0 +1,171 @@
+= 9.10.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 9.10.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in February 2024.
+
+== ThoughtSpot Cloud 9.10.0.cl
+
+[#9-10-0-cl-analyst]
+=== For the Analyst
+
+// Naomi -- scal-182100, documentation JIRA scal-201040
+[#renaming-columns]
+Renaming columns [.badge.badge-ga-relnotes]#GA#::
+You can now rename columns in an Answer and see the new name reflected on the table header, tooltips, legend, and chart configuration menu. Changes made to an Answer are not reflected in the underlying Worksheet. For more information, see xref:chart-column-axis-rename.adoc#column-rename[Rename a table column].
+
+// Naomi -- scal-174127, documentation JIRA scal-201041
+[#thoughtspot-sync]
+ThoughtSpot Sync for Google BigQuery [.badge.badge-beta-relnotes]#Beta#::
+Using ThoughtSpot Sync, you can now sync data directly from an Answer or a custom SQL view, to your Google BigQuery cloud data warehouse. To enable this feature, contact {support-url}.
+For more information, see xref:sync-gbq.adoc[Sync to Google BigQuery].
+
+// Naomi -- scal-176730, documentation JIRA scal-201311
+[#thoughtspot-sync-unsaved]
+ThoughtSpot Sync from unsaved Answers [.badge.badge-ga-relnotes]#GA#:: You can now create syncs from Answers without saving first.
+
+//Mary -- scal-143396
+//Customized Tooltips:: You can now customize the tooltips that are displayed on charts to provide users with information that leads to better insights.
+
+
+////
+// Mary -- SCAL-158469.
+Functional enhancements for verified Liveboards::
+Easily find verified Liveboards with trusted content and sort Liveboards to view verified content. Request verification of Liveboards and cancel requests when needed.
+////
+
+
+[#9-10-0-cl-business-user]
+=== For the Business User
+
+
+
+
+// Naomi -- scal-169683, documentation JIRA scal-201035
+[#null-and]
+Null and missing values in charts [.badge.badge-ga-relnotes]#GA#::
+You can now choose how null and missing values appear in line, column, and bar charts in ThoughtSpot. Null and missing values appear as bars of 1 pixel width on bar and column charts. You can choose whether to display null date values as zero values, line breaks, or an average of proximate values on a line chart. Rather than showing a sharp decline to zero every time there is null or missing data on your line chart, you can see the missing values represented as line breaks or averages of the closest values instead. For more information, see
+xref:chart-null-missing.adoc[Null and missing values in charts].
+
+////
+// Naomi -- scal-175485, scal-177391. actually EA.
+Ask Sage:: You can now conversationally search ThoughtSpot using natural language, asking follow-up questions for further clarification or to take your analysis in a new direction. To access Ask Sage, ask a question using the Natural Language Search interface on the Home page, and click *Ask a follow up*.
+For more information, see xref:ask-sage.adoc[Ask Sage].
+////
+
+// Naomi -- scal-141936, scal-176265, documentation JIRA scal-178860
+[#iterative-change]
+Iterative change analysis [.badge.badge-beta-relnotes]#Beta#::
+You can now drill down on specific columns in change analysis, in order to identify change drivers within your data. For example, if you run an analysis on sales monthly and find out that the 'jacket' item type changed the most, you can easily drill down on jacket sales and identify which region contributed the most to the change in sales. For more information, see xref:spotiq-change.adoc#iterative[Iterative change analysis].
+
+// Naomi -- SCAL-127727, documentation jira scal-201033
+[#contextual-alert]
+Contextual alert creation on KPI charts [.badge.badge-ga-relnotes]#GA#:: ThoughtSpot now preserves the filters you use on a KPI when you create a Monitor alert. Users with view access to the underlying Liveboard can now receive alert emails for filtered KPIs without saving the filters on the Liveboard. For more information, see xref:monitor.adoc[Monitor alerts].
+
+// Naomi -- SCAL-159819, documentation jira scal-201314
+[#thoughtspot-for]
+ThoughtSpot for Slack [.badge.badge-early-access-relnotes]#Early Access#::
+You can now ask ThoughtSpot questions using Slack. Install the ThoughtSpot Slack app, add it to a Slack channel, and you can ask questions of your data sources in natural language. ThoughtSpot answers in chart format. For more information, see xref:spotter-app-for-slack.adoc[].
+
+// Naomi -- scal-159515, documentation JIRA scal-201031
+[#commenting-on]
+Commenting on Liveboards [.badge.badge-ga-relnotes]#GA#:: You can now add or reply to comments, tag other users, or subscribe to comment threads directly on a Liveboard. Users can point out insights or reach out for clarification without leaving ThoughtSpot. To try it out, click the comment icon to the right of the edit icon, and select the data point you would like to comment on. For more information.
+
+// Naomi -- scal-173345, scal-89341, documentation jira: scal-201032
+[#anomaly-insights]
+Anomaly insights with Monitor alerts for time-series KPI [.badge.badge-ga-relnotes]#GA#::
+When you receive an email alert about a threshold or scheduled alert, ThoughtSpot now surfaces any anomalies found in your KPI. You can see the expected range of values, and click a link to view your KPI in the original Liveboard. To enable this feature, contact your administrator. For more information, see
+xref:monitor.adoc#early-access[Monitor].
+
+
+
+// Naomi -- scal-166121, documentation jira scal-201034. actually EA.
+[#chart-customizations]
+Chart customizations [.badge.badge-early-access-relnotes]#Early Access#:: You can now access advanced chart customization settings for Answers by selecting the *Edit chart configuration* icon image:icon-gear-10px.png[chart customization icon] and selecting *Advanced settings*. Use these settings to adjust the size and appearance of tooltips, regression lines, gridlines, and chart backgrounds.
+//For more information, see xref:chart-settings-advanced.adoc[Advanced chart settings].
+
+// Naomi -- scal-141936. actually beta. spotiq-change.adoc#iterative
+[#run-change]
+Run change analysis iteratively [.badge.badge-ga-relnotes]#GA#:: You can now drill down on specific columns in change analysis, in order to identify change drivers within your data. When you right-click on an attribute value in the change analysis window to drill down, ThoughtSpot adds the attribute value as a filter and re-calculates change analysis for the specific window of time specified in your original search. For more information, see xref:spotiq-change.adoc#iterative[Iterative change analysis].
+
+// Naomi -- scal-147558, scal-201036
+[#change-analysis]
+Change analysis: remember personalized columns [.badge.badge-early-access-relnotes]#Early Access#::
+Users with edit permissions on a Liveboard can set their preferred attribute columns through the change analysis window and select *Apply to all users* to keep those selections for any subsequent change analysis calculations on that Liveboard. Individual users can still override these preferences for their own calculations. For more information, see xref:spotiq-change.adoc#remember-personalized[Remember personalized columns].
+
+
+
+// Naomi -- scal-156247, documentation JIRA scal-201037
+[#natural-language]
+Natural language search chart type [.badge.badge-ga-relnotes]#GA#:: You can now specify the answering chart type when you use Natural Language Search. For example, search for "sales by region pie chart", and the results appear in pie chart format.
+//For more information, see xref:ai-answers.adoc[].
+
+// Naomi -- scal-177253, documentation JIRA scal-201038
+[#add-formula]
+Add formula or parameter to Answer [.badge.badge-ga-relnotes]#GA#::
+You can now add a formula or parameter to an Answer by navigating to the *Category* image:icon-by-category.png[Category view] or *A to Z* image:icon-a-to-z.png[Alphabetical view] view of the Data panel, clicking *+ Add*, and selecting *Formula* or *Parameter*.
+
+//Mary -- scal-134503
+[#functional-enhancements]
+Functional enhancements for verified Liveboards [.badge.badge-ga-relnotes]#GA#:: Easily find verified Liveboards marked with banners, and icons. Sort search results to view content tagged as verified. Request verification of Liveboards and cancel requests when needed. For more information, see xref:liveboard-verify.adoc[Verify Liveboards].
+
+// Mark -- SCAL-178264
+[#ai-highlights]
+AI Highlights [.badge.badge-beta-relnotes]#Beta#:: With AI Highlights, you get quick insights on how top metrics have changed in your Liveboard, dramatically reducing the time to derive insights from your KPIs.
+For more information, see xref:liveboard-ai-highlights.adoc[].
+
+//Mary scal-174139, scal-158579, scal-174139
+[#roles-and]
+Roles and more granular access privileges [.badge.badge-ga-relnotes]#GA#:: ThoughtSpot introduces role-based access control (RBAC) to allow for more granular access privileges. Use roles to apply privileges customized for your organizational needs.
+ThoughtSpot includes some standard roles to help existing customers transition to RBAC. RBAC is supported in Primary Orgs. To enable RBAC, contact {support-url}. For more information, see xref:rbac.adoc[Understand RBAC and privileges].
+
+//scal-159581, scal-102588, scal-95381, scal-165060, scal-161325, scal-154973, scal-142097, scal-102588, scal-158204
+[#mobile-enhancements]
+Mobile enhancements [.badge.badge-ga-relnotes]#GA#:: We made the following improvements to ThoughtSpot mobile:
+
+* We simplified the sign in process for the ThoughtSpot mobile app. You can now enter your company email to receive an email with a magic link login, rather than entering the server URL.
+* ThoughtSpot now supports IAMv2 login.
+* You can now change your ThoughtSpot locale through the Mobile app. When your locale is updated, ThoughtSpot translates labels, date formats and number formats to match the default for your country and language.
+* You can now use SpotIQ analysis to directly identify the key drivers for recent change in your KPIs in ThoughtSpot Mobile. KPI change analysis allows you to drill down into the causes of change in your KPIs and customize the insights generated by SpotIQ.
+To access this feature, go to your KPI chart and select the caret icon to the right of the percent change label. The *Run change analysis* pop-up allows you to customize the columns ThoughtSpot analyzes. Note that ThoughtSpot runs change analysis between the two most recent data points defined by the KPI’s time bucket (for example, `daily` or `weekly`).
+* We introduced improved deep linking to ThoughtSpot mobile. When you click a link you no longer need to choose whether you want to view the link in your default mobile browser or the ThoughtSpot app. The default behavior is to open the link in ThoughtSpot if it is supported.
+* You can now receive ThoughtSpot mobile push notifications. Receive push notifications when a Liveboard or Answer is shared with you. Monitor scheduled and threshold alerts with push notifications.
+
+[#9-10-0-cl-data-engineer]
+
+=== For the Data Engineer
+
+// Naomi -- scal-166158, documentation JIRA scal-201042
+[#google-cloud]
+Google Cloud SQL for MySQL connection [.badge.badge-ga-relnotes]#GA#:: We added support for xref:connections-google-cloud-sql-mysql.adoc[Google Cloud SQL for MySQL].
+
+// Naomi -- scal-118895, documentation JIRA SCAL-201045
+[#validate-metadata]
+Validate metadata for connections [.badge.badge-ga-relnotes]#GA#::
+You can now validate connections to discover any changes in metadata after the connection was created. When you validate a connection, ThoughtSpot provides a JSON file containing details on the metadata changes. Once alerted to a metadata change, you can use TML to update the connection.
+
+////
+// Naomi -- scal-158415
+Row-level security in custom calendars:: We now support row-level security in custom calendars.
+////
+
+// Mark -- SCAL-161198
+[#looker-modeler]
+Looker Modeler connection [.badge.badge-ga-relnotes]#GA#:: You can now create a connection to Looker Modeler. For more information, see xref:connections-looker.adoc[Looker Modeler].
+
+
+// Naomi -- scal-169065, documentation JIRA scal-201046
+[#dbt-public]
+dbt public API [.badge.badge-ga-relnotes]#GA#:: dbt core users can now use the dbt public API to upload dbt project files to ThoughtSpot. Use the dbt sync API to upload your dbt project's zip files.
+
+// Naomi -- scal-169614, documentation JIRA scal-201047
+[#dbt-version]
+dbt version 1.7 [.badge.badge-ga-relnotes]#GA#:: ThoughtSpot now supports dbt version 1.7.
+
+[#9-10-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

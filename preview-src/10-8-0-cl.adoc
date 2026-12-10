@@ -1,0 +1,283 @@
+= 10.8.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 10.8.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in April 2025.
+
+== ThoughtSpot Cloud 10.8.0.cl
+
+[#10-8-0-cl-business-user]
+=== For the Business User
+
+Help and support features [.badge.badge-ga-relnotes]#GA#:: In this release we introduce a unified help and support experience in ThoughtSpot.
++
+To open help and support, click the question mark icon.
++
+Just like the original information center, you can access *Help*, *Getting started*, and *What's new*. Now, you can also access support, and see the version of ThoughtSpot that you are currently using. The original support icon which appeared in the bottom right corner of ThoughtSpot has been removed.
++
+In addition to these features, your ThoughtSpot administrator can add custom links, which appear under the *Contact support* menu item.
++
+NOTE: We are gradually making this available to customers, so if you don't see it immediately after your instance is upgraded, it should appear within one month.
++
+Chat support changes::: With support, you can still send a message, book a call with a product specialist, or search for answers in our documentation, training, and community sites, using the help and support menu to open the support window.
++
+NOTE: If you currently have your in-product support feature disabled, the *Contact support* menu option will display *Report a problem* instead.
+
+////
+// Naomi. jira: SCAL-218237. docs jira: SCAL-239699
+Spotter feedback in conversation::
+You can now give feedback on AI-generated Answers in Spotter without interrupting your searching conversation. When marking an Answer incorrect, you can now edit the underlying search, save, and review the search query tokens making up the Answer. If you mark an Answer correct, you can review and save the underlying search query tokens so Spotter remembers your choices in the future for similar questions.
++
+For more information, see xref:spotter-getting-started.adoc#learnability[Coach Spotter within a conversation].
+////
+////
+// Mary – jira: SCAL-233271. docs jira:SCAL-245110
+[#spotter-shortcuts]
+Spotter shortcuts [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces Spotter shortcuts that allow you to select from existing verified data constructs, including columns, filter values, and search data keywords. These shortcuts allow you to mix natural language and deterministic inputs when using Spotter. To enable this feature, contact {support-url}.
++
+For more information, see
+xref:spotter-getting-started.adoc#spotter-shortcuts[Spotter shortcuts].
+////
+
+
+// Mark. jira: SCAL-224576. docs jira: SCAL-240479
+[#parameters-in]
+Parameters in column names in charts and tables [.badge.badge-ga-relnotes]#GA#:: You can now add a parameter as a variable to the table header, column names, and axis names of a chart. Any references to the parameter in a Liveboard or Answer automatically update to show the current value of the parameter.
++
+For more information, see xref:charts.adoc#parameters[Parameters in axis and column names of charts and tables].
+
+[#blended-axes]
+Blended axes in pivot table charts [.badge.badge-ga-relnotes]#GA#::
+In this release, we introduce a new way of adding multiple measures to pivot table charts called blended axes. With blended axes, you can group measures and control them through a system-defined chip called Values in the chart configuration settings. This chip acts like an attribute, with the different measures as its unique values. You can place measures anywhere across rows and columns in your pivot table. You can also place measures in rows of pivot tables instead of columns. This makes it possible to have more combinations and configurations of charts, and compare multiple measures together.
++
+For more information, see xref:chart-pivot-table.adoc#blended-axes-pivot[Blended axes in a pivot table].
+
+// Naomi – jira: SCAL-215657. docs jira: SCAL-243597
+[#alerts-by]
+Alerts by attribute [.badge.badge-early-access-relnotes]#Early Access#::
+You can now set KPI alerts to trigger when a selected attribute changes. This can include changes in the value of the attribute, such as an increase in sales by percentage by state, or a scheduled alert to trigger on a weekly basis.
++
+For example, if you wanted to create an alert for a KPI tracking sales of different phones by brand, you could choose the intended brands as attributes and set an alert to be notified when sales for those specific brands dropped by 5%. To enable this feature, contact your administrator.
++
+For more information, see xref:monitor-alert-attributes.adoc[Alerts by attribute].
+
+// Naomi. jira: SCAL-230974. docs jira: SCAL-243212
+[#kpi-change]
+KPI change analysis [.badge.badge-ga-relnotes]#GA#::
+The following changes to change analysis for KPI charts are now available to all users and on by default:
++
+--
+* To open change analysis on a KPI chart, click the *Analyze change* button at the bottom of the chart.
+* When opening change analysis on a KPI, users see a summary of all changes.
+* KPI anomalies no longer appear as red points on the sparkline, they are labeled as out of the expected range of values.
+--
++
+For more information, see
+xref:chart-kpi.adoc#change-analysis[KPI change analysis].
+
+// Naomi. jiras: SCAL-231100, SCAL-231009, SCAL-215985 . docs jira: ?
+[#new-languages]
+New languages support [.badge.badge-ga-relnotes]#GA#::
+In this release ThoughtSpot supports the following new system languages:
++
+--
+- English (New Zealand)
+- xref:keywords-de-CH.adoc[German (Switzerland)]
+- xref:keywords-es-MX.adoc[Spanish (Mexico)]
+--
+
+// Naomi. jira: SCAL-233663. docs jira: SCAL-239444
+[#bilingual-keywords]
+Bilingual keywords for Japanese [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports bilingual keywords for the Japanese locale. When your system language is set as Japanese, you can now enter keywords in either English or Japanese while searching.
++
+For more information, see xref:keywords-ja-JP.adoc[日本語 Keyword reference].
+
+// Mary. jira: SCAL-235114. docs jira: SCAL-242800
+[#currency-formatting]
+Currency formatting for Japanese [.badge.badge-beta]#Beta#::
+ThoughtSpot introduces whole number formatting for Japanese Yen (JPY) currency. To enable this feature, contact {support-url}.
++
+For more information, see
+xref:data-modeling-patterns.adoc[Set number, date, and currency formats].
+
+// Mary. jira: SCAL-240782. docs jira: SCAL-247610
+[#include-or]
+Include or exclude cover and filter pages from a Liveboard PDF [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot Liveboard PDFs include a cover page and filter pages that contain information about the filters applied. You can now use the *PDF Options* checkboxes to choose to include or exclude these page when downloading or scheduling a Liveboard PDF. To enable this feature, contact {support-URL}.
++
+For more information, see xref:liveboard-download.adoc[Download a Liveboard as a PDF].
+
+
+
+// Mary. jira: SCAL-237236. docs jira: SCAL-246082
+[#number-formatting]
+Number formatting on attributes [.badge.badge-beta-whats-new]#Beta#::
+ThoughtSpot introduces enhanced number formatting controls for measures that are marked as attributes in the data source. Use this enhanced formatting to ensure that measures marked as attributes are formatted with the appropriate number format. To enable this feature, contact {support-url}.
++
+For more information, see xref:data-modeling-patterns.adoc#num-format-attr[Set number, date, and currency formats].
+
+[#iterative-change]
+Iterative change analysis enhancements [.badge.badge-ga-relnotes]#GA#::
+The following new features are available in iterative change analysis:
++
+- Undo, redo and reset functionality.
+- Header information now displays the source and Answer name for easy reference.
+- Answer description and layout have been redesigned to improve readability and engagement.
+- Attribute value suggestions to encourage more effective iterative analysis.
+- Updates to the visual design to improve usability.
++
+For more information, see xref:spotiq-change.adoc#iterative[Iterative change analysis].
+
+// Mark. jiras: SCAL-221862. docs jira: SCAL-248276
+// PM: Rahul PJP.
+
+
+
+
+
+
+
+
+[#10-8-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. jira: SCAL-226681. docs jira: SCAL-246580
+[#migrate-spotter]
+Migrate Spotter feedback using TML [.badge.badge-ga-relnotes]#GA#::
+You can now migrate feedback between Models using the feedback TML file. Select the more options icon image:icon-more-10px.png[more options icon] on the Model and hover over the TML section to import or export the TML file containing your feedback.
++
+For more information, see xref:spotter-migrate-legacy.adoc[Migrate Spotter feedback using TML] and xref:tml-coaching.adoc[TML for feedback].
+
+
+
+
+
+
+
+[#10-8-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Mary. jira: SCAL-231869. docs jira: SCAL-242802
+[#override-null]
+Override null or empty values with a custom value [.badge.badge-beta-whats-new]#Beta#::
+ThoughtSpot introduces a feature to override displayed \{Null} and \{Empty} values with a customizable value. This allows you to define how null data values appear to better meet your organization's specific needs. To enable this feature, contact {support-url}.
++
+For more information, see xref:filter-null.adoc[How NULL and blank values are displayed].
+
+
+// Mark – jira: SCAL-233945. docs jira: SCAL-242708.
+[#create-your]
+Create your own charts with Muze Studio [.badge.badge-beta-relnotes]#Beta#:: Leverage ThoughtSpot's in-house charting library, Muze, to build custom charts on the fly. A developer can create new chart types by writing the code for them in the code builder. To enable this feature, contact your ThoughtSpot administrator.
++
+For more information, see
+xref:chart-create.adoc[Creating charts with Muze Studio].
+
+// Mark. jira: SCAL-224609. docs jira: SCAL-248456
+// PM: Samridh
+[#model-knowledge]
+Model knowledge cards [.badge.badge-ga-relnotes]#GA#:: Model knowledge cards are now available to all users and on by default. With knowledge cards, you can now see more detail about tables and columns before you add them to a Model. To view the knowledge card, click the knowledge card button, and then click the table or column. For more information, see xref:models.adoc#knowledge-cards[Knowledge cards].
+
+
+// Mary. jira: SCAL-224198. docs jira: SCAL-225298
+[#join-cardinality]
+Join cardinality change for global joins [.badge.badge-ga-relnotes]#GA#::
+Join cardinality change for global joins is now available to all users and on by default. You can now change the cardinality of a join (1:1, 1:Many, Many:1) without needing to delete and remake the join.
++
+For more information, see
+xref:join-add.adoc#change-join-cardinality[Change join cardinality].
+
+// Naomi. jira: SCAL-234949. docs jira: SCAL-246579
+[#natural-language]
+Natural Language Search queries in Query Stats Worksheet [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now distinguishes between regular query consumption and Spotter queries within the Query Stats Worksheet.
++
+For more information, see xref:system-model.adoc[System Worksheets, tables, and views].
+
+// Naomi. jira: SCAL-226981. docs jira: SCAL-243429
+[#oauth-for]
+OAuth for Denodo using Proof Key for Code Exchange (PKCE) [.badge.badge-ga-relnotes]#GA#:: We now support OAuth with PKCE for Denodo. For more information, see
+xref:connections-denodo-add.adoc[Add a Denodo connection].
+
+// Naomi – jira: SCAL-212284. docs jira: SCAL-246469
+[#redesigned-connection]
+Redesigned Connection creation [.badge.badge-early-access-relnotes]#Early Access#::
+We redesigned and streamlined the process to create a Connection. Set up your Connection in four easy steps by selecting a data source, configuring the Connection, selecting databases, and selecting tables. To enable this feature, contact your administrator.
++
+For more information, see xref:connection-configuration.adoc[New connection configuration experience].
+
+//Mary. JIRA: SCAL-217624. docs JIRA: ?
+[#chart-type]
+Chart type displayed in SQL [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now displays the chart type when you view the SQL query used to generate the chart.
+For more information, see xref:charts.adoc[Query SQL].
+
+
+
+
+
+// Naomi. jira: SCAL-206474. docs jira: SCAL-235082
+[#bridge-support]
+Bridge support for Oracle, SAP HANA, and SQL Server [.badge.badge-ga-relnotes]#GA#::
+Bridge provides options to securely connect your data source with ThoughtSpot Cloud, as an alternative to PrivateLink, VPC Peering, or VPN tunnels. We added support for Bridge for the following connectors:
++
+--
+* Oracle
+* SAP HANA
+* SQL Server
+--
++
+For more information, see xref:connections-bridge.adoc[Bridge connectivity for Cloud Data Warehouses and Databases].
+
+
+
+// Mary. jira: SCAL-231977. docs jira: SCAL-243142
+[#support-cookieless]
+Support cookieless authentication flow for OAuth [.badge.badge-ga-relnotes]#GA#::
+Authenticating your cloud data warehouse (CDW) with cookies disabled is now available for all users and enabled by default. Previously, you would encounter a 404 error and be unable to connect if cookies were disabled.
+
+
+
+// Mary. doc jira:SCAL-248775 - bug fix with customer impacts
+[#org-administrator]
+Org administrator capabilities [.badge.badge-ga-relnotes]#GA#::
+A cluster administrator within an Org has the same capabilities as the Org's administrator. Connections created by the cluster administrator are not visible to Org administrators. All other entities, including tables, Models, and any other dependent objects are visible to the Org administrator.
++
+For more information, see xref:orgs-administration-overview.adoc[Cluster administrators and Org administrators].
+
+
+[#10-8-0-cl-it-ops]
+=== For the IT/Ops Engineer
+
+// Mary. jira: SCAL-227896. docs jira: SCAL-?
+[#security-update]
+Security update to end-user license agreement [.badge.badge-ga-relnotes]#GA#::
+With the introduction of multifactor authentication (MFA) in ThoughtSpot, customers are prompted to review and acknowledge a new end-user license agreement (EULA). This EULA includes information about the risks associated with disabling MFA. You are prompted to review this EULA when ThoughtSpot introduces MFA support to your cluster. You are also prompted to review this EULA if you disable MFA on an existing cluster.
+
+
+// Mary. doc jira:SCAL-248776
+[#multifactor-authentication]
+Multifactor authentication for customers using local authentication [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports multifactor authentication (MFA) for customers using local authentication powered by Enhanced IAM with IAM v2. Use MFA to enable secure access to your ThoughtSpot instance for your local auth users by introducing an additional authentication factor configurable at the cluster level. We support Okta Verify, Google Authenticator, and Email-based time-based one-time passcode (TOTP) authentication with ThoughtSpot MFA.
++
+For more information, see xref:authentication-local-mfa.adoc[Multifactor authentication for customers using local authentication].
+
+[#updated-early]
+Updated Early Access features page for administrators [.badge.badge-ga-relnotes]#GA#::
+
+The Early Access features page for administrators has been redesigned to allow an administrator to select multiple early access features and enable them all at the same time.
++
+For more information, see xref:early-access-enable.adoc[Early access features].
+
+// Mark. jira: SCAL-230258. docs jira: SCAL-242844
+// PM: Saurabh Pandey.
+// add to release notes only
+
+[#10-8-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

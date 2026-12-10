@@ -1,0 +1,178 @@
+= 9.12.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 9.12.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in May 2024.
+
+== ThoughtSpot Cloud 9.12.0.cl
+
+[#9-12-0-cl-analyst]
+=== For the Analyst
+
+// Naomi – SCAL-181312. documentation JIRA scal-201645.
+[#remember-personalized]
+Remember personalized columns in change analysis [.badge.badge-ga-relnotes]#GA#::
+Personalized columns are now available to all users and on by default. Users with edit permissions on a Liveboard can set their preferred attribute columns through the change analysis window and select *Apply to all users* to keep those selections for any subsequent change analysis calculations on that Liveboard. Individual users can still override these preferences for their own calculations. +
+For more information, see
+xref:spotiq-change.adoc#remember-personalized[Remember personalized columns].
+
+// Naomi – SCAL-176265. documentation JIRA scal-201646.
+[#drill-down]
+Drill down in change analysis [.badge.badge-early-access-relnotes]#Early Access#:: You can now drill down on specific columns in change analysis, in order to identify change drivers within your data. For example, if you run an analysis on sales monthly and find out that the 'jacket' item type changed the most, you can easily drill down on jacket sales and identify which region contributed the most to the change in sales. To enable this feature, contact your administrator. +
+For more information, see
+xref:spotiq-change.adoc#iterative[Iterative change analysis].
+
+// Naomi – SCAL-180961. SCAL-130010. Documentation JIRA scal-201647. documentation JIRA scal-201649.
+[#thoughtspot-sync]
+ThoughtSpot Sync [.badge.badge-ga-relnotes]#GA#::
+We made the following enhancements to ThoughtSpot Sync:
+
+* Using ThoughtSpot Sync, you can now sync data directly from an Answer or a custom SQL view, to xref:sync-ms-excel.adoc[Excel].
+* You can now click the preview link when you create a Sync from the Data workspace to see a preview of the resulting Answer, Liveboard, or Custom SQL view. Answer, Liveboard, and Custom SQL view previews appear in a new tab.
+* When running a Sync, you can see the following information depending on the destination:
+
+** Slack: channel name
+** Microsoft Teams: team and channel
+** Sheets: file name and spreadsheet name
+** All others: object name and operation name
+
+[#9-12-0-cl-business-user]
+=== For the Business User
+
+// Naomi – SCAL-188039. documentation jira SCAL-201656.
+[#ask-sage]
+Ask Sage [.badge.badge-beta-relnotes]#Beta#::
+You can now conversationally search ThoughtSpot using natural language on a Liveboard visualization, asking follow-up questions for further clarification or to take your analysis in a new direction. This conversational approach allows you to begin with a simple question, and ask successive questions to refine the answer you receive. ThoughtSpot translates each natural language question into a query, and answers in chart format. To enable this feature, contact your administrator.
++
+//For more information, see xref:ask-sage.adoc[Ask Sage].
+
+// Naomi -- SCAL-153878. documentation jira SCAL-201644.
+[#forecasting]
+Forecasting [.badge.badge-beta-relnotes]#Beta#::
+You can now use SpotIQ analysis to forecast future trends for your KPIs. ThoughtSpot uses machine learning models that learn from past trends, growth, and seasonality to project how the target metric will trend in the future. To enable this feature, contact {support-url}.
++
+For more information, see xref:spotiq-forecasting.adoc[Forecasting].
+
+// Naomi – SCAL-179981. documentation jira SCAL-202909 (approved).
+[#sage-coach]
+Sage Coach [.badge.badge-ga-relnotes]#GA#::
+We made the following enhancements to Sage Coach:
+
+* Sage Coach shows the feedback from the selected Org-ID only.
+* Renamed the labels for Sage Coach under the *Data* tab as *Sage Feedback - Queries* and *Sage Feedback - Fragments*.
+* Added an *Edited by* column to indicate the last person to edit specific feedback in both Fragments and Queries pages.
+* Added a *Rating* column to the Fragments page to record whether the original Answer was rated accurate or inaccurate.
+* Added a *Chart* preference column to the Queries page.
+* Added an *Access* column to the *Sage Feedback - Fragments* page to record whether the access level is user-level or global to make it consistent with *Sage Feedback - Queries* page.
+
+// Naomi -- SCAL-187745. documentation JIRA scal-201640
+[#collibra-integration]
+Collibra integration [.badge.badge-ga-relnotes]#GA#::
+Collibra integration is now available to all users and on by default. You can now see verification status and descriptions on tables and columns imported from Collibra. This information appears when you click on the corresponding table or column in *Search data*. Once connected, this information is visible to all users. For more information, see xref:catalog-integration-collibra.adoc[Collibra catalog integration].
+
+////
+Email digest::
+ThoughtSpot delivers an email digest to users to provide updates about new and trending Liveboards from their cluster based on total views, favorites, and noteworthy community articles. All users who sign in to ThoughtSpot are automatically subscribed to email digests. Users can manage their preferences for email digests. Administrators can turn this feature on and off, or change the default frequency to weekly, monthly, or quarterly.
+    // Mary – SCAL-179683 Doc JIRA SCAL-201820. move lower possibly?
+// PM: Mohil - May 6 removed from 9.12.0.cl per Mohil
+////
+[#support-excel]
+Support for Excel (XLSX) attachments in Scheduled Liveboards [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces support for scheduling Liveboards with Excel (XLSX) attachments, in addition to the existing PDF and CSV options. This allows users to explore tabular data from these reports by using the XLSX data files.
+For more information, see xref:liveboard-schedule.adoc[Schedule a Liveboard job].
+// Mary – SCAL-140254 Doc JIRA SCAL-201825 .
+[#show-underlying]
+Show underlying data sources [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now shows you which data sources are used in a Liveboard. A Liveboard may contain visualizations from many data sources. Authors may choose to use this feature to provide other Liveboard editors with access to the underlying data sources.
++
+The data sources appear in the *Show Liveboard details* modal under *Data source*.
++
+NOTE: If a data source is unavailable due to permissions, a message appears to indicate that in place of the data source name.
++
+For more information, see xref:liveboard.adoc[Details about a Liveboard].
+// Mary – SCAL-190726 Doc JIRA SCAL-201822.
+
+// Naomi. SCAL-178764. docs JIRA SCAL-204357
+[#error-message]
+Error message improvements [.badge.badge-ga-relnotes]#GA#:: We have improved the error messages for CSV upload and custom calendar.
+[#filters-available]
+Filters available for Liveboards with hidden columns included in a visualization [.badge.badge-ga-relnotes]#GA#::
+You can now change the filter values on Liveboards  that have visualizations that include hidden columns, or a formula created from a hidden column.
++
+Liveboard filters are now accessible to all users who have view or edit permissions to the underlying data source.
++
+NOTE: Previously, users who did not have edit access to the underlying worksheet of a Liveboard with filters, could not update the Liveboard filters if the Liveboard used a hidden column. This was the case even if the user had view access to the underlying worksheets. While you can now change filter values on the visualizations, you cannot change filters created directly on the hidden column. To get hidden column filter access, you must have edit access to the data source and the *Can manage data* privilege.
++
+For more information, see xref:liveboard-filters.adoc[Liveboard filters].
+// Mary – SCAL-157372 Doc JIRA SCAL-201823
+
+[#9-12-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi – SCAL-180544. documentation JIRA SCAL-204538 (approved)
+[#semi-additive]
+Semi-additive measures with first and last values [.badge.badge-early-access-relnotes]#Early Access#::
+A semi-additive measure, also known as snapshot data, is a measure that is usually aggregated for all attributes except for date and time. For certain measures, like inventory, you want to know what the value was at the beginning or end of a period. In that case, you can use the `last_value` function to find the inventory at the end of a month, rather than aggregating all values over the month. Similarly, you can use the `first_value` function to find out your stock at the beginning of a month. To enable this feature, contact your administrator.
++
+For more information, see xref:semi-additive-measures.adoc[Semi-additive measures with `first_value` and `last_value` functions].
+[#version-control]
+Version control for Liveboards and Answers [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark – doc jira: SCAL-196890
+// PM: Nico
+Now teams of analysts can more easily collaborate on content development of Liveboards and Answers. You can enable version control on specific Liveboards and Answers. With version control enabled, every time you save the Liveboard or Answer, a new version is created and stored. You can browse the version history in ThoughtSpot and restore any saved versions whenever you need to. To enable this feature, contact your administrator. For more information, see xref:liveboard.adoc#version-history[Liveboards] and xref:answers.adoc#version-history[Answers].
+
+
+
+// Naomi -- SCAL-187745. documentation JIRA scal-201640.
+[#collibra-catalog]
+Collibra catalog integration [.badge.badge-ga-relnotes]#GA#::
+Collibra catalog integration is now available to all users and on by default. You can now import metadata information related to your tables and columns from Collibra into ThoughtSpot. From the Data tab, you can set up a connection to Collibra to import column descriptions, column verification status, table descriptions, and table verification status. For more information, see xref:catalog-integration-collibra.adoc[].
+
+// Naomi – SCAL-191462, documentation jira scal-196178
+[#snowflake-secondary]
+Snowflake secondary role configuration for External OAuth [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports secondary role configuration when you create a Snowflake connection using External OAuth. When you set secondary roles to `ALL`, you can access all tables that any single role has access to and combine them in a single SQL query without having to switch roles.
++
+For more information on primary and secondary roles, see link:https://docs.snowflake.com/en/user-guide/security-access-control-overview#enforcement-model-with-primary-role-and-secondary-roles[Enforcement model with primary role and secondary roles^] and xref:connections-snowflake-add.adoc#secondary[Add a Snowflake connection].
+[#multiple-configurations]
+Multiple configurations for Snowflake connections [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark – SCAL-94921, doc jira: SCAL-136317
+// PM: Aaghran
+You can now create multiple configurations for each Snowflake connection. This allows you to allocate a separate Snowflake warehouse for different ThoughtSpot users or groups, eliminating the need to duplicate Liveboards and configure multiple Snowflake connections and helping you with cost tracking and chargeback. You can also use this for your search indexing so that you can control and balance the computing load. In addition, this allows you to easily test a set of Liveboards against different environments (dev, qa, prod), and configure different databases for multi-tenancy / multi-org deployments.
+For more information, see xref:connections-snowflake-add.adoc#additional-configurations-create[Creating additional configurations for your Snowflake connection].
+
+// Naomi - Doc jira: SCAL-203459
+[#redshift-aws]
+Redshift AWS IDC OAuth [.badge.badge-ga-relnotes]#GA#:: We now support Redshift connections using AWS IDC OAuth. For more information, see
+xref:connections-redshift-aws-idc-oauth.adoc[Configure AWS IDC OAuth for a Redshift connection].
+
+// Naomi – SCAL-179763. documentation JIRA scal-201642.
+[#user-adoption]
+User Adoption Liveboard [.badge.badge-ga-relnotes]#GA#::
+You can now use the User Adoption Liveboard to understand how ThoughtSpot is saving you time with ad-hoc insights, and how many users are accessing ThoughtSpot and creating new insights every month. For more information, see
+xref:user-adoption.adoc[User Adoption Liveboard] and xref:user-productivity.adoc[].
+
+
+// Naomi – SCAL-148626. documentation jira SCAL-202207 (approved). SCAL-132544. documentation jira SCAL-202209 (approved)
+[#connection-tml]
+Connection TML [.badge.badge-ga-relnotes]#GA#::
+You can now use the table TML file to make changes to connection details like remapping columns and changing data type, rather than using the connection.yaml file. This allows you to make small changes to a Connection without the need to resolve all possible errors first. You can also edit or export the Connection TML file from the Data workspace.  For more information, see xref:tml-connections.adoc[TML for connections].
+
+[#enabling-git]
+Enabling GIT integration for version control of Liveboards and Answers [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark – doc jira: SCAL-196890
+// PM: Nico
+Administrators can now enable version control of Liveboards and Answers. You enable version control for your ThoughtSpot Org by connecting it to a GitHub repository. Once enabled for the Org, version control can be enabled individually for any Liveboard or Answer. Each time a user saves changes, a new version of the Liveboard or Answer is created and stored in your GitHub repository. Users can easily browse and restore an older version from the Liveboard or Answer itself. For more information, see
+xref:git-version-control.adoc[Version control for Liveboards and Answers].
+
+[#9-12-0-cl-developer]
+=== For the Developer
+
+// mark -- SCAL-194041
+[#develop-custom]
+Develop custom charts [.badge.badge-beta-relnotes]#Beta#:: Developers can now create custom charts for ThoughtSpot using the ThoughtSpot Charts SDK. To enable this feature, contact {support-url}. For more information, see xref:chart-custom.adoc[Custom charts].
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

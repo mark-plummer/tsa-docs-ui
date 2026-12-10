@@ -1,0 +1,11 @@
+= AgentSpot release notes
+:page-layout: default-agentspot-docs-release-notes
+:description: Preview of the new AgentSpot docs release-notes layout.
+
+== December 2026
+
+AgentSpot now supports scheduled agents.
+
+== November 2026
+
+Multiplayer chats are generally available.

@@ -1,0 +1,1384 @@
+= ThoughtSpot Cloud release notes
+:page-layout: default-cloud-release-notes
+:page-release-nav-mode: anchors
+:page-release-nav-title: Releases
+:page-role: borderless-tables dated-updates release-timeline
+:experimental:
+:linkattrs:
+:description: Weekly and monthly ThoughtSpot Cloud release notes in one place, newest first. Weekly releases are shown in full; monthly releases show a summary with a link to the full release notes.
+
+Every ThoughtSpot Cloud release in one list, newest first. Monthly releases show a summary with a link to the full release notes. Weekly releases show their enhancements and fixes in full; these are deployed automatically to customer instances.
+
+[#nov-09-2026.release-weekly]
+== Nov 09, 2026
+// jira: SCAL-342853,
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now change a parameter's value just by asking Spotter. The answer updates immediately.
+
+A parameter is a variable or configuration setting you can create on a data model or on an individual answer, such as currency, growth rate, or target. Each parameter has a default value and a list or range of values you are allowed to pick from. Spotter understands those parameter values, so you can explore different options your data modeler or administrator set up without leaving the conversation.
+|====================
+
+[#nov-2026.release-monthly]
+== November 2026
+
+Spotter comes to Liveboards, SpotterViz insight tiles reach GA, and writeback expands across Spreadsheet and cloud data warehouses.
+
+* *Spotter on Liveboards:* Open Spotter from a Liveboard and ask questions grounded in its tabs, visualizations, filters and time ranges.
+* *SpotterViz insight tiles:* AI-generated text analysis tiles on Liveboards are now generally available.
+* *Spotter 3 scheduling:* Ask Spotter in chat to send you scheduled updates on an answer by email or Slack.
+* *Search your Spotter chats:* Find past analyses by chat title, your questions or Spotter's answers.
+* *Writeback for Spreadsheet (Beta):* Create input tables in Spreadsheet view and publish edits directly to your cloud data warehouse.
+* *Liveboard filter and parameter overrides (Early Access):* Add filter and parameter values to a Liveboard URL so it opens with them applied.
+
+xref:26-11-0-cl.adoc[Read the full release notes for 26.11.0.cl →]
+
+[#oct-30-2026.release-weekly]
+== Oct 30, 2026
+// jira: SCAL-327253, SCAL-336755. docs jira: SCAL-327254
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| When you import a Snowflake semantic view, ThoughtSpot can now bring its `verified_queries` and `ai_sql_generation` instructions into Spotter memory. ThoughtSpot uses AI to translate these fields into memory on the Model it creates, so Spotter applies the same example questions and SQL guidance that you defined in Snowflake.
+
+This feature is in Early Access. To enable it, contact {support-url}. For more information, see xref:snowflake-semantic-integration.adoc#spotter-memory[Import Spotter memory from semantic views].
+|====================
+
+// [#oct-23-2026]
+// == Oct 23, 2026
+////
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The `POST /api/rest/2.0/metadata/search` endpoint now accepts an optional `liveboard_details` parameter. You can use it to choose which parts of a Liveboard's metadata details (filters, tabs, layouts, visualizations, parameter overrides, personalized views) are returned in the response.
+
+Leaving out parts you don't need, especially visualizations, can make responses smaller and faster. The parameter applies when `include_details` is `true` and `liveboard_response_version` is `V2`. If you don't send it, the response is the same as before, and personalized views are only included when you request them.
+|====================
+////
+
+[#oct-19-2026.release-weekly]
+== Oct 19, 2026
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now effortlessly create Models in ThoughtSpot– with no more need to take things step by step, you can now select your connection, describe your ideal use case, and SpotterModel handles the rest. For more information, see xref:spotter-model-create.adoc#auto-model[Autonomous Model generation].
+|====================
+
+[#oct-09-2026.release-weekly]
+== Oct 09, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now access memory generation for Liveboards from the Spotter optimization tab on a Model. Click View added Liveboards to see all Liveboards with current memory on the Memory sources tab. For more information, see xref:spotter-liveboard-learn.adoc#memory-model[Generate Liveboard memory from a Model].
+|====================
+
+[#oct-05-2026.release-weekly]
+== Oct 05, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter fast mode:: Spotter now recognizes when a question can be answered without deeper reasoning effort and takes a shorter route to the answer. You don't have to do anything differently — you ask the same way, and Spotter decides. Questions that need deeper analysis continue through the standard path automatically.
+
+What you get::
+
+Noticeably faster answers (<15s) on the everyday analytical questions that make up most of a session.
++
+The chart appears fast, so you can start reading the result while the supporting  written commentary finish loading.
++
+Your data model context,  instructions, and Spotter memory are all still applied.
++
+Follow-up questions carry the full context of the conversation, so they stay fast too.
+
+For more information, see xref:spotter-getting-started.adoc#fast-mode[Spotter fast mode].
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Improved liveboard performance and filter response times for complex models when rendering Liveboards and processing interactive filter selections.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When you publish an object from the primary org to one or more orgs, ThoughtSpot no longer sends notification emails to the admins of the receiving orgs. Published objects still appear in each receiving org as before. This change avoids a large number of notification emails during bulk publishing.
+|====================
+
+[#oct-2026.release-monthly]
+== October 2026
+
+Spotter analyst builder, Spreadsheets and the Spotter connector marketplace reach GA, alongside new charts and Liveboard filtering.
+
+* *Spotter analyst builder:* Describe the analyst you want in a chat-based interface and Spotter turns your request into agent instructions.
+* *Spreadsheets:* An editable grid on live data that you can save as a searchable, shareable and governed Answer.
+* *Spotter connector marketplace:* Browse a catalog of more than 100 third-party connectors, including one-click options like Slack and Web Search.
+* *New charts library additions:* Adds waterfall, pareto, funnel and heatmap charts, with multi-panel trellis and faceting modes.
+* *Liveboard contextual filtering (Early Access):* Scope filters and parameters to a specific tab or group instead of the whole Liveboard.
+* *Muze Studio AI (Beta):* An AI chat assistant that builds and refines custom charts from natural language.
+
+xref:26-10-0-cl.adoc[Read the full release notes for 26.10.0.cl →]
+
+[#sep-28-2026.release-weekly]
+== Sep 28, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Updating the value of a connection variable bound to a password field did not take effect on the connection. After a password variable was updated, the connection continued to use the old credential because the internal credential cache was not invalidated when the variable value changed. Non-sensitive variable fields such as database name and username were unaffected. This issue is resolved. Password variable updates are now correctly propagated to the connection on next use, without requiring a workaround.
+|====================
+
+[#sep-21-2026.release-weekly]
+== September 21, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| We now support OAuth and OAuth with PKCE for Snowflake connections in Analyst Studio. For more information, see xref:analyst-studio-connect-snowflake.adoc[].
+|====================
+
+[#sep-07-2026.release-weekly]
+== September 07, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where importing a Table TML with Row-Level Security (RLS) rules that reference columns in joined tables failed with an Invalid GUID error or lost join paths. TML exports and imports across clusters and Orgs now correctly preserve join path metadata for secured tables.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the *Full Edit: Collection & nested Objects* permission granted to a group was not inherited by nested objects in that collection. Liveboards, Answers, and sub-collections remained read-only for group members even when the permission was correctly applied at the collection level. The same permission granted directly to a user worked as expected. Group-level permissions on a collection now apply to all nested objects as intended.
+|====================
+
+[#sep-2026.release-monthly]
+== September 2026
+
+A redesigned Spotter 3 experience, Spreadsheet on live data, and new chart options headline the release.
+
+* *Spotter 3 visual redesign:* A more streamlined and conversational look, with no functional change to how Spotter reasons.
+* *Multiple Model selection in Spotter (Beta):* Select several Models in one conversation and ask questions that span their data.
+* *Spreadsheet on live data (Early Access):* An editable grid on live data where formulas run as live queries and can be saved as a governed Answer.
+* *Pin a chat in Spotter:* Pin chats to the top of the Spotter side menu so they are easy to find.
+* *Gradient legends for charts:* Encode a continuous measure as a color gradient in column, bar, line-column, scatter, bubble and donut charts.
+* *Spotter memory:* Memory from Liveboards and conversations is generally available, with a regenerate option on the Memory sources page.
+
+xref:26-9-0-cl.adoc[Read the full release notes for 26.9.0.cl →]
+
+[#aug-31-2026.release-weekly]
+== August 31, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue in multi-org deployments where the Model unpublish wizard incorrectly blocked unpublishing even when a Model had no actual dependents. The *Unpublish* wizard now correctly evaluates Model-level dependencies, consistent with the information shown on the Model's *Dependents* tab.
+|====================
+
+[#aug-17-2026.release-weekly]
+== August 17, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where Snowflake connections configured with a variable-based password could cause intermittent authentication failures and temporary account lockouts. Connections using variable-based secret fields are now correctly resolved before indexing queries are dispatched to Snowflake.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where Models containing derived columns with references to deleted source columns could fail to load after a cluster upgrade. Affected models displayed a dependency error, associated Liveboards failed to load data, and TML editing was unavailable for the affected models. This issue is resolved. Models with stale column references now load correctly.
+|====================
+
+=== Spotter
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The default code execution large language model (LLM) powering Spotter 3 will be upgraded to GPT 5.4 for more accurate and consistent AI-generated answers.
+This update will roll out gradually throughout August 2026, with completion expected by August 31, 2026.
+|====================
+
+=== REST APIs
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the `/api/rest/2.0/template/variables/search` API returned an empty values when a `value_scope` filter specifying a user and org identifier was included in the request. Despite variable values being correctly configured, the scope filtering logic did not apply correctly, causing the response to omit the expected scoped values. This issue is resolved. The API now correctly returns variable values when filtered by user and org scope.
+|====================
+
+[#aug-10-2026.release-weekly]
+== August 10, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where the indexing service could run out of memory due to an excessive number of retained metadata snapshots, particularly in multi-org deployments. This caused intermittent failures in Search, Spotter, and Liveboard rendering. The number of snapshots pinned by indexing processes is now limited, reducing memory pressure and improving indexing stability.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where models with derived columns could fail to load after a cluster upgrade, resulting in dependency errors and Liveboards not displaying data.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue with pivot table XLSX exports where a *Slice by Color* configuration was applied. When a pivot table used Slice by Color, the grand total row in the exported XLSX file showed a single aggregated value instead of the multiple values displayed in the ThoughtSpot UI. The exported grand totals now match the breakdown shown in the pivot table on ThoughtSpot.
+|====================
+
+=== REST APIs
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Fixed an issue where users with edit permissions were unable to edit tables in a data connection. Despite having the required access, attempts to edit connection tables failed with an API error. This issue is resolved. Users can now edit connection tables as expected.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#|When embedding SpotterViz, embed actions and events are now supported for the zero state — the screen shown before a user submits a query. You can use `hiddenActions` to control which UI elements appear in the zero state, and subscribe to embed events triggered by zero-state interactions. Previously, these controls had no effect on the zero-state experience.
+|====================
+
+[#aug-03-2026.release-weekly]
+== Aug 03, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#|When embedding SpotterViz, you can now customize the terms *Liveboard* and *Spotter* displayed in Spotter agent responses. Use the `liveboardBrandName` and `spotterBrandName` properties in the SpotterViz configuration to replace these terms with your organization's preferred branding. This feature is available starting ThoughtSpot Visual Embed SDK version 1.50.1.
+|====================
+
+[#aug-2026.release-monthly]
+== August 2026
+
+Spotter gets agentic charts and AgentQL, SpotterModel reaches GA, and the command palette and Admin portal are enhanced.
+
+* *Agentic charts in Spotter (Early Access):* Answers from code execution, CSV analysis, MCP tools and AgentQL render as interactive charts you can refine in natural language.
+* *SpotterModel:* Generates optimized Models by automating table selection, joins and column selection, while letting you review each step.
+* *AgentQL:* Spotter uses this semantic query engine to answer complex analytical questions beyond standard token-based answers.
+* *Command palette enhancements:* Relevance-ranked search, `/navigate` filters, onboarding tips and a refreshed visual design.
+* *Continuous Liveboard PDF:* Exported PDFs remove page breaks and preserve the original Liveboard layout.
+* *Admin portal enhancements:* The Admin settings portal is reorganized into Org and user management, Feature management, Configuration and Monitor sections.
+
+xref:26-8-0-cl.adoc[Read the full release notes for 26.8.0.cl →]
+
+[#july-27-2026.release-weekly]
+== July 27, 2026
+=== REST APIs
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|In embedded ThoughtSpot applications using `AppEmbed`, the Favorites and Trending homepage tiles displayed an incorrect or transparent background color after upgrading to 26.6.0.cl. This issue is resolved. Favorites and Trending tile backgrounds and title colors now render correctly in embedded applications without requiring custom CSS overrides.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When using the `persist_option: REPLACE` parameter in the trusted authentication token API (`/auth/token/custom`), a variable could enter a state where it simultaneously held a specific value and `TS_WILDCARD_ALL`. In this state, subsequent `REPLACE` operations failed to clear the wildcard, leaving the variable in an invalid mixed state. This issue is resolved. The `Replace` operation now correctly clears all existing variable values, including `TS_WILDCARD_ALL`, before applying the new values.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When downloading a Liveboard containing a Pivot table as an XLSX file, the exported file showed incorrect values for the grand total row and percentage-based subtotal columns. Percentage columns were summed rather than properly aggregated, and the date at the top of the export was inaccurate. The issue was specific to Liveboard XLSX downloads — exporting the same visualization directly as an Answer produced correct values. This issue is resolved. Grand totals and percentage subtotals in Pivot table Liveboard XLSX exports now reflect correct aggregated values.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When downloading a Pivot table from a Liveboard as an XLSX file, two formatting issues occurred in the exported file: certain columns rendered with merged cells, and numeric string values with leading zeros — such as dealer codes formatted as `00089` — were converted to plain integers, stripping the leading zeros. Both values appeared correctly in the Liveboard visualization. This issue is resolved. Pivot table XLSX exports now preserve cell boundaries and retain leading zeros in numeric string values.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|In multi-org ThoughtSpot deployments, the Variables administration page failed to load and returned a 500 error. This issue is resolved. The Variables page now loads correctly in all multi-org environments.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|In multi-org ThoughtSpot deployments, users could be locked out of the platform after switching orgs. This occurred when the session store contained org IDs that were no longer present in the user's actual org membership — causing a 500 error on page reload and invalidating the session. This issue is resolved. The org-switching flow now validates org membership before committing the session, preventing phantom org entries from locking out users.
+|====================
+
+[#july-20-2026.release-weekly]
+== July 20, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|ThoughtSpot now generates ClickHouse queries using the new functions sets like `toDate32` and `toDateTime64` to query the dates which are older than 1970. This ensures that historical date data is handled correctly and that date-based filtering and bucketing work as expected across your full dataset.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#|The SpotterCode MCP server origin is now allowlisted for CORS and SAML redirects by default on all ThoughtSpot instances. Administrators no longer need to manually add the SpotterCode origin to the CORS allowlist or SAML redirect allowlist to use the authenticated SpotterCode MCP server.
+|====================
+
+[#july-06-2026.release-weekly]
+== July 06, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|The Liveboard memory sources page now automatically refreshes to reflect the latest status when memory generation completes. Previously, users had to manually reload the page to see that generation had finished, which could give the impression that the process was still running. With this improvement, the screen polls for status changes and updates in place smoothly, so you always see the current state without any manual intervention.
+|====================
+
+[#jul-2026.release-monthly]
+== July 2026
+
+A new charts library reaches GA, the command palette arrives, and Spotter gains AgentQL, Analysts and memory.
+
+* *New charts library:* Now the default charting experience, adding bubble, donut and scatter charts plus faceted, cross-tabbed, multivariate and bullet charts.
+* *Command palette:* Press `Cmd`/`Ctrl` + `K` to search content, launch Answers, Liveboards or Spotter chats, and jump anywhere in ThoughtSpot.
+* *Focused home page (Early Access):* A streamlined home page experience that highlights Spotter.
+* *AgentQL (Beta):* A semantic query engine that lets Spotter answer complex questions involving nested logic, rankings, derived metrics and multistep filtering.
+* *Spotter Analysts (Beta):* Create governed analysts tailored to a team or domain, with chosen data models, instructions and connectors.
+* *Writeback for Snowflake and Google BigQuery (Beta):* Create and edit input tables in ThoughtSpot and save the data back to your cloud data warehouse.
+
+xref:26-7-0-cl.adoc[Read the full release notes for 26.7.0.cl →]
+
+[#jun-29-2026.release-weekly]
+== June 29, 2026
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|The REST APIs now correctly validate role assignments on the ALL group when RBAC is enabled. You can make multiple sequential calls to add, remove, or replace roles on the ALL group without hitting a 403.
+|====================
+
+[#jun-22-2026.release-weekly]
+== June 22, 2026
+=== Spotter
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter now uses AgentQL — a smart semantic query engine — for answer generation. This update delivers faster response times, improved answer accuracy, and more consistent
+results across your data conversations. Just ask your question in plain English, and Spotter handles which queries gets answer via AgentQL. No configuration changes are required — the improvement
+applies automatically when Spotter generates answers from your data. This feature is currently Beta. Contact ThoughtSpot support to enable it on Spotter.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#|Spotter can now generate and share PDF reports. It can turn any analysis into a polished, shareable PDF using natural prompts. This is particularly useful for recurring workflows where accuracy, speed, and presentation quality all matter. You receive a consistent, professional report in seconds, directly from the conversation where the analysis happened.
+
+Available to users with *Can download data* privilege. Users without it do not see the download options.
+
+It is currently unavailable on clusters which have opted in to the granular *Can download detailed data* and *Can download visuals* privilege.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#|Spotter now also supports CSV download for advanced analytics results. When Spotter uses its
+advanced analytics skills to answer your question, an inline preview of the result appears in the conversation. You can download the full dataset as a CSV file directly from that preview.
+This is useful when the result is too large for the preview, or when you want to use the data in another tool or notebook.
+
+Available to users with *Can download data* privilege. Users without it do not see the download options.
+
+It is currently unavailable on clusters which have opted in to the granular *Can download detailed data* and *Can download visuals* privilege.
+|====================
+
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Resolved an issue where Spotter's code tool returned an error during active or resumed
+conversation sessions. A background cleanup job was removing temporary files before
+Spotter had finished using them — including when a saved conversation was reloaded. The cleanup job now accounts for conversation session duration, and the files are kept for a minimum of 6 hours.
+Spotter also handles missing files more gracefully. If a file you uploaded is no longer available, Spotter prompts you to re-upload it. If the file was generated by Spotter
+during analysis, Spotter re-runs the query automatically.
+|====================
+
+=== Administration and Authentication
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|The actual sender address used for all outbound emails — including Liveboard schedules, sharing notifications, and welcome emails — is `notification@notification.thoughtspot.com`. The Admin UI now correctly displays this as the sender address.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|When users were created in ThoughtSpot through Just-in-Time (JIT) provisioning via an SSO identity provider, group assignments for those users were not updated by the user sync process. ThoughtSpot now correctly identifies federated users during sync and skips
+unsupported identity provider update calls for those users. Group assignments are now applied successfully for all users, including those provisioned through JIT SSO.
+|====================
+
+=== REST APIs
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Resolved an issue where updating a sensitive connection variable (such as a password or private
+key) using the `REPLACE` operation via the following REST API v2.0 endpoints did not apply
+the new value:
+
+* `POST /api/rest/2.0/template/variables/update-values`
+* `POST /api/rest/2.0/template/variables/{identifier}/update`
+
+The variable appeared updated but continued to resolve to the previous value, requiring users
+to perform a manual removal step before setting the new value. This issue affected variables of
+type `CONNECTION_VARIABLE` with `is_sensitive: true`. The fix ensures that a `REPLACE`
+operation on sensitive variables atomically removes the old value and writes the new one,
+without requiring an additional API call.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Resolved an issue where the `POST /api/rest/2.0/groups/search` API returned `null` for the
+`roles` field when called by an Org Admin user. This occurred only when Role-Based Access
+Control (RBAC) was enabled. The roles were correctly visible in the ThoughtSpot UI, creating an inconsistency for applications relying on the v2.0 response.
+
+The issue was caused by the roles field population being gated exclusively on a Cluster Admin
+privilege check, which excluded Org Admins with `USER_ADMINISTRATION` privileges. Org Admins
+and Group Admins can now retrieve full group role details via the v2.0 API as expected.
+
+|====================
+
+[#jun-01-2026.release-weekly]
+== June 01, 2026
+
+=== Liveboards
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Custom background colors set on Liveboard groups and visualization tiles are now applied consistently in embedded environments. Previously, these colors were not rendered when no style overrides were configured.
+|====================
+
+=== Spotter
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Spotter no longer asks for permission before using read-only tools in Spotter connectors.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|Improved OAuth compatibility for MCP connectors by using challenge and Protected Resource Metadata (PRM) for initial scope selection and by omitting resource when the server does not publish one. This fixes flows where the required API scope is present in PRM but not in authorization-server metadata. Because the client now relies more directly on server-published OAuth metadata, connectors with incorrect challenge or PRM values may surface configuration errors during OAuth that were previously hidden by fallback behavior.
+|====================
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The format of downloaded memories is enhanced to make them clearer and easier to understand. Now when you download memories the exported file groups them by data model, replacing the previous flat structure. The new format gives you a clear, organized view of your Spotter's knowledge, making it simpler to audit, share, or reference your training data.
+|====================
+
+[#jun-2026.release-monthly]
+== June 2026
+
+This release makes Spotter 3 generally available and adds Spotter instructions, CSV upload and a new command palette.
+
+* *Spotter 3:* The AI agent for complex analysis across your data is now generally available.
+* *Spotter CSV upload:* Upload CSV files directly in Spotter for ad-hoc analysis without a pre-built data model.
+* *SpotterViz enhancements:* SpotterViz Liveboard creation is generally available, with enhancements and new charting skills.
+* *Command palette (Early Access):* Press `Cmd`+`K` on Mac or `Ctrl`+`K` on Windows and Linux to navigate, search and trigger actions from one place.
+* *Spotter instructions:* Administrators configure agent-level instructions to set output defaults, handle ambiguous queries and add guardrails.
+* *SpotterModel (Early Access):* Generates optimized Models by automating table selection, joins and column selection.
+
+xref:26-6-0-cl.adoc[Read the full release notes for 26.6.0.cl →]
+
+[#may-25-2026.release-weekly]
+== May 25, 2026
+=== Spotter
+
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| You can now configure Spotter connectors using OAuth public client credentials. This supports MCP servers that use the public client flow and removes the requirement to supply a client secret at configuration time.
+|====================
+
+[#may-18-2026.release-weekly]
+== May 18, 2026
+=== Spotter
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Because Asana has sunset its previous MCP server, we have removed Asana as a default connector in Spotter. You can still xref:spotter-connectors.adoc#register[register Asana as a connector], but an Asana admin must first link:https://developers.asana.com/docs/integrating-with-asanas-mcp-server[create and configure an OAuth app in Asana^].
+|====================
+
+[#may-11-2026.release-weekly]
+== May 11, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| When you click *Allow for a limited time* on an MCP Connector tool call in a Spotter conversation, your permission lasts for a week, not 24 hours.
+|====================
+
+[#may-08-2026.release-weekly]
+== May 08, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The web search connector for Spotter is now a default connector, and available to all ThoughtSpot customers. The Web Search connector enables ThoughtSpot users to augment analytics workflows with real-time web search results. This allows users to bring live, external context to inform analysis in Spotter.
+|====================
+
+[#may-04-2026.release-weekly]
+== May 04, 2026
+=== Spotter
+[cols="10%,90%a", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| The default large language model (LLM) powering Spotter is upgraded to deliver more accurate and consistent AI-generated answers.
+
+* **Spotter 3**: The Spotter agent and answer generation tool now use Opus 4.5.
+
+* **Spotter 2**: The agent now uses Opus 4.6.
+
+These models run on Google Vertex AI and will be rolled out gradually throughout May 2026.
+
+|====================
+
+[#may-2026.release-monthly]
+== May 2026
+
+This release makes Collections generally available and adds Spotter memory, plus new Liveboard export and Semantic Views integrations.
+
+* *Collections:* Organize Liveboards, Answers, Models, tables and other Collections in nested hierarchies with access permissions you control.
+* *SpotterViz (Early Access):* Creates Liveboards from your prompts and lets you revise them with further prompts.
+* *Spotter memory (Early Access):* Spotter builds its own memory to improve answer quality over time.
+* *Continuous Liveboard PDF (Beta):* Exported PDFs remove page breaks and preserve the original Liveboard layout.
+* *Send now in scheduling (Early Access):* Send a Liveboard schedule email immediately without changing the schedule.
+* *Snowflake Semantic Views integration (Early Access):* Import Snowflake semantic model definitions as native ThoughtSpot Models.
+
+xref:26-5-0-cl.adoc[Read the full release notes for 26.5.0.cl →]
+
+[#apr-27-2026.release-weekly]
+== April 27, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter now supports fetching up to 100,000 rows of report data, up from the previous 10,000-row limit, by using multiple paginated queries with an exponentially scaling window. This improves coverage for large result sets and makes more than 10,000 rows visible when available.
+|====================
+
+[#apr-13-2026.release-weekly]
+== April 13, 2026
+=== Liveboards
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Liveboard descriptions now correctly preserve formatting (including line breaks and bullet lists) when expanded with *Show more*, ensuring descriptions render as intended.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Liveboard excel download feature now supports XLSX files with unicode characters in visualization titles.
+|====================
+
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Auto mode is now preserved as the Spotter data source across pages and new conversations, ensuring a consistent user experience.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Fixed an issue in Auto mode that caused follow‑up questions against a different model in the same conversation to intermittently fail. Cross‑model questioning within a single chat session now works as intended.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Fixed an issue where Spotter’s narrative insights could show monthly periods shifted one month earlier after a timezone change. Narratives now correctly reflect the actual month range returned by the query results.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Follow‑up queries in multi‑turn Spotter conversations through the `POST /api/rest/2.0/ai/agent/conversation/{conversation_identifier}/send` API endpoint now reliably generate fresh answers based on the latest user question.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Spotter 2 answers no longer surface random internal message IDs to users. Responses now reliably show clear summaries instead of backend identifiers.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Improved MCP connector error handling so misconfigured connectors are automatically hidden from end users and no longer appear as broken options. Admins now see clear, actionable error messages that explain what’s wrong and how to fix the connector configuration.
+|====================
+
+[#apr-06-2026.release-weekly]
+== April 6, 2026
+
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, in the new Spotter 3 prompt bar where custom placeholder text configured through `SpotterEmbed` did not display correctly. This is now fixed, and string overrides are applied as expected, restoring parity with the older prompt interface.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Updates added to Spotter coaching during an active conversation were not reflected in follow-up questions. This is fixed, and the follow-up queries correctly use the updated coaching context.
+|====================
+
+[#apr-2026.release-monthly]
+== April 2026
+
+This release introduces SpotterViz Liveboard creation and SpotterModel, alongside many Model, variable and connection improvements.
+
+* *SpotterViz (Early Access):* Automatically creates Liveboards from your prompts, then lets you refine them with further prompts.
+* *SpotterModel (Beta):* Generates optimized Models by automating table selection, join creation and column selection, with each step open to review.
+* *KPI chart settings:* Granular KPI chart controls are now generally available.
+* *Pivot tables in Liveboard exports (Early Access):* Exporting pivot tables to XLSX keeps their visual formatting and structure.
+* *Formula variables and Variables:* Formula variables and the variables UI are now available for dynamic values across objects.
+* *dbt MetricFlow support:* Data engineers can now work with dbt MetricFlow definitions in ThoughtSpot.
+
+xref:26-4-0-cl.adoc[Read the full release notes for 26.4.0.cl →]
+
+[#mar-30-2026.release-weekly]
+== March 30, 2026
+
+=== Connections
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, when a cluster admin shared a connection with an Org admin in a non‑primary Org, the Org admin could not create configurations on that connection. These permissions are now updated to grant full privileges to the Org admins on shared connections. This ability is only available in the *New connection configuration experience*, which can be enabled from the *Early access features* page.
+|====================
+
+=== Models
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| In clusters with hundreds of `table_filters`, using row-level security (RLS) with formula variables, metadata header retrieval was slower than expected.  This update optimizes metadata loading to reduce latency and improve search readiness when using RLS with formula variables.
+|====================
+
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, if an external MCP connector returned an error, it would disrupt the overall Spotter response and sometimes result in missing or inconsistent answers. Spotter’s resilience to external MCP connector failures is now improved. It handles these connector failures keeping its core experience unaffected.
+|====================
+
+[#mar-23-2026.release-weekly]
+== March 23, 2026
+
+=== Connections
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Non-admin users in RBAC clusters were not visible or shareable in the dbt connection share modal. This issue is now fixed.
+|====================
+
+
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, Spotter would select a single data source at the start of a conversation and remain locked to it for all follow-up questions. Spotter can now answer questions that span multiple data sources within a single conversation, which was not possible earlier.
+|====================
+
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, Spotter would give the option to download a CSV file which was not actually available. This has now been fixed and Spotter no longer mentions the file when it is not available to download.
+|====================
+
+=== Spotter 3
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter agent is now more intelligent with better context propagation to the Answer generation tool.
+
+100% relevant context (coaching/instructions) is considered by the agent resulting in better consistency.
+
+Addresses an inconsistency observed between Spotter 3 and previous versions of the Spotter agent.
+|====================
+
+=== REST APIs
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Liveboard export APIs did not correctly apply `filter_rules` embedded in tokens generated by `/api/rest/2.0/auth/token/custom`, and would return blank pdfs, or visualizations not showing any data. This has now been fixed and exports correctly honor `filter_rules` in all supported formats, ensuring secure data export for embedded applications that rely on mandatory token filters.
+|====================
+
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Users could not view or update the security settings on certain clusters. Service calls to the security configuration service were being blocked by network restrictions, causing *Error fetching security settings on this cluster* messages and API timeouts. These calls have now been updated to work correctly thus restoring reliable access to the security settings.
+|====================
+
+[#mar-16-2026.release-weekly]
+== March 16, 2026
+
+=== Liveboards
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| The buttons icon in Liveboard tiles appeared stretched or missing at screen widths around 1100px. This has been fixed to ensure the buttons remain visually consistent and easy to interact across all screen widths.
+|====================
+
+=== Models
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Resolved an issue where TML imports failed to recognize variables, causing Row Level Security (RLS) rules to be dropped. The import process now successfully retains all RLS rules provided the associated variables are pre-created in the system.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Query and usage activity from non‑primary Orgs was not correctly reflected in the *TS: AI and BI Stats* worksheet and related Liveboards. This is now fixed, and activity from all Orgs is now correctly reflected and recorded in our usage statistics, providing end‑to‑end visibility across Orgs.
+|====================
+
+=== Connections
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Previously, non-admin users could not see or use dbt connections that were shared with them in the dbt integration wizard. This has now been fixed to ensure that any user or group with shared access to a dbt connection can view and select it in the dbt integration wizard without requiring administrative privileges.
+|====================
+
+[#mar-09-2026.release-weekly]
+== March 9, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Spotter would crash with an LLM service error when the MCP connector returned a large payload. A fix has been implemented that automatically writes tool responses exceeding a specific size threshold to a file. This optimization prevents exhausting Spotter's context window by replacing the full content with a reference link, allowing the system to access the data as needed without overloading the session.
+|====================
+
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| The way in which Spotter handles geographic visualizations has been improved. By refining how the system recognizes the *geo* keyword, errors that previously caused charts to fail or go missing are eliminated. You can now expect more consistent and accurate geo chart generation.
+|====================
+
+[#mar-02-2026.release-weekly]
+== March 2, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| If a tool (such as the code execution tool or any other) failed, it would disrupt Spotter's flow, making it impossible to get answers to follow-up questions. Spotter now recovers from the technical glitches, allowing you to keep the conversation going without needing to start over.
+|====================
+
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter 3 now features optimized data model processing and an expanded context window for more accurate, sophisticated answer generation. The agent is tuned to understand always applicable generic instructions better so important information is never omitted during complex tasks.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Spotter can now process up to 10,000 rows per data query, up from the previous limit of 1,000. If a dataset exceeds this new limit, Spotter recognizes that it is working with limited data and can either refine the query for better accuracy or alert you that the insights are based on partial data.
+|====================
+
+[#mar-2026.release-monthly]
+== March 2026
+
+This release brings finer KPI chart controls, better Liveboard downloads and schedules, and new administration and Spotter coaching improvements.
+
+* *KPI chart settings (Early Access):* More granular controls for how missing dates are displayed, which comparison values appear, and whether an increase or decrease is positive.
+* *Liveboard downloads and schedules (Early Access):* Download Liveboard data as CSV or XLSX in addition to PDF, and choose visualizations to attach to scheduled emails.
+* *Improved chart recommendations:* ThoughtSpot automatically suggests a chart type from your search and keeps it when you modify a query or drill down.
+* *User-defined object ID in TML:* Add or edit an object ID directly in TML so content moves between Orgs without changing the GUID.
+* *Spotter coaching access:* Grant coaching access to users or groups from a Spotter-enabled Model, no longer limited to Model editors.
+* *Object Tracking (Beta):* A new data model captures the creator and last modifier of Liveboards, Models and Answers for custom monitoring Liveboards.
+
+xref:26-3-0-cl.adoc[Read the full release notes for 26.3.0.cl →]
+
+[#feb-23-2026.release-weekly]
+== February 23, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Upgraded the default  LLM model for answer generation to Anthropic Claude Opus 4.5. It is served using Google Vertex AI in partnership with ThoughtSpot.||This improves the accuracy and consistency of Spotter-generated answers.
+|====================
+
+[#feb-16-2026.release-weekly]
+== February 16, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Spotter icon text overlaps the user query when opening Spotter in a Liveboard.
+|====================
+
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#|“Unknown failure” error in Spotter when asking questions in a Liveboard using specific filters. Chart axis configurations were not properly passed on to downstream services.||This issue is now fixed in 26.2.0.cl.
+|====================
+
+=== Models
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Columns used in models are not indexed when Index Settings on the *Admin > Search & SpotIQ* page are set to _Index only columns used in Models_.| |Indexing now correctly triggers based on the indexing scope enabled.
+|====================
+
+[#feb-9-2026.release-weekly]
+== February 9, 2026
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| *Multilingual AI Context generation*: AI Context is now generated in the same language as the data model’s column names and descriptions.|
+|For example, if columns are defined in Japanese, the generated AI Context will also be in Japanese, regardless of the locale settings.
+|====================
+
+=== Bring Your Own LLM
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| We are expanding our Bring Your Own LLM (BYOLLM) framework to include support for Amazon Bedrock. This integration allows you to leverage Amazon's secure, managed infrastructure to power your generative AI workflows using your own AWS credentials in your BYOLLM key.|
+|*Anthropic Claude integration*: This release provides direct access to the Anthropic Claude foundation model family. You can now deploy these industry-leading models for advanced reasoning within our platform.|
+|Please refer to the BYOLLM key documentation for a detailed breakdown of the LLMs required for different generative AI features in ThoughtSpot. This integration enables you to bring in Claude models using Amazon Bedrock. Individual support for AI features may be model-specific. For more information, refer to the xref:spotter-byollmk.adoc[BYOLLM] documentation.
+|====================
+
+[#feb-2026.release-monthly]
+== February 2026
+
+This release adopts the new year.month.0.cl versioning format and introduces Spotter 3, a new charts library and cross-Org publishing.
+
+* *Spotter 3 (Early Access):* An AI agent that plans, reasons and executes complex analysis across structured and unstructured data, with narrative insights and automatic Model selection.
+* *New charts library (Early Access):* Nine new native charts support faceted, cross-tabbed, multivariate and bullet visualizations.
+* *Pivot table enhancements:* The new pivot table is on by default, with faster row and column expansion, pagination, custom sort order and zebra mode.
+* *Publishing across Orgs (Early Access):* Create an object in the Primary Org and publish it directly to target Orgs without duplicate copies, including publishing with parameters.
+* *Customizable announcement banners:* Administrators can show custom banners at the top of the interface with scheduled start and end times.
+
+xref:26-2-0-cl.adoc[Read the full release notes for 26.2.0.cl →]
+
+[#jan-19-2026.release-weekly]
+== January 19, 2026
+=== Spotter Agent
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Spotter does not use the *versus* (`vs`,`versus`) keyword in a comparison query to return a single visualization.
+|====================
+
+[#dec-5-2025.release-weekly]
+== December 6, 2025
+=== Liveboards
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| In certain scenarios we have noticed that KPIs were not visible in Liveboard PDF exports. We have identified and fixed the underlying issue.
+|====================
+
+=== Connections
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement# a| We have introduced new privileges for SQL views, which were not available earlier.
+
+The required privileges are:
+
+* Can Administer ThoughtSpot
+
+* Can manage data models (for RBAC)
+
+* Can manage data (for non-RBAC)
+|====================
+
+=== Application
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Browser unresponsive error no longer appears when user tries to switch between pages in ThoughtSpot Cloud.
+|====================
+
+=== Autocomplete
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement# a| The `HostEvent.UpdateParameters` now support updating multiple parameters.
+|====================
+
+[#dec-2025.release-monthly]
+== December 2025
+
+A new navigation and homepage becomes the default, alongside Collections, a redesigned chart settings panel and AI-powered Liveboard features.
+
+* *New navigation and homepage:* enabled by default with a left-side navigation menu, favorites, Liveboard schedule access and a modern homepage.
+* *Collections (Beta):* organizational containers that group Liveboards, Answers, data models and tables into nested hierarchies.
+* *New chart settings experience (Early Access):* a redesigned chart settings panel with a more intuitive layout.
+* *AI auto-translation for Liveboards and Answers (Beta):* locale-specific translations of written text on saved Answers and Liveboards.
+* *AI Highlights in scheduled Liveboards:* AI-generated highlights are now included in scheduled Liveboard emails.
+* *Granular download privileges (Early Access):* assign visual downloads (PDF/PNG) and data exports (XLSX/CSV) separately.
+
+xref:10-15-0-cl.adoc[Read the full release notes for 10.15.0.cl →]
+
+[#nov-24-2025.release-weekly]
+== November 24, 2025
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement# | We've enhanced our LLM configuration options to give administrators more control while maintaining a seamless experience. | a|*What's new*
+
+* *ThoughtSpot Enabled: Auto Select* (Recommended) – A new fully managed mode that automatically uses the best-performing LLM model based on our benchmarks. Currently it uses Azure OpenAI, but we plan to switch to higher-performing models (like Gemini 3.0, GPT-5.1, Claude 4.5) in future releases.
+
+* *Provider-specific options* – You can now select either Azure OpenAI or Google Gemini if you prefer to stay on a specific provider.
+
+*Impact*
+
+* *No immediate changes* – All existing configurations continue to work with no disruption.
+
+* *Future updates* – If you're using _Auto Select_, ThoughtSpot will automatically upgrade you to better models as they become available.
+
+*Action required*: If you want to remain on Azure OpenAI or Google Gemini, please update your settings in the Admin panel to select your preferred provider. Otherwise, no action is needed.
+
+*Recommendation*: We strongly recommend staying on _ThoughtSpot Enabled: Auto Select_ for the best Spotter experience which will provide access to cutting-edge models as they're released.
+|====================
+=== Spotter Agent
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| We have transitioned the Spotter Agent back to GPT-4.1 as the default model following successful testing and validation of tool call behavior. This adjustment addresses the earlier degradation observed and restores the intended experience.
+|====================
+
+[#nov-17-2025.release-weekly]
+== November 17, 2025
+=== Spotter
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| “Something went wrong” error no longer appears while generating answers in Spotter with GPT-4o model.
+|[.badge.badge-fix-relnotes]#Fix#| "Why" questions are now answered correctly on ThoughtSpot Cloud instances deployed on Google Cloud Platform (GCP).
+|====================
+=== Spotter Agent
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Spotter Agent summary displayed after answers is now more concise.
+|====================
+=== Scheduled Liveboards
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| Microsoft XLSX files received in email from a scheduled Liveboard can now be opened on a computer running Microsoft Windows.
+|====================
+=== Formulas
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| `approx_unique_count` formula now works.
+|====================
+
+[#nov-9-2025.release-weekly]
+== November 9, 2025
+=== Spotter Agent
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-fix-relnotes]#Fix#| GPT-4o is now the default model due to degradation in responses from GPT-4.1. Minor changes in communication style are expected, but no functional impact for users. Customers using the Google Gemini model family continue to remain on Gemini.
+|====================
+
+[#nov-2025.release-monthly]
+== November 2025
+
+Spotter coaching and context features reach general availability, with new AI context for Models and expanded row-level security options.
+
+* *Spotter coaching access:* delegate Spotter coaching without granting data model editing permissions.
+* *Data model instructions (Early Access):* teach Spotter core concepts, default behaviors and data nuances directly on a data model.
+* *AI context for Models (Beta):* add AI context to columns to help Spotter choose the correct columns and values.
+* *Bring your own LLM Key:* connect your own LLM by providing a key for one of the supported providers.
+* *Progressive Model filters:* now available to all users and on by default.
+* *Variables in row-level security rules (Beta):* create variables for use in row-level security definitions.
+
+xref:10-14-0-cl.adoc[Read the full release notes for 10.14.0.cl →]
+
+[#oct-19-2025.release-weekly]
+== October 19, 2025
+=== Spotter Agent
+[cols="10%,90%", grid=none, frame=none]
+|====================
+|[.badge.badge-enhance-relnotes]#Enhancement#| Translates relative date phrases like "last Monday with dates" into explicit calendar dates.
+|====================
+
+[#oct-2025.release-monthly]
+== October 2025
+
+Improved list pages and persona-based navigation, forecasting for all users, and extensive data engineering and security updates.
+
+* *List page:* improved sorting, filtering, tags and views, with remembered *All* and *Yours* selections.
+* *Navigation and favorites (Early Access):* navigation organized by persona, in separate contextual sections.
+* *Forecasting:* on by default for all users, using SpotIQ analysis to forecast future KPI trends.
+* *Column security rules (Early Access):* set rules at the table level and have them inherited by associated Models.
+* *System Cross-domain Identity Management (SCIM) support:* now on by default to automate identity management and user provisioning.
+* *Notebook import:* upload an existing `.ipynb` file to start working immediately in Analyst Studio.
+
+xref:10-13-0-cl.adoc[Read the full release notes for 10.13.0.cl →]
+
+[#sep-2025.release-monthly]
+== September 2025
+
+Worksheets are removed and migrated to Models, with new navigation in Beta and a wave of Spotter coaching and KPI features.
+
+* *Worksheets removed:* all previous Worksheets are now migrated to Models.
+* *New navigation and favorites (Beta):* navigation organized by persona for business users, analysts, data engineers, administrators and developers.
+* *Coach Spotter from conversation (Early Access):* coach Spotter without leaving your conversation using *Add to coaching*.
+* *Spotter Coach business terms:* add business terms to Spotter Coach directly.
+* *Change comparison for single-point KPIs (Beta):* a new aggregated KPI chart for more actionable KPIs.
+* *Bridge support for cloud data warehouses:* Bridge support expanded to Azure Synapse, ClickHouse and Dremio.
+
+xref:10-12-0-cl.adoc[Read the full release notes for 10.12.0.cl →]
+
+[#jul-2025.release-monthly]
+== July 2025
+
+Deeper investigation in Spotter, new Liveboard styling and filtering options, and KPI monitoring improvements.
+
+* *Why questions in Spotter (Early Access):* ask direct questions such as "Why did my sales drop last month?" to investigate a chart further.
+* *Liveboard styling and grouping (Beta):* apply styles to a Liveboard, a tile or a group of tiles to improve readability.
+* *Show only relevant filters and parameters on Liveboards:* now on by default and available to all users.
+* *Add KPI to the watchlist:* add KPIs to your watchlist directly from Liveboards and Answers.
+* *KPI monitor alerts in Slack (Early Access):* send alert triggers directly to Slack.
+* *AI and BI System Liveboard:* visibility into query usage, user adoption, object usage and query performance across your organization.
+
+xref:10-11-0-cl.adoc[Read the full release notes for 10.11.0.cl →]
+
+[#jun-2025.release-monthly]
+== June 2025
+
+Alerts by attribute reach general availability, with Spotter feedback and analytics improvements and new data engineering controls.
+
+* *Alerts by attribute:* now available to all users and on by default, triggering KPI alerts when a selected attribute changes.
+* *Feedback and learnability for Spotter Agent (Beta):* give feedback with extra details and comments reviewed by your administrator.
+* *Spotter Conversations Liveboard:* now available by default in all Orgs.
+* *Progressive model filters (Beta):* define which table a Model-level filter applies to.
+* *Query tags for Snowflake connections:* filter on users, groups or other ThoughtSpot variables when auditing Snowflake.
+* *Orgs support for ThoughtSpot plug-ins:* the PowerPoint add-in and Google Slides add-on now support Orgs.
+
+xref:10-10-0-cl.adoc[Read the full release notes for 10.10.0.cl →]
+
+[#may-2025.release-monthly]
+== May 2025
+
+Spotter Agent debuts in Early Access, with Spotter usability improvements, AI Highlights for Liveboards and a PowerPoint add-in.
+
+* *Spotter Agent (Early Access):* understand your dataset, get suggested next questions, and see how answers are calculated.
+* *Spotter quick edits:* click tokens in a Spotter answer to edit them, for example to switch a measure to unique count.
+* *Knowledge cards in Spotter:* hover over query tokens to see background on measures, attributes, formulas and filters.
+* *AI Highlights:* quick insights on how top metrics changed in your Liveboard, now available to all users.
+* *ThoughtSpot for Microsoft PowerPoint add-in:* insert charts and data visualizations into your PowerPoint presentations.
+* *Deprecations:* Worksheets are deprecated and Sage and Ask Sage are deprecated in favor of Spotter.
+
+xref:10-9-0-cl.adoc[Read the full release notes for 10.9.0.cl →]
+
+[#apr-2025.release-monthly]
+== April 2025
+
+A unified help and support experience, new Spotter capabilities, and broader language support.
+
+* *Help and support features:* a unified menu for Help, Getting started, What's new and support, including your ThoughtSpot version.
+* *Spotter shortcuts (Early Access):* select existing columns, filter values and keywords to mix natural language with deterministic search.
+* *Spotter feedback in conversation:* give feedback on AI-generated Answers without interrupting your conversation.
+* *Alerts by attribute (Early Access):* trigger KPI alerts when a selected attribute changes.
+* *Blended axes in pivot table charts:* group multiple measures and control them through a single Values chip.
+* *New languages support:* English (New Zealand), German (Switzerland) and Spanish (Mexico) are now supported system languages.
+
+xref:10-8-0-cl.adoc[Read the full release notes for 10.8.0.cl →]
+
+[#feb-2025.release-monthly]
+== February 2025
+
+Advanced conditional formatting, custom charts and KPI analysis reach general availability, alongside Spotter in Slack and a new pivot table chart.
+
+* *Advanced conditional formatting:* now available to all users and on by default.
+* *Custom charts:* use charts created outside ThoughtSpot, including from third-party chart libraries.
+* *KPI change analysis:* open change analysis from a button on the KPI chart and see a summary of all changes.
+* *Optimize for Spotter:* an easier way to index the Worksheet and Model attribute columns needed for accurate searches in Spotter.
+* *Spotter in Slack (Beta):* search your data conversationally with Spotter in Slack, with follow-up questions kept in the same thread.
+* *Pivot table charts (Early Access):* a new pivot table chart with pagination, custom sort order and adjustable column widths.
+
+xref:10-6-0-cl.adoc[Read the full release notes for 10.6.0.cl →]
+
+[#dec-2024.release-monthly]
+== December 2024
+
+Spotter enhancements, a compact Liveboard header and anomaly-based alerts reach general availability, with new chart and analysis options in preview.
+
+* *Spotter enhancements:* sample questions from past global reference questions, and the ability to request specific chart types.
+* *Compact Liveboard header:* a streamlined header for maximum visibility of visualizations on any screen size.
+* *Anomaly-based alerts:* now on by default and available to all users.
+* *Pivot table enhancements (Beta):* a new pivot table chart with pagination, custom sort order and column widths.
+* *Change analysis summary tab (Beta):* a summary of significant attribute changes between selected points.
+* *Bring your own key (BYOK) for Google Cloud:* use your own encryption keys for more control over data security.
+
+xref:10-5-0-cl.adoc[Read the full release notes for 10.5.0.cl →]
+
+[#nov-2024.release-monthly]
+== November 2024
+
+Spotter replaces the Sage search experience, Models become generally available, and Liveboard visualizations get usability improvements.
+
+* *Spotter for Cloud:* a new AI-powered, unified conversational search experience that replaces Sage.
+* *Models:* now available to all customers and enabled by default; Worksheets are deprecated.
+* *Chart visualization enhancements:* hover over legend items to highlight matching data, with improved readability for the smallest Liveboard visualizations.
+* *Configuring color gradients (Early Access):* choose multiple colors for gradients in geo heatmap, geo area, heatmap and treemap charts.
+* *Model knowledge cards (Early Access):* see more detail about tables and columns before adding them to a Model.
+* *ThoughtSpot Sync to Slack (Beta):* export a full Liveboard as a PDF or PNG when creating a sync pipeline.
+
+xref:10-4-0-cl.adoc[Read the full release notes for 10.4.0.cl →]
+
+[#oct-2024.release-monthly]
+== October 2024
+
+Analyst Studio arrives in Beta, with home page enhancements for schedules and alerts and a separate natural language search experience.
+
+* *Analyst Studio (Beta):* write SQL queries to create reusable Datasets, schedule refreshes, or publish them to the Data workspace.
+* *Liveboard schedule available to all users (Early Access):* see all Liveboard schedules you are subscribed to in a new home page section.
+* *Natural language search and object search:* now separated, with a search bar dedicated to asking AI-generated business questions.
+* *Create an alert from the Watchlist (Early Access):* create alerts directly from the Watchlist on the home page.
+* *Manage tags:* manage all Answer and Liveboard tags from one window.
+* *Monitor row-level security:* track whether row-level security was applied to queries.
+
+xref:10-3-0-cl.adoc[Read the full release notes for 10.3.0.cl →]
+
+[#aug-2024.release-monthly]
+== August 2024
+
+Anomaly-based alerts, new keyword and semi-additive measure support, and expanded data connectivity and authentication options.
+
+* *Anomaly-based alerts (Early Access):* get alerts when subscribed KPI data falls outside the range predicted by ML models.
+* *Keywords "of" and "percentage of":* now on by default for all users to answer questions about mix, contribution and share.
+* *Semi-additive measures with first and last values:* now available to all users and on by default.
+* *Bridge connectivity:* a secure alternative to PrivateLink, VPC Peering or VPN tunnels for connectors including Snowflake, Redshift, Databricks and BigQuery.
+* *Local authentication support with IAMv2 (Early Access):* enable or disable local authentication at the Org and cluster levels.
+* *Org-specific URLs (Beta):* URLs in emails now include Org context so users land in the correct Org.
+
+xref:10-1-0-cl.adoc[Read the full release notes for 10.1.0.cl →]
+
+[#jul-2024.release-monthly]
+== July 2024
+
+Advanced conditional formatting, pivot table measure grouping and version control headline this release, alongside IAM v2 migration and easier Org deletion.
+
+* *Advanced conditional formatting (Early Access):* compare a column's measures to another column, not just to a fixed threshold, and set multiple rules on one table.
+* *Grouping measures in pivot tables (Beta):* move measures and position them where you want in rows and columns.
+* *Version control for Liveboards and Answers:* teams of analysts can collaborate more easily on Liveboard and Answer content.
+* *IAM v2 migration:* an upgrade to Identity and Access Management for a more secure login and authentication experience with minimal downtime.
+* *Org deletion:* delete an Org without first manually deleting its data objects, connections, groups and users.
+
+xref:10-0-0-cl.adoc[Read the full release notes for 10.0.0.cl →]
+
+[#jun-2024.release-monthly]
+== June 2024
+
+Note tile customization, query sets and custom charts feature alongside early access to the redesigned home page and persona-based navigation.
+
+* *Note tile enhancements:* Customize note tile appearance, edit hyperlinks and iFrames, and use responsive images.
+* *Query sets (Early Access):* Create custom groups of values from your database and reuse them across analyses.
+* *Custom charts (Beta):* Use custom charts created outside ThoughtSpot, including third-party chart libraries.
+* *Redesigned home page (Early Access):* A customizable home page with Sage search, watchlist, favorites and left-hand navigation.
+* *New persona-based navigation (Early Access):* An app switcher with separate contextual sections for each persona.
+* *Drill down in change analysis:* Now on by default; drill down on specific columns to identify change drivers.
+
+xref:9-12-5-cl.adoc[Read the full release notes for 9.12.5.cl →]
+
+[#may-2024.release-monthly]
+== May 2024
+
+Ask Sage and Forecasting arrive in Beta, with Excel attachments for scheduled Liveboards and version control in Early Access.
+
+* *Ask Sage (Beta):* Ask follow-up natural-language questions on a Liveboard visualization to refine or redirect your analysis.
+* *Forecasting (Beta):* Use SpotIQ analysis to forecast future KPI trends with machine learning models.
+* *Excel (XLSX) attachments in Scheduled Liveboards:* Schedule Liveboards with XLSX attachments in addition to PDF and CSV.
+* *Show underlying data sources:* See which data sources are used in a Liveboard.
+* *Collibra catalog integration:* Import table and column metadata from Collibra, now on by default.
+* *User Adoption Liveboard:* Understand how many users access ThoughtSpot and create new insights each month.
+
+xref:9-12-0-cl.adoc[Read the full release notes for 9.12.0.cl →]
+
+[#apr-2024.release-monthly]
+== April 2024
+
+Advanced conditional formatting, custom charts and custom sets are introduced, with improvements to dbt and BigQuery integrations.
+
+* *Advanced conditional formatting (Early Access):* Compare a column's measures to more than a single value.
+* *Custom charts (Beta):* Use charts created outside ThoughtSpot, including third-party chart libraries.
+* *Custom sets (Early Access):* Classify values in a list and reuse them across multiple analyses.
+* *ThoughtSpot Sync for Google BigQuery:* Now on by default and available to all users.
+* *Collibra integration (Beta):* See verification status and descriptions on tables and columns imported from Collibra.
+* *Ts_Groups system variable:* Use `ts_groups` in Answer and Worksheet formulas, for example for data masking.
+
+xref:9-10-5-cl.adoc[Read the full release notes for 9.10.5.cl →]
+
+[#feb-2024.release-monthly]
+== February 2024
+
+Column renaming, verified Liveboard improvements and new change analysis and Monitor alert capabilities headline this release.
+
+* *Renaming columns:* Rename columns in an Answer and see the new name in the table header, tooltips, legend and chart configuration menu.
+* *Functional enhancements for verified Liveboards:* Find, sort, request and cancel verification of Liveboards more easily.
+* *Iterative change analysis (Beta):* Drill down on specific columns in change analysis to identify change drivers.
+* *Anomaly insights with Monitor alerts:* Alert emails for time-series KPIs now surface anomalies and the expected range of values.
+* *ThoughtSpot Sync for Google BigQuery (Beta):* Sync data from an Answer or custom SQL view to Google BigQuery.
+* *Null and missing values in charts:* Choose how null and missing values appear in line, column and bar charts.
+
+xref:9-10-0-cl.adoc[Read the full release notes for 9.10.0.cl →]
+
+[#jan-2024.release-monthly]
+== January 2024
+
+Sage Coach feedback review, ThoughtSpot Slack and Sync enhancements, and personalized views lead this release.
+
+* *Sage Coach feedback review:* Review user feedback and decide whether it applies to one user's queries or the whole cluster.
+* *Enhancements for TS Sync:* Share complete Liveboards, not only Answers, using Microsoft Teams and Slack.
+* *ThoughtSpot for Slack:* Install the Slack app and ask questions of your data in natural language.
+* *Custom Sorting (Early Access):* Custom sorting of attributes now applies to all chart types.
+* *Personalized views:* Save your own filter and parameter values in a Liveboard; now on by default.
+* *Disable SQL passthrough functions:* Admins can ban passthrough functions for all connections to prevent SQL injection attacks.
+
+xref:9-8-0-cl.adoc[Read the full release notes for 9.8.0.cl →]
+
+[#nov-2023.release-monthly]
+== November 2023
+
+A redesigned home page and persona-based navigation arrive in Early Access, alongside Slack and Atlan integrations in Beta.
+
+* *Redesigned home page (Early Access):* Ask natural-language questions with Sage and view your watchlist, favorites, and library of Answers and Liveboards.
+* *New persona-based navigation (Early Access):* An app switcher gives business users, analysts, data engineers, IT Ops and developers separate contextual sections.
+* *ThoughtSpot Slack app (Beta):* Ask questions of your data sources in natural language from a Slack channel.
+* *Personalized Liveboard views (Early Access):* Save your own filter and parameter values without editing the original Liveboard.
+* *Embedding in note tiles:* Embed videos, PDFs or Figma files in Liveboards, now on by default.
+* *Atlan data catalog (Beta):* Import table and column descriptions and verification status from Atlan.
+
+xref:9-7-0-cl.adoc[Read the full release notes for 9.7.0.cl →]
+
+[#oct-2023.release-monthly]
+== October 2023
+
+Liveboard collaboration, change analysis insights and dbt and catalog integrations are the main themes of this release.
+
+* *Commenting on Liveboards (Early Access):* Add or reply to comments, tag users and subscribe to threads on a Liveboard.
+* *Embedding in note tiles (Early Access):* Embed videos, PDFs or Figma files in Liveboards using note tiles.
+* *Change analysis: More insights (Beta):* See additional insights, such as values with the highest percentage change.
+* *Query performance visibility (Beta):* See query execution state for Liveboard visualizations that take longer than three seconds to load.
+* *Hidden columns in tables:* Hide a column from a table without removing it from your Search.
+* *dbt sync:* ThoughtSpot keeps a persistent connection with dbt and provides realtime updates.
+
+xref:9-6-0-cl.adoc[Read the full release notes for 9.6.0.cl →]
+
+[#sep-2023.release-monthly]
+== September 2023
+
+Verified Liveboards reach GA, with improved Liveboard export and filters, new roles and access privileges, and Alation integration in Beta.
+
+* *Verified Liveboards:* Verifiers can mark Liveboards as trusted content, and verified Liveboards carry a tag.
+* *Improved multi-tab PDF export:* Liveboards with more than 40 visualizations across multiple tabs can now be exported.
+* *Date picker enhancement in Search:* Rolling, fixed and custom date filters for Answers and Liveboards.
+* *Single value selection for attribute filters:* Designate Liveboard attribute filters as single-select.
+* *Alation data catalog integration (Beta):* Import column descriptions and other metadata from Alation into ThoughtSpot.
+* *Webhooks for KPI monitor alerts (Beta):* Trigger third-party workflows or custom channel notifications from KPI changes.
+
+xref:9-5-0-cl.adoc[Read the full release notes for 9.5.0.cl →]
+
+[#aug-2023.release-monthly]
+== August 2023
+
+Verified Liveboards, custom groups and date filter improvements lead a release that also adds notifications and Connected Sheets.
+
+* *Verified Liveboards (Beta):* Admin-assigned verifiers can mark Liveboards as verified, and users can request verification.
+* *Custom groups (Beta):* Classify values in a list and reuse the group across multiple analyses.
+* *Date picker enhancement in Search (Early Access):* Rolling, fixed and custom date filters for Answers and Liveboards.
+* *Notification center:* Receive in-app notifications when items are shared with you or access is requested.
+* *Responsive Liveboards:* Liveboard columns now respond to window resizing.
+* *ThoughtSpot for Connected Sheets plug-in:* Pull data from trusted ThoughtSpot data sources directly into a Google Sheet.
+
+xref:9-4-0-cl.adoc[Read the full release notes for 9.4.0.cl →]
+
+[#jun-2023.release-monthly]
+== June 2023
+
+Liveboard note tiles and cross filters reach GA, with early access to AI-suggested searches and contextual change analysis.
+
+* *Liveboard cross filters:* Now generally available.
+* *Liveboard note tiles:* Now generally available.
+* *Contextual change analysis (Early Access):* Identify the key drivers behind changes in a KPI chart by selecting the percent change label or two sparkline points.
+* *AI-suggested searches (Early Access):* Administrators can now enable this feature without contacting ThoughtSpot.
+* *Liveboard header stays visible:* The name, menu options, and filter and tab bars remain visible as you scroll down.
+* *New connections:* Create connections to Amazon Aurora PostgreSQL, Amazon RDS PostgreSQL and MySQL.
+
+xref:9-3-0-cl.adoc[Read the full release notes for 9.3.0.cl →]
+
+[#may-2023.release-monthly]
+== May 2023
+
+Parameters, custom geo maps and Mandatory Liveboard filters reach GA, alongside new AI-assisted features in Private Preview.
+
+* *Parameters:* Now on by default; any user can create Answer-level Parameters and analysts can create Worksheet Parameters.
+* *Upload custom geo maps:* Visualize data on geo charts with regions specific to your organization.
+* *Change analysis for KPI charts:* Identify the key drivers of change in your KPIs directly.
+* *AI-suggested searches (Private Preview):* Example searches help new users think of relevant questions to ask of their data.
+* *Liveboard cross filters (Early Access):* New cross filtering for Liveboards.
+* *Notification preferences:* Choose to receive email notifications when Liveboards or answers are shared with you or access is requested.
+
+xref:9-2-0-cl.adoc[Read the full release notes for 9.2.0.cl →]
+
+[#feb-2023.release-monthly]
+== February 2023
+
+Parameters, custom geo maps and mandatory Liveboard filters headline a release that also adds TML and connection sharing improvements.
+
+* *Parameters (Beta):* Create Worksheet Parameters to run different scenarios with adjustable values without editing formula constants.
+* *Upload custom geo maps (Early Access):* Visualize data on geo charts with regions specific to your organization.
+* *Mandatory Liveboard filters (Early Access):* Mark filters as mandatory so visualizations load only after viewers select values.
+* *Show measures in pivot table rows:* Choose whether measures display in rows or columns in pivot tables.
+* *Sharing connections:* Share connections with other users or groups so they can add, remove and modify tables.
+* *Early Access features:* Administrators can selectively enable or disable Early Access features in the Admin Console.
+
+xref:9-0-0-cl.adoc[Read the full release notes for 9.0.0.cl →]
+
+[#jan-2023.release-monthly]
+== January 2023
+
+Multi-tenancy with Orgs launches, ThoughtSpot Sync features go GA, and admins gain broader control of Monitor alerts.
+
+* *Multi-tenancy with Orgs:* Logically partition a cloud instance into tenant-specific environments called Orgs; off by default.
+* *ThoughtSpot Sync:* The Salesforce connection and sync schedules are now GA and on by default.
+* *Admins can manage all Monitor alerts:* Admins can view, edit or delete alerts even if they did not create or subscribe to them.
+* *Multiple AWS PrivateLinks:* Use any combination of supported cloud data warehouses with PrivateLink in your environment.
+* *Object Usage Liveboard:* Track how Liveboards, Answers, Worksheets or tables trend over time.
+
+xref:8-10-0-cl.adoc[Read the full release notes for 8.10.0.cl →]
+
+[#nov-2022.release-monthly]
+== November 2022
+
+Custom Liveboard tile sizes and discoverable content go GA, with a Salesforce sync in Beta and new high availability and admin tooling.
+
+* *Custom sizes for visualizations in Liveboards:* Now GA, letting you customize Liveboard visualizations beyond the 5 predetermined sizes.
+* *Discoverable Answers and Liveboards:* Now GA and on by default.
+* *ThoughtSpot Sync Salesforce connection (Beta):* Sync data from an Answer or custom SQL view directly to Salesforce.
+* *New SpotApps:* Google Ad Analysis, LinkedIn Ads and Procurement Vulnerability Analysis for SAP.
+* *High Availability:* Deployment across multiple Availability Zones gives near-zero downtime.
+* *Billable Query Stats Liveboard:* Lets administrators on a query-based usage subscription track user queries.
+
+xref:8-9-0-cl.adoc[Read the full release notes for 8.9.0.cl →]
+
+[#oct-2022.release-monthly]
+== October 2022
+
+Identity and Access Management V2 goes GA, with Liveboard tile sizing and KPI change analysis in Beta and new connectivity and formula improvements.
+
+* *Custom sizes for visualizations in Liveboards (Beta):* Customize Liveboard visualizations to any size, beyond the 5 predetermined sizes.
+* *Explain change for KPI charts (Beta):* Use SpotIQ analysis to identify the key drivers of recent change in your KPIs.
+* *Schedule ThoughtSpot Sync (Beta):* Schedule syncs to Google Sheets, Microsoft Teams or Slack on an hourly, daily, weekly or monthly basis.
+* *Show underlying data improvements:* Show only visualized columns and add or remove columns using *Edit columns*.
+* *Identity and Access Management V2:* Now GA, off by default, using Okta-based cloud authentication.
+* *IPSec VPN support:* Secure access to supported cloud data warehouses through your IPSec VPN server.
+
+xref:8-8-0-cl.adoc[Read the full release notes for 8.8.0.cl →]
+
+[#sep-2022.release-monthly]
+== September 2022
+
+Liveboard tabs, ThoughtSpot Sync and threshold-based alerts go GA, with geo chart and chart color improvements and a new authentication method in Beta.
+
+* *Liveboard tabs:* Separate a Liveboard into multiple tabs to group related visualizations.
+* *ThoughtSpot Sync:* Sync data from an Answer or custom SQL view to external business apps such as Google Sheets.
+* *Threshold-based alerts:* Now GA and on by default for KPI charts in Monitor.
+* *Customizable heatmap and treemap colors:* You can now customize the colors used for heatmap and treemap charts.
+* *Geo charts enhancements:* Improved map quality and a new *map type* option such as Light, Dark, Outdoors, Streets or Satellite.
+* *Identity and Access Management V2 (Beta):* A new Okta-based authentication method with IDP attribute mapping and account activation monitoring.
+
+xref:8-7-0-cl.adoc[Read the full release notes for 8.7.0.cl →]
+
+[#aug-2022.release-monthly]
+== August 2022
+
+The new Liveboard experience goes GA, with TML import improvements and dbt, Denodo and tagging enhancements for data engineers.
+
+* *New Liveboard experience:* Now GA and on by default.
+* *TML import improvements:* TML files with certain errors can now be imported, with the erroneous parts removed during import.
+* *Delete objects from home page:* Delete Answers and Liveboards directly from the home page list.
+* *Choose sources limitation:* You can no longer select more than 100 data sources when searching data, which improves performance.
+* *Integration with dbt improvements:* Adds Databricks support, import of multiple folders, single table import and joins across folders.
+* *Denodo for Connections:* Denodo is now a supported connection, with AWS PrivateLink support.
+
+xref:8-6-0-cl.adoc[Read the full release notes for 8.6.0.cl →]
+
+[#jul-2022.release-monthly]
+== July 2022
+
+The Data workspace, SQL-based views, dbt integration and SpotApps all go GA, with threshold-based KPI alerts and discoverable content in Beta.
+
+* *Data workspace, SQL-based views, dbt and SpotApps:* All four are now GA and on by default.
+* *Threshold-based alerts for KPI charts (Beta):* Use Monitor to get an alert when a KPI satisfies a threshold condition.
+* *Make content discoverable (Beta):* A checkbox when saving or sharing publishes an Answer or Liveboard to *Search Answers* results.
+* *Table formatting for downloaded tables:* `XLSX` downloads now keep the column width and date formatting shown in ThoughtSpot.
+* *Query external tables:* Query external tables created in Amazon Redshift, Google BigQuery or Snowflake.
+* *AWS PrivateLink:* Now supported for Databricks, Dremio, Oracle, SAP HANA, Starburst and Teradata connections.
+
+xref:8-5-0-cl.adoc[Read the full release notes for 8.5.0.cl →]
+
+[#jun-2022.release-monthly]
+== June 2022
+
+A small release with an admin-defined download footer, new SpotApps, and more detailed geo maps for France.
+
+* *Liveboard and Answer download footer:* Admins can specify a standard footer, such as a confidentiality disclaimer, for all Liveboard and Answer downloads.
+* *New SpotApps:* Okta, Google Analytics, HubSpot Marketing Email, Snowflake Consumption Version 2 and Jira Sprint Management.
+* *Geo map support for France:* Create maps based on postal codes, as well as region and city name.
+
+xref:8-4-0-cl.adoc[Read the full release notes for 8.4.0.cl →]
+
+[#may-2022.release-monthly]
+== May 2022
+
+The new Liveboard and SpotIQ experiences launch, KPI tracking is extended, and dbt integration arrives in Beta.
+
+* *New Liveboard experience:* The new Liveboard experience is available, as part of ThoughtSpot's move to a new stack.
+* *New SpotIQ experience:* SpotIQ has a reorganized, more intuitive UI with the same functionality, on by default.
+* *KPI enhancements:* Track KPI charts from your home page watchlist, apply conditional formatting to attribute KPIs, and manage KPI alerts from the Monitor tab.
+* *Integration with dbt (Beta):* Provide existing dbt models to automatically create Worksheets in ThoughtSpot.
+* *Jira Issue Management SpotApp (Beta):* Maps your Jira data to pre-built Worksheets, Answers and Liveboards.
+* *New connections:* OAuth for Databricks and a new Dremio connector.
+
+xref:8-3-0-cl.adoc[Read the full release notes for 8.3.0.cl →]
+
+[#apr-2022.release-monthly]
+== April 2022
+
+SpotApps, SQL-based views and the Data tab redesign arrive in Beta, alongside KPI chart enhancements and HTML in Answer titles.
+
+* *SpotApps (Beta):* ServiceNow and Snowflake SpotApps provide pre-built Worksheets, Answers and Liveboards mapped from your data.
+* *SQL-based views (Beta):* Create views from custom SQL queries and use them as data sources.
+* *Data tab redesign (Beta):* The *Data* section is redesigned, including a new connection creation flow.
+* *KPI chart type:* KPI charts now support attributes, conditional formatting, and Drill down, Show underlying data and SpotIQ analyze.
+* *HTML in Answer titles and descriptions:* Use HTML 5 in titles and descriptions for Answers and visualizations within Liveboards.
+
+xref:8-2-0-cl.adoc[Read the full release notes for 8.2.0.cl →]
+
+[#mar-2022.release-monthly]
+== March 2022
+
+A smaller release adding a reset button for saved Answers, sparkline KPI charts, and new cloud region and connection options.
+
+* *Reset button for saved Answers:* Reset a saved Answer to its last saved state after editing it, in the new Answer experience.
+* *Sparkline visualization for KPI charts:* Searching a measure with a time keyword such as `Sales weekly` now lets you create sparkline KPI visualizations.
+* *OAuth for Microsoft Azure Synapse:* Synapse connections now support OAuth.
+* *New Japan cloud region:* ThoughtSpot Cloud is now available in Japan.
+* *Encryption at rest:* Advanced data encryption at rest allows granular user and folder level controls for encrypting persistent data.
+
+xref:8-1-0-cl.adoc[Read the full release notes for 8.1.0.cl →]
+
+[#jan-2022.release-monthly]
+== January 2022
+
+The new Answer experience goes GA, Liveboard follow and schedule are combined, and KPI monitoring and charts arrive in Beta.
+
+* *New Answer experience:* The new Answer experience is now GA and on by default.
+* *Liveboard schedule:* Liveboard follow and Liveboard Schedule are combined into a single *Schedule* action, and existing follows are migrated to schedules.
+* *Search answers:* You can now reach the *Search answers and Liveboards* page from anywhere in ThoughtSpot via the top navigation bar.
+* *Monitor KPIs and KPI chart type (Beta):* Schedule hourly, daily, weekly or monthly notifications for KPI changes, and create KPI visualizations.
+* *OpenID Connect authentication:* ThoughtSpot Cloud now supports OpenID Connect for authentication.
+
+xref:8-0-0-cl.adoc[Read the full release notes for 8.0.0.cl →]

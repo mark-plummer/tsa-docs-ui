@@ -23,7 +23,7 @@
         <div class="mobile-section-dropdown">
           <button class="mobile-section-toggle" aria-expanded="false">{{#if (eq page.layout 'home')}}Home{{else}}{{page.component.title}}{{/if}}</button>
           <div class="mobile-section-menu">
-            {{#if (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3'))}}
+            {{#if (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3') (eq @root.page.layout 'default-cloud-release-notes'))}}
             <a class="mobile-section-link is-current" href="{{{relativize @root.page.componentVersion.url}}}">Cloud</a>
             <a class="mobile-section-link" href="{{{site.url}}}/software/latest">Software</a>
             <a class="mobile-section-link" href="{{{site.url}}}/mobile/latest">Mobile</a>
@@ -58,7 +58,9 @@
         <kbd class="navbar-search-shortcut">⌘K</kbd>
         <!-- <div id="algolia-search" class="algolia_search_wrapper"></div> -->
       </div> --}}
-      {{!-- SpotLine AI button: hidden until ready to launch (uncomment to re-enable)
+      {{!-- SpotLine AI button: off unless the site is built with SPOTLINE_AI=true (also gates the spottercode.js
+            assistant in footer-scripts.hbs). Leave unset for production until the feature is ready to launch. --}}
+      {{#if env.SPOTLINE_AI}}
       <a class="ask-ai-btn" href="#">
         <svg class="ask-ai-icon" viewBox="-0.87 0.84 20.37 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M13 4.5L15.08 8.92L19.5 11L15.08 13.08L13 17.5L10.92 13.08L6.5 11L10.92 8.92Z"/>
@@ -67,7 +69,7 @@
         </svg>
         SpotLine AI
       </a>
-      --}}
+      {{/if}}
     </div>
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">
@@ -105,7 +107,7 @@
     </div>
   </nav>
   <nav class="subnav" aria-label="Section navigation">
-    {{#if (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3'))}}
+    {{#if (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3') (eq @root.page.layout 'default-cloud-release-notes'))}}
     {{#each site.components}}{{#if (eq ./name @root.page.component.name)}}
     <a class="subnav-link is-current" href="{{{relativize @root.page.componentVersion.url}}}">{{./title}}</a>
     {{/if}}{{/each}}

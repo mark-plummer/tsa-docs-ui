@@ -1,0 +1,33 @@
+= AgentSpot Documentation
+:page-layout: home-branch-agentspot-docs
+:description: Preview of the new AgentSpot docs home layout.
+
+AgentSpot is an AI-powered work assistant that connects your business data, internal knowledge, and external tools into one intelligent workspace.
+
+== Get started
+
+Create your first agent, connect a data source, and share it with your team.
+
+[NOTE]
+====
+This preview page uses the `home-branch-agentspot-docs` layout.
+====
+
+== Where to begin
+
+[.card-link-grid-2]
+****
+[.card-link]
+--
+xref:agentspot-docs-page.adoc[Getting Started with AgentSpot]
+
+Learn how to use AgentSpot to create and use agents, workflows and apps.
+--
+
+[.card-link]
+--
+xref:agentspot-docs-page.adoc[AgentSpot Administration]
+
+Learn how to set up AgentSpot, including managing users and connectors.
+--
+****

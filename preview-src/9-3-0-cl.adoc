@@ -1,0 +1,132 @@
+= 9.3.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 9.3.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in June 2023.
+
+== ThoughtSpot Cloud 9.3.0.cl
+
+[#9-3-0-cl-first]
+=== For the First User
+
+[#9-3-0-cl-analyst]
+=== For the Analyst
+[#ai-generated]
+AI-generated Worksheet column synonyms [.badge.badge-early-access-relnotes]#Early Access#::
+
+When you create a Worksheet, ThoughtSpot automatically creates synonyms for each column name. This feature is now available for administrators to enable by default, without contacting ThoughtSpot Support. Users can easily start searching on your data, without knowing the exact names for every column. For example, if you have a column named `Product type`, ThoughtSpot might create a synonym such as `Product Category`. When a user searches for revenue by product category, for example, ThoughtSpot returns sales by product type. This feature must be enabled by your administrator.
+For more information, see
+xref:data-modeling-visibility.adoc#automatic-synonyms[Create synonyms for a column].
+
+[#liveboard-note]
+Liveboard note tiles [.badge.badge-ga-relnotes]#GA#::
+
+The Liveboard note tiles feature is now GA. Add notes to your Liveboards, so that viewers of your Liveboards can quickly understand how to use the data and visualizations you gathered. Note tiles can provide an overview of a Liveboard or visualization, company branding through images, definitions of terms used in the Liveboard, and so on. With the GA of the note tiles feature, you don't need a specific privilege to upload images. See xref:liveboard-notes.adoc[Liveboard note tiles].
+[#change-filter]
+Change filter order for Answer filters [.badge.badge-ga-relnotes]#GA#::
+
+Arrange Answer filters in the filter bar so that they are in a logical, coherent order, by dragging and dropping them to different spots in the list. This makes it easier for viewers of the Answer to understand and use the filters on the Answer. For more information, see xref:filters.adoc#order[Change the filter order].
+
+////
+Group aggregate enhancement: reaggregation:: To reduce confusion when using aggregate formulas, the level of detail defined in group formulas is now respected at query level. For example, when trying to calculate the contribution of each store’s sales to the entire region, you might use a group_sum formula, where the sales at store level is divided by the sales at regional level. Your search would include the following columns: `Revenue`, `Customer nation`, `Regional Revenue formula`, and `Customer region`, where `Regional Revenue formula =  group_sum(Revenue, Customer Region)`.
++
+According to the old reaggregation behavior, if a customer removed `Customer region` from the search bar, the level of detail in the formula would no longer be respected and the formula’s denominator would re-aggregate up to the total. In this case, the formula result would display revenue as a percentage of total revenue, rather than as a percentage of regional revenue.
++
+Under the new aggregation behavior, the formula result will continue to display revenue as a percentage of each region, even if you remove `Customer region` from the search bar. Visualizations will also display the correct aggregation even if the grouping column is not added to the X-axis.
++
+For more information, see
+xref:formulas-aggregation-flexible.adoc#reaggregation-enhancement[Flexible aggregation functions].
+////
+
+////
+Date picker enhancement in Search:: We added support for rolling, fixed, and custom date filters when creating an Answer. Previously, when adding a date filter to a Search, ThoughtSpot supported the conditions `ON (=)`, `ON OR AFTER (>=)`, `BEFORE (<)`, and `BETWEEN`. Now, you can additionally filter for `ON OR BEFORE (\<=)`, `NOT BETWEEN`, `ON LAST`, and `ON NEXT`. To try it out, click the filter icon next to the Date column in the left side menu, or click the date filter below the Answer title.
+////
+
+[#9-3-0-cl-business-user]
+=== For the Business User
+[#ai-generated-answers]
+AI-generated answers [.badge.badge-early-access-relnotes]#Early Access#:: You can now use natural language to search for answers to your business questions. This feature is now available for administrators to enable, without contacting ThoughtSpot Support. To try it out, navigate to the Home page, select the search bar labeled *Ask any business question you have* and type your question. When you enter your question, you will see the AI generated answer appear, along with a list of related Answers created by users in your team.
++
+You can select the Worksheet to search on by clicking the Worksheet title in the left side of the search bar and selecting a new Worksheet from the dropdown. Worksheets with AI answers enabled display a triangular icon to the left of the Worksheet name: image:icon-ai-answer.png[AI answer enabled icon].
+[#ai-suggested]
+AI-suggested searches [.badge.badge-early-access-relnotes]#Early Access#::
+The AI-suggested searches feature helps you think of relevant questions to ask of your own data source, by providing examples of searches. This feature is now available for administrators to enable, without contacting ThoughtSpot Support. This feature is designed to help you get started if you are a new user of Search Data, or if you are working with a new Worksheet.
+For more information, see xref:search-ai-suggested.adoc[AI-suggested searches]. This feature must be enabled by your administrator.
+[#liveboard-cross]
+Liveboard cross filters [.badge.badge-ga-relnotes]#GA#::
+
+Liveboard cross filters are now GA. Right-click on any data point in your Liveboard and easily filter the entire Liveboard by that value. For example, if you right-click *California* in a geo chart on your Liveboard, and then select *Filter*, all the other visualizations only show data from California. A visualization for *Total sales by city*, for example, would only show sales for cities in California. This feature is also called _brushing and linking_. For more information, see
+xref:liveboard-filters-cross.adoc[Liveboard cross filters].
+[#contextual-change]
+Contextual change analysis [.badge.badge-early-access-relnotes]#Early Access#::
+You can now identify the key change drivers for changes in your metrics in a KPI chart. Select the percent change label or select any two data points on the KPI sparkline to view change analysis on your top 5 columns by usage-based ranking (UBR) and identify the reason behind the observed change. You can view the changes in other columns by clicking *Manage attributes* and selecting the desired column(s). This feature must be enabled by your administrator.
++
+For more information, see
+xref:spotiq-change.adoc#change-analysis-contextual[Contextual change analysis].
+[#keywords-of]
+Keywords "of", "percentage of" [.badge.badge-beta-relnotes]#Beta#:: To enable business users to answer questions related to mix, contribution, share of, percentage, and total ratios, we added the keywords "of" and "percentage of". These keywords help answer questions such as "What is the share of a certain store’s sales as a percentage of the regional whole?" Previously, searches such as these required the use of a group aggregate formula, which presented a barrier to users. +
+For more information, see
+xref:formulas-keywords.adoc[Keywords: Of and Percentage of]. This feature is off by default. To enable it, contact {support-url}.
+[#attributes-in]
+Attributes in pivot table cells [.badge.badge-ga-relnotes]#GA#:: You can now include attributes in the pivot table cells as well as measures. This is useful for cases when you want to summarize text data such as user role, pass/fail, or other attributes. For more information, see
+xref:chart-pivot-table.adoc#attributes[Pivot table charts].
+[#ability-to]
+Ability to change legend position [.badge.badge-ga-relnotes]#GA#:: You can now configure the legend position of a chart, or hide the legend. The available options are left, right, above, and below the visualization. To try it out, open the chart configuration menu, select *Settings*, and choose between *Legend on right*, *Legend on left*, *Legend on top*, and *Legend on bottom*. You can select the Show legend toggle to hide or show the legend. See
+xref:chart-change.adoc#legend[Changing charts].
+[#liveboard-header]
+Liveboard header visible when you scroll down [.badge.badge-ga-relnotes]#GA#::
+When you scroll down in a Liveboard, the Liveboard name, menu options, and filter and tab bars remain visible. You don't need to scroll back up to the top to edit the Liveboard or check if you're filtering by a specific store. You can see the filters or parameters applied to the Liveboard, select the *Edit* button or more options image:icon-more-10px.png[more options menu icon] menu, and view which tab you're on from any spot in the Liveboard.
+[#optionally-change]
+Optionally change contextual menu to left-click [.badge.badge-ga-relnotes]#GA#::
+
+In this release, we introduce the option change the contextual menu interaction to left-click. Then, you can access the contextual menu for visualization data points with a left click. Instead of right-clicking on a data point to include or exclude it, drill down on it, or show underlying data, now you can access the menu more easily, with a single left click.
++
+This feature is off by default. To enable it, contact {support-url}.
+
+[#9-3-0-cl-data-engineer]
+=== For the Data Engineer
+[#thoughtspot-cloud]
+ThoughtSpot Cloud on Google Cloud [.badge.badge-ga-relnotes]#GA#:: ThoughtSpot Cloud will be available on Google Cloud Platform in addition to AWS. Customers can choose whether they want their SaaS deployed on AWS or GCP.
++
+ThoughtSpot on GCP can be purchased directly from ThoughtSpot but will also be available to purchase in the Google Cloud Marketplace, the BigQuery Partner Center, and Google Workspace Marketplace. Customers can also use their committed spend and credits on Google Marketplace to purchase ThoughtSpot. If you want to migrate to GCP, contact {support-url}.
+[#edit-a]
+Edit a dbt integration [.badge.badge-ga-relnotes]#GA#::
+
+This release includes the following improvements to the dbt integration:
++
+--
+* Ability to connect to a single-tenant dbt environment.
+* New UI for editing a dbt integration in ThoughtSpot.
+* [.badge.badge-beta]#Beta# When editing a dbt integration, ThoughtSpot updates your existing Worksheets, tables, and Liveboards, instead of replacing them with new objects.
+--
++
+For more information, see xref:dbt-integration.adoc#edit[Editing a dbt integration].
+[#amazon-aurora]
+Amazon Aurora PostgreSQL connection [.badge.badge-ga-relnotes]#GA#::
+You can now create connections from ThoughtSpot to Amazon Aurora PostgreSQL. For details, see
+xref:connections-amazon-aurora-postgresql.adoc[Amazon Aurora PostgreSQL].
+
+[#amazon-relational]
+Amazon Relational Database Service (RDS) PostgreSQL connection [.badge.badge-ga-relnotes]#GA#::
+You can now create connections from ThoughtSpot to Amazon RDS PostgreSQL. For details, see
+xref:connections-amazon-rds-postgresql.adoc[Amazon RDS PostgreSQL].
+
+[#mysql]
+MySQL connection [.badge.badge-ga-relnotes]#GA#::
+You can now create connections from ThoughtSpot to MySQL. For details, see
+xref:connections-mysql.adoc[MySQL].
+[#specify-default]
+Specify default connection for CSV uploads [.badge.badge-ga-relnotes]#GA#:: Previously, when multiple database connections were configured to receive CSV uploads without a specified table or worksheet for collocation, the files were randomly uploaded to one of the connections. With this new enhancement, administrators and data managers now have the ability to specify a default target connection for such uploads. +
+To set the default target connection, navigate to *Data > Connections*, click the *More* menu icon image:icon-more-10px.png[menu icon], select *Configure data upload*, and click the *Enable data upload* toggle to on. Next, select the *Set as default CSV upload destination* toggle. By specifying a default connection, you ensure that CSV files without a designated destination will be uploaded to the chosen connection.
+This enhancement provides better control and organization of CSV uploads, making it easier to manage data in scenarios where end-users do not select a co-location for their uploaded files.
+[#in-app]
+In-app billing reporting [.badge.badge-ga-relnotes]#GA#:: Admin users will be able to access a Liveboard reflecting the pricing model purchased and associated with their cluster. Query-based pricing customers see the xref:query-stats.adoc[Billable Query Stats Liveboard], while time-based pricing customers see the xref:consumption-pricing-time-based.adoc#credit-usage-pinboard[Credit Usage Liveboard].
+
+
+[#9-3-0-cl-developer]
+=== For the Developer
+
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

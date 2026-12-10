@@ -4,6 +4,10 @@
     <meta name="robots" content="noindex">
     <meta name="googlebot" content="noindex">
     {{/if}}
+    {{!-- The AgentSpot docs layouts are public and indexable by Google: no noindex tags, and an explicit index,follow. --}}
+    {{#if (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs'))}}
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    {{/if}}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!--    <link rel="stylesheet" href="../../_/css/site-extra.css"> -->
     {{#unless (eq page.attributes.noindex undefined)}}

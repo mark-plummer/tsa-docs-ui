@@ -1,0 +1,491 @@
+= 26.2.0.cl release notes
+:page-last_updated:  Feb 24, 2026
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 26.2.0.cl release notes
+:jira: SCAL-286914
+
+++++
+<style>
+h2#_new_navigation_and_homepage_coming_soon {
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    margin-top: -.6rem !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    padding: .4rem 1rem .1rem !important;
+    border-bottom: 0px solid #e1e1e1;
+}
+
+h2#_new_navigation_and_homepage_coming_soon::after {
+    content: " " !important;
+    display: block !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    height: 1px !important;
+    margin-top: 0px !important;
+}
+
+h4#_highlights_of_the_new_navigation_and_homepage.discrete {
+    color: #444 !important;
+    font-weight: 500 !important;
+    font-family: Optimo-Plain, sans-serif !important;
+    -ms-hyphens: none !important;
+    hyphens: none !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    margin: 1rem 0 0 !important;
+}
+
+.doc-snippet h3 {
+    color: #444;
+    font-weight: 500;
+    font-family: Optimo-Plain, sans-serif;
+    -ms-hyphens: none;
+    hyphens: none;
+    line-height: 1.3;
+    margin: 1rem 0 0;
+}
+
+.doc-snippet .sidebarblock {
+    position: relative !important;
+    /* background-color: #e1e1e1 !important; */
+    background-color: #fef19f !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.7rem !important;
+}
+
+.doc-snippet .sidebarblock::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    left: -2px !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+}
+
+.doc-snippet .sidebarblock>.content>.title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: -.3em;
+    text-align: left;
+}
+
+.doc-snippet .sidebarblock>.content>.title:not(.discrete)::after {
+    content: " ";
+    display: block;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9));
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%);
+    height: 1px;
+    margin-top: 0px;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-home .admonitionblock td.icon {
+    padding-left: .1rem;
+    margin-top: 0 !important;
+}
+
+.doc-home .admonitionblock {
+    margin-top: 1rem;
+}
+
+.doc .admonitionblock > table {
+    background-color: #fff3e2 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    border-left: 0 !important;
+    height: 52px !important;
+    width: 90% !important;
+    display: table !important;
+}
+
+.doc-home .admonitionblock > table > tbody,
+.doc-home .admonitionblock > table > tbody > tr > td {
+    padding-left: 2px !important;
+    /* display: block !important; */
+}
+
+.doc-home .admonitionblock>table>tbody>tr {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-snippet i.fac {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 5px;
+}
+
+i.fa.icon-announce {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 50px;
+}
+
+.doc-snippet .admonitionblock td.icon-announce i::before {
+    background: no-repeat;
+    content: "";
+    margin-top: -10px;
+    margin-left: 10px;
+    margin-right: -3px;
+    display: block;
+    height: 18px;
+    width: 18px;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+
+.doc-home .admonitionblock.announce td.content::before, .doc-snippet .admonitionblock.announce td.content::before, .doc .admonitionblock.announce td.content::before {
+    color: #00aeef;
+}
+
+.doc-snippet .admonitionblock td.content::before {
+    font-weight: 500;
+    content: "" !important;
+}
+
+.doc-snippet .admonitionblock td.content>:first-child {
+    margin-top: 1px;
+}
+
+.doc-home .admonitionblock td.icon i::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    vertical-align: middle !important;
+    padding-left: 25px !important;
+}
+
+i.fa.icon-announce::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    /* background: no-repeat; */
+    content: "";
+    margin-top: -19px !important;
+    margin-left: 10px !important;
+    margin-right: -3px !important;
+    display: block;
+    height: 29px !important;
+    width: 33px !important;
+}
+
+.doc .admonitionblock>announce-table>tbody>tr>td {
+    padding-left: 2px;
+}
+
+.doc-snippet table.wide_table, td, th {
+    border: none !important;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+</style>
+++++
+
+These new and enhanced features of ThoughtSpot Cloud were released in February 2026.
+
+.Release version change
+[.announce-box-narrow]
+--
+In this release we are adopting a new release versioning format: year.month.0.cl. As a result, this release is 26.2.0.cl. This aligns our versioning approach with how other global companies do their releases.
+--
+== ThoughtSpot Cloud 26.2.0.cl
+[#26-2-0-cl-business-user]
+=== For the Business User
+
+// Naomi. jira: SCAL-268901, SCAL-272871 docs jira: SCAL-287506, SCAL-268902, SCAL-272872
+// PM: Aaghran
+
+[#spotter3]
+Spotter 3 [.badge.badge-early-access-relnotes]#Early Access#::
+In the 26.2.0.cl release, ThoughtSpot introduces Spotter 3 — an AI agent that breaks down the barriers between your structured and unstructured data, and then plans, reasons, and executes complex analysis like a human analyst.
++
+--
+Key features:
+
+* *Data-aware intelligence*: Now securely reads the specific results of your query to write accurate insights and answer follow-up questions with full context.
+* *Insight storage and chat history*: Generates insights from your data and stores them in ThoughtSpot Cloud as your conversation history with Spotter.
+* *Data security*: Processes only the data needed to answer your question. Your data is sent to the LLM only to generate insights and is never stored or used for training.
+* *Analyst-grade reasoning*: Creates a plan, validates assumptions, and self-corrects to provide you verifiable results.
+* *Narrative insights*: Provides rich text summaries explaining why your data looks the way it does.
+* *Automatic Model selection*: Identifies and queries across multiple data models at the same time and selects the most relevant data source(s) based on your question.
+* *Integrate your tools into Spotter*: Integrate ThoughtSpot's powerful agentic analytics capabilities into your own custom AI agents using the ThoughtSpot MCP server.
+--
++
+Spotter 3 is Early Access in 26.2.0.cl. To enable this feature, contact your administrator.
++
+More information:
+
+- For details on the features each Spotter version supports, see xref:spotter-versions.adoc#version-comparison[Spotter versions].
+- For an overview of Spotter 3, watch the xref:spotter.adoc#spotter3-in-action[Spotter 3 introduction] video.
+- To get started with Spotter, see xref:spotter-getting-started.adoc[Getting started with Spotter].
+
+// Naomi. docs jira: SCAL-296182
+[#add-to]
+Add to coaching from a conversation [.badge.badge-ga-relnotes]#GA#:: The button to add an answer to Spotter coaching from a conversation now appears by default in both ThoughtSpot Cloud and ThoughtSpot Embedded environments. To use this feature, click *+ Add to coaching* below the answer and edit the reference question and business terms as needed.
+
+
+// Naomi – jira: SCAL-274260, docs jira: SCAL-285893
+// PM: Arpit
+[#ai-auto]
+AI auto-translation for Liveboards and Answers [.badge.badge-ga-relnotes]#GA#:: AI auto-translation is now generally available (GA). We now support locale-specific translations for all written text on saved Answers and Liveboards, apart from column names. Translations are matched with the locale chosen in the user profile. Note that admins must enable AI auto-translation for your instance.
++
+For more information, see xref:auto-translation.adoc[Translations of Answers and Liveboards].
+
+[#26-2-0-cl-analyst]
+=== For the Analyst
+
+// Mary. jira: SCAL-252930. docs jira: SCAL-286583
+// PM: Dilip Pitchika
+[#liveboard-styling]
+Liveboard styling and grouping [.badge.badge-ga-relnotes]#GA#:: Liveboard styling and grouping options are now generally available (GA) and on by default. Styles can be applied to a Liveboard, a tile, or a group of tiles to improve readability, differentiate specific content, or apply organizational branding guidelines. You can group relevant content together within a Liveboard using grouping.
++
+For more information, see xref:liveboard-grouping-styling.adoc[Liveboard grouping and Liveboard styling].
+
+// Mark. jira: SCAL-264868. docs jira: SCAL-287513
+// PM: Manan
+[#new-chart]
+New chart settings experience [.badge.badge-ga-relnotes]#GA#:: The new chart settings experience is now generally available (GA) and on by default. The chart settings panel is completely redesigned with a more intuitive layout and easier access. With over 50 advanced settings available across different chart types, you’ll have pixel-perfect control over every aspect of your visualizations - including data label sizes, colors, font styles, grid lines, tooltips, and more.
++
+For more information, see xref:charts-new.adoc[New chart settings experience].
+
+// Mark. jira: SCAL-285343. docs jira: SCAL-285344
+// PM: Manan
+[#new-charts-powered]
+New charts library [.badge.badge-early-access-relnotes]#Early Access#:: This release significantly upgrades ThoughtSpot visualization capabilities by introducing nine new, powerful native charts — Line, Column, Bar, Area, Line Column, Line Stacked Column, Stacked Column, Stacked Bar, and Stacked Area.
++
+These new charts unlock sophisticated visualizations like faceted, cross-tabbed, multivariate, and bullet charts. They also resolve previous limitations by allowing multiple columns in Line Column charts and slicing by color with multiple measures, while providing deeper granular control over configurations such as tooltips, data labels, and axes.
+To enable this feature, contact your administrator.
++
+For more information, see xref:charts-library-new.adoc[ThoughtSpot's new charts]
+
+// Mary. jira: SCAL-226098. docs jira: SCAL-287515
+// PM: Manan
+[#pivot-table]
+Pivot table enhancements [.badge.badge-ga-relnotes]#GA#:: The new pivot table chart is now available by default. This new chart has improvements in the following areas:
++
+--
+* Performance
+** Faster interaction while expanding rows and columns
+** Pagination
+* Customization
+** Custom sort order support
+** Column widths
+** Slicing with measures and attributes
+** Measure names and values
+* UX
+** Tooltips
+** Legends
+** Zebra mode
+** Decluttered header space
+--
++
+For more information, see: xref:chart-pivot-table.adoc#pivot-table-2-0[New Pivot Table charts].
+
+// Mary. jira: SCAL-255469. docs jira: SCAL-288373
+// PM: Akshat
+[#share-experience]
+Share experience enhancement [.badge.badge-beta-relnotes]#Beta#:: ThoughtSpot introduces an improved sharing experience. When you share a Model with *Edit* access, it now automatically includes *View* access to all referenced tables and Views. This prevents you from encountering any potential access errors. To enable this feature, contact {support-url}.
++
+For more information, see xref:share-models.adoc[Share Models].
+
+[#26-2-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. docs jira: SCAL-291875
+// PM: Anant
+[#removal-of]
+Removal of reference question in Data workspace [.badge.badge-ga-relnotes]#GA#::
+You can no longer add reference questions to your coaching from the Data workspace. This flow has been replaced by the option to coach from a conversation. For more information, see xref:spotter-reference-questions.adoc[].
+
+// Mary. jira: SCAL-276876. docs jira: SCAL-276877
+// PM: Sejal
+[#publishing-workflow]
+Publishing workflow [.badge.badge-early-access-relnotes]#Early Access#:: ThoughtSpot introduces publishing across Orgs. Publishing allows you to create an object in the Primary Org and publish it directly to target Orgs without generating duplicate copies. To enable this feature, contact {support-url}.
++
+NOTE: You can also unpublish objects across Orgs.
++
+For more information, see xref:publishing.adoc[].
+
+// Mary. jira: SCAL-276880. docs jira: SCAL-276881
+// PM: Sejal
+[#publishing-with]
+Publishing with parameters [.badge.badge-early-access-relnotes]#Early Access#:: ThoughtSpot introduces publishing with parameters. Parameters are used to assign variables to certain properties and fields within objects such as Connections and Tables. Parameterization with variables allows you to reuse and propagate the same object across various Orgs and environments within a ThoughtSpot instance while maintaining a consistent data structure of objects across Orgs. To enable this feature, contact {support-url}.
++
+For more information, see xref:publishing.adoc[].
+
+// Mary. jira: SCAL-272409. docs jira: SCAL-272410
+// PM: Sejal
+[#publishing-coaching]
+Publishing coaching to Orgs [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot now supports publishing of objects across Orgs. When you publish across Orgs, Spotter coaching works seamlessly on published data models. Org administrators can modify and manage coaching on published data models. To enable this feature, contact {support-url}.
++
+For more information, see xref:publishing.adoc[].
+
+// Mary. jira: SCAL-275278. docs jira: SCAL-275279
+// PM: Sejal
+[#data-indexing]
+Data indexing in published tables for connections across Orgs [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot now allows you to enable data indexing on published objects across Orgs. This ensures that each Org sees the data specific to the table mapped to the connection used in the publishing for that Org. To enable this feature, contact {support-url}.
++
+NOTE: This can be done for connections with a Service Account or OAuth connection. OAuth connections require the use of an API.
++
+For more information, see xref:publishing.adoc[].
+
+
+
+// Rani. jira: SCAL-272197. docs jira: SCAL-272198
+// PM: Rudram
+[#customizable-announcement]
+Customizable announcement banners [.badge.badge-ga-relnotes]#GA#:: Administrators can now display custom announcement banners at the top of the ThoughtSpot interface. These announcement banners will have scheduled start and end times, and the ability to target specific Orgs or all Orgs, as decided by the admin.
++
+For more information, see xref:custom-announcement-banners.adoc[Custom announcements].
+
+// Rani. jira:SCAL-256539 docs jira: SCAL-278923
+// PM: Reshma
+[#customize-email]
+Customize email template [.badge.badge-ga-relnotes]#GA#:: Administrators can now customize the branding, content, and visibility of components in notification emails. The following parameters of the ThoughtSpot email template can be customized:
++
+--
+* Style customization, like the email color palette.
+* Custom vocabulary for notification emails. This allows you to replace ThoughtSpot specific terms like “ThoughtSpot,” “Liveboard,” “Answer,” and "SpotIQ," with your product terminology.
+* The company logo and the company contact details in the email footer.
+* Visibility of various actions like *Modify alert*, *Unsubscribe*, and the mobile app nudge.
+* Visibility of the *Privacy policy*, *Contact support*, and *Manage notification preferences* components in the email footer.
+--
++
+For more information, see xref:customize-email-template.adoc[Customize email template].
+
+// Naomi. jira: SCAL-264774, SCAL-270662. docs jira: SCAL-264775
+// PM: Damian
+[#suggestion-settings]
+Suggestion settings [.badge.badge-early-access-relnotes]#Early Access#::
+We have added the Suggestion Settings column to allow you to control data that shows in typeahead suggestions and column knowledge cards. Previously, on Models with row-level security defined, you would see suggested names of data that you could not access in typeahead suggestions or in column knowledge cards.
++
+For example, if you only had access to data in California, you could see that data for Texas existed, although you could not access the data. Set the Suggestion Settings column as *Secure Suggestions* to ensure users never see references to data they shouldn't be able to access. To enable this feature, contact your administrator.
++
+For more information, see xref:data-modeling-suggestion-settings.adoc[Suggestion settings].
+// Mark. jira: SCAL-271228. docs jira: SCAL-271229
+// PM: Manan, Anshul
+[#muze-studio]
+Muze Studio [.badge.badge-ga-relnotes]#GA#:: Muze Studio is now generally available (GA) and on by default. You can create your own charts in ThoughtSpot using the Muze charting library. A developer can create new chart types by writing the code in the code builder. This release introduces a new console window which helps developers quickly identify and resolve issues with real-time feedback on their JavaScript code execution by providing errors and warnings generated during code execution.
++
+For more information, see xref:chart-create.adoc[Creating charts with Muze Studio].
+
+// Mark. jira: SCAL-276013. docs jira: SCAL-276014
+// PM: Sejal, Siddarth
+[#indexing-only]
+Indexing only columns used in your Models [.badge.badge-ga-relnotes]#GA#:: You can now choose to index all columns or only those used in your Models. Previously, you could only index all columns. Indexing only columns used in your Models significantly reduces the number of queries sent to your cloud data warehouse and reduces memory usage. This option does not apply to SQL views, CSV tables, or datasets, which are always indexed. It is on by default, but your ThoughtSpot administrator can modify this setting.
++
+For more information, see xref:search-spotiq-settings.adoc[Indexing settings].
+
+// Naomi. jira: SCAL-241441. docs jira: SCAL-278562
+// PM: Prayansh
+[#csv-upload]
+CSV upload support for Google BigQuery [.badge.badge-ga-relnotes]#GA#:: You now have a quick and easy way to complete data loads of files that are not present in your cloud data warehouse. You can now upload a CSV file to your Google BigQuery connection that can be joined to other tables in your connection. To use this feature, go to *Data* > *Utilities*, and click *Upload CSV*. To enable this feature, contact your administrator.
++
+For more information, see xref:connections-gbq-csv-upload.adoc[Upload a CSV file to Google BigQuery].
+
+// Naomi. jira: SCAL-279327. docs jira: SCAL-279328
+// PM: Prayansh
+[#bridge-support]
+Bridge support for Teradata [.badge.badge-ga-relnotes]#GA#:: You can now create a connection to Teradata using the Bridge connector.
++
+For more information, see xref:connections-bridge.adoc[Bridge connectivity for Cloud Data Warehouses and Databases].
+
+// Naomi. jira: SCAL-219728. docs jira: SCAL-220584
+// PM: Damian
+[#date-interval]
+Date interval setting [.badge.badge-ga-relnotes]#GA#:: The date interval setting in TML is now generally available (GA) and on by default. You can set the default date bucket for a Model column at the instance level. The options are detailed, daily, weekly, monthly, quarterly, yearly, hourly, or no_bucket. Note that hourly is only available for datetime data.
++
+For more information, see
+xref:tml-models.adoc#date-bucket-default[Default date bucket].
+
+// Naomi. jira: SCAL-261281. docs jira: SCAL-287514
+// PM: Siddhant
+[#liveboards-with]
+Liveboards with column security rules [.badge.badge-early-access-relnotes]#Early Access#:: We have enhanced the behavior of Liveboards built with column security rules. If users restricted by column security access the Liveboard, they can see and interact with the Liveboard filters and visualizations, but cannot edit the Liveboard as a whole. If such inaccessible columns are used as filters in the Liveboard, the Liveboard will no longer be blocked. Schedules now honor column security rules, and each recipient receives their own report based on their column security rule assignments.
++
+For more information, see xref:security-data-object.adoc#csr-liveboard[Column security rules on Liveboards].
+
+// Mary. jira: SCAL-277557. docs jira: SCAL-277558
+// PM: Damian
+[#formula-variables]
+Formula variables [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces a new type of variable called FormulaVariable. Formula variables can be of any data type that ThoughtSpot supports, and can be associated with a single value or list of values. To enable this feature, contact your administrator.
++
+NOTE: Formula variables created in the primary Org can be shared with other Orgs. A formula variable created in a non-primary Org is only visible in that Org.
++
+For more information, see xref:formula-reference.adoc#formula-variables[Formula variables].
+
+
+// Mary. jira: SCAL-278931. docs jira: SCAL-278932
+// PM: Sejal
+[#ui-for]
+UI for variables [.badge.badge-early-access-relnotes]#Early Access#:: ThoughtSpot introduces a UI to allow you to create and manage variables. This allows you to substitute values for specific properties of an object and enable dynamic data propagation across Orgs in ThoughtSpot. To enable this feature, contact {support-url}. For more information, see xref:publishing.adoc[].
+
+// Naomi. jira: SCAL-253971. docs jira: SCAL-286673
+// PM: Damian
+[#aliasing-dimension]
+Aliasing dimension and fact tables in Models [.badge.badge-early-access-relnotes]#Early Access#:: Previously, table aliases were only supported for role-playing dimensions, or when a single physical dimension is referenced multiple times in a fact table, with each reference linking to a logically distinct role for the dimension. Now, we support table aliases for chasm trap models, and aliasing the primary fact table. Note that data security (row-level and column-level security) apply to the aliased table as well as the original table. We also now support progressive filters for table aliases.
++
+For more information, see
+xref:models.adoc#role-playing-dimensions[Role-playing dimensions].
+
+
+
+[#10-15-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#10-15-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#10-15-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

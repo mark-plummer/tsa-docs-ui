@@ -1,1 +1,3 @@
-    <link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css">
+    {{!-- ?v= is stamped at build time (gulp.d/tasks/build.js) with a hash of the CSS sources. The server caches the
+          stylesheet for hours, so without it browsers keep the previous release's CSS until their copy expires. --}}
+    <link rel="stylesheet" href="{{{uiRootPath}}}/css/site.css?v=@@CSS_VERSION@@">

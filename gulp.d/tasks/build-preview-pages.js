@@ -54,7 +54,7 @@ const ASCIIDOC_ATTRIBUTES = {
   imagesdir: '_images',
 }
 
-module.exports = (src, previewSrc, previewDest, sink = () => map()) => (done) =>
+module.exports = (src, previewSrc, previewDest, sink = () => map((file, enc, next) => next(null, file))) => (done) =>
   Promise.all([
     loadSampleUiModel(previewSrc),
     toPromise(
@@ -114,6 +114,8 @@ module.exports = (src, previewSrc, previewDest, sink = () => map()) => (done) =>
         .pipe(vfs.dest(previewDest))
         .on('error', done)
         .pipe(sink())
+        // drain the sink's output so the stream can't back up
+        .resume()
     )
 
 function loadSampleUiModel (src) {

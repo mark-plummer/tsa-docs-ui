@@ -28,6 +28,14 @@ body {
   width: 600px;
 }
 
+/* Header search input: override the Algolia script's own border. The navbar is dark in every theme, so this and the
+   SpotLine AI button both use the system-dark --panel-border-color value (#2a2860) rather than the theme-dependent
+   variable (its light value, #e1e1e1, is too bright here). */
+.navbar-search-wrapper .algolia_search_wrapper.inline input[type="search"] {
+  border-color: #2a2860;
+  border-width: 2px;
+}
+
 .navbar-brand {
   display: flex;
   flex: auto;
@@ -109,9 +117,10 @@ body {
 .ask-ai-btn {
   align-items: center;
   background: transparent;
-  border: 1px solid var(--navbar-button-border-color);
+  border: 2px solid #2a2860;
   border-radius: 0.375rem;
-  color: var(--navbar-font-color);
+  /* dim the label/icon rather than the whole button (opacity: 0.75) so the border keeps its true colour */
+  color: color-mix(in sRGB, var(--navbar-font-color) 75%, transparent);
   cursor: pointer;
   display: inline-flex;
   flex: none;
@@ -120,21 +129,27 @@ body {
   font-weight: var(--body-font-weight-bold);
   gap: 0.375rem;
   height: 38px;
-  opacity: 0.75;
   padding: 0 0.875rem;
   text-decoration: none;
-  transition: opacity 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
   white-space: nowrap;
 }
 
 .ask-ai-btn:hover {
-  opacity: 1;
+  /* same fill as the header search input (set by the Algolia script: #1f1c47, or #333 under the toggled dark theme) */
+  background: #1f1c47;
+  color: var(--navbar-font-color);
   text-decoration: none;
+}
+
+[data-theme="dark"] .ask-ai-btn:hover {
+  background: #333;
 }
 
 .ask-ai-icon {
   flex: none;
   height: 1.375rem;
+  transform: translateY(-0.5px); /* the large star sits low in the glyph; lift it so the icon reads as centred */
   width: 1.375rem;
 }
 
@@ -767,13 +782,4 @@ html.is-clipped--nav .mobile-section-dropdown {
   [data-theme="dark"] .subnav::after {
     opacity: 0.15;
   }
-}
-
-/* Kapa AI sidebar panel — offset below fixed navbar */
-#kapa-widget-root,
-#kapa-widget-container {
-  position: fixed !important;
-  top: var(--navbar-height) !important;
-  height: calc(100vh - var(--navbar-height)) !important;
-  z-index: 10 !important;
 }

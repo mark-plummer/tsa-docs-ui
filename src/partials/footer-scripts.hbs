@@ -9,8 +9,14 @@
     async function initializeAlgolia() {
 
 
-        const deployment = document.querySelector('.mobile-section-toggle')?.textContent.trim().toLowerCase() ?? ''
-        const version = document.querySelector('.version-menu-toggle')?.textContent.trim() ?? ''
+        let deployment = document.querySelector('.mobile-section-toggle')?.textContent.trim().toLowerCase() ?? ''
+        let version = document.querySelector('.version-menu-toggle')?.textContent.trim() ?? ''
+{{!-- The AgentSpot docs header has no section toggle to read the deployment filter from, so take it from the page's
+      component instead. Without this the search is unfiltered and returns results from every product. AgentSpot has a
+      single version, so no version filter is set. --}}
+{{#if (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs'))}}
+        deployment = deployment || '{{{page.component.title}}}'.trim().toLowerCase()
+{{/if}}
 
         let filters = { docs: {} }
 
@@ -67,8 +73,7 @@
             excludeVersions: ['26.3.1.cl'],
             initialVersion: filters?.docs?.version,
             initialDeployment: filters?.docs?.deployment,
-            // showSections: {seekwell: ['docs', 'training'], 'software': ['docs']},
-{{#if (or (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index'))}}
+{{#if (or (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index') (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs'))}}
             showSections: ['docs', 'community'],
 {{/if}}
             // docsIndexName: 'crawler_thoughtspot_preview_documentation',
@@ -85,7 +90,7 @@
             placeholderText: 'Search...',
             theme: themeFunction,
             addClass: 'algolia_docs header_algolia_search inline',
-{{#if (or (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index'))}}
+{{#if (or (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index') (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs'))}}
             showSections: ['docs', 'community'],
 {{/if}}
             // docsIndexName: 'crawler_thoughtspot_preview_documentation',
@@ -148,4 +153,13 @@
 
 {{#if env.SITE_SEARCH_PROVIDER}}
 {{> search-scripts}}
+{{/if}}
+
+{{!-- SpotLine AI / SpotterCode assistant (widgets/spottercode). For now it is loaded only on the Cloud, Software and
+      Mobile docs layouts listed below; AgentSpot, the home page and 404 do not get it. To add it to
+      AgentSpot later, add the default-agentspot-docs* / home-branch-agentspot-docs layout names to this list.
+      Off unless the site is built with SPOTLINE_AI=true (also gates the header button in header-content.hbs).
+      Optional SPOTTERCODE_URL overrides the backend base URL (defaults to the staging worker). --}}
+{{#if (and env.SPOTLINE_AI (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3') (eq @root.page.layout 'default-cloud-release-notes') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default') (eq @root.page.layout 'default-beta') (eq @root.page.layout 'default-early-access') (eq @root.page.layout 'home-branch') (eq @root.page.layout 'default-mobile') (eq @root.page.layout 'home-branch-mobile')))}}
+<script defer src="{{{uiRootPath}}}/js/spottercode.js"{{#if env.SPOTTERCODE_URL}} data-base-url="{{env.SPOTTERCODE_URL}}"{{/if}}></script>
 {{/if}}

@@ -19,6 +19,10 @@
   --icon: url(../img/ellipsis-vertical.svg);
 }
 
+.ui-icon-dices {
+  --icon: url(../img/dices.svg);
+}
+
 .ui-icon-share-2 {
   --icon: url(../img/share-2.svg);
   --icon-shift: -0.04em; /* two nodes on the right make it look right-heavy */

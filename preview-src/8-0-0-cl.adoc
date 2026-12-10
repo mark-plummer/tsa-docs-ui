@@ -1,0 +1,90 @@
+= 8.0.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 8.0.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in January 2022.
+
+== ThoughtSpot Cloud 8.0.0.cl
+
+[#january-cloud-2022-analyst]
+=== For the Analyst
+[#new-answer]
+New Answer experience [.badge.badge-ga-relnotes]#GA#::
+The xref:answer-experience-new.adoc[new Answer experience] is now GA and on by default. The new Answer experience contains the following features:
+include::partial$new-answer-experience-features.adoc[]
+
+include::partial$new-answer-experience-deprecations.adoc[]
+[#liveboard-schedule]
+Liveboard schedule [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now combines the Liveboard follow and xref:liveboard-schedule.adoc[Liveboard Schedule] features into a single action called "Schedule." To create a new schedule to receive an email containing a pdf of your Liveboard, users now select the *Schedule* button to the left of the *more options menu* image:icon-more-10px.png[More menu icon].
++
+ThoughtSpot will migrate any existing Liveboard follows to Liveboard schedules.
+For users who followed a Liveboard in November Cloud or earlier, those Liveboard schedules appear in the list of Liveboard schedules as _Migrated from follow (your display name)_.
+[#search-answers]
+Search answers [.badge.badge-ga-relnotes]#GA#::
+You can now navigate to the *Search answers and Liveboards* page from anywhere within ThoughtSpot.
+To search Answers and Liveboards, select **Search answers and Liveboards** from the top navigation bar.
++
+For more information, see xref:search-answers.adoc#search-answers-navigate[Search Answers].
+
+
+[#january-cloud-2022-business-user]
+=== For the Business User
+
+[#monitor-kpi]
+Monitor Key Performance Indicators (KPI) [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot now supports scheduled alerts for changes in Key Performance Indicators (KPIs) in your data. You can use the Monitor function to schedule notifications for your KPIs on an hourly, daily, weekly, or monthly basis. From the *Monitor* tab, you can view and manage all KPI alerts you create or subscribe to. For more information, see xref:monitor.adoc[].
++
+This feature is in beta and off by default. To enable it, contact {support-url}.
+
+[#chart-kpi]
+KPI chart type [.badge.badge-beta-relnotes]#Beta#::
+You can now create visualizations of your data’s Key Performance Indicators (KPIs). For more information, see xref:chart-kpi.adoc[].
++
+This feature is in beta and off by default. To enable it, contact {support-url}.
+
+[#workspace-one]
+Support for VMware Workspace One [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports use of the VMware Workspace One browser for the ThoughtSpot Mobile App. ThoughtSpot supports all versions of VMware Workspace One.
+
+[#auto-select-data-source]
+Auto-select search data source for new users [.badge.badge-ga-relnotes]#GA#::
+When a new user uses xref:search-data.adoc[Search Data], ThoughtSpot intelligently selects a data source for them to search on. ThoughtSpot chooses the most popular data source in the cluster that the user has access to. This allows users to begin to search data easily, without looking through all the existing data sources on their cluster.
+
+[#eureka-japanese]
+Support for searching Answers in Japanese [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot now supports Search Answers in Japanese.
++
+This feature is in beta and on by default.
+
+// [#january-cloud-2022-data-engineer]
+// === For the Data Engineer
+
+[#january-cloud-2022-it-ops-engineer]
+=== For the IT Ops Engineer
+
+[#vpn]
+OpenVPN support for Snowflake on Azure connections [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports secure access from ThoughtSpot Cloud to your data in Snowflake on Azure, through your OpenVPN server.
+ThoughtSpot supports the following OpenVPN server implementations:
++
+--
+* https://openvpn.net/community-downloads/[OpenVPN Community Edition^]
+* https://docs.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-openvpn-clients[Azure VPN^]
+* https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html[AWS Client VPN^]
+--
++
+To learn how to configure a VPN connection for your Snowflake on Azure connection, refer to xref:connections-synapse-open-vpn.adoc[OpenVPN for Azure Synapse and Snowflake on Azure].
+
+[#oidc]
+OpenID Connect authentication [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports the OpenID Connect authentication framework for your ThoughtSpot Cloud instances. OIDC adds an identity layer to the OAuth 2.0 protocol and allows clients to verify a user’s identity based on the authentication performed by an authorization server.
++
+To configure OIDC, refer to xref:oidc-configure.adoc[OpenID Connect authentication].
+
+[#january-cloud-2022-developer]
+=== For the Developer
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

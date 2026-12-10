@@ -1,0 +1,62 @@
+= 8.10.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 8.10.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in January 2023.
+
+== ThoughtSpot Cloud 8.10.0.cl
+
+[#8-10-0-cl-analyst]
+=== For the Analyst
+[#admins-can]
+Admins can manage all Monitor alerts [.badge.badge-ga-relnotes]#GA#::
+
+Admins will be able to view, edit or delete alerts even if they are not the creator or subscriber of those alerts. For more information, see xref:monitor.adoc[Permissions].
+
+////
+SpotApps::
+The DEI Workforce Diversity SpotApp is now available. Get invaluable insight into your workforce diversity data from your HR application. See xref:spotapps-dei.adoc[DEI Workforce Diversity SpotApp].
+////
+
+[#8-10-0-cl-business-user]
+=== For the Business User
+[#thoughtspot-sync-sales]
+ThoughtSpot Sync Salesforce connection [.badge.badge-ga-relnotes]#GA#::
+
+ThoughtSpot Sync Salesforce connection is now GA and on by default. You can now sync data directly from an Answer or custom SQL view to Salesforce. Using ThoughtSpot Sync, you can push insights directly to Salesforce, notify your teams, and view data in context. ThoughtSpot Sync automatically establishes a secure pipeline to the destination app and thus eliminates the need for building custom connectors. For more information, see xref:sync-salesforce.adoc[Sync data to Salesforce].
+[#schedule-thoughtspot-sync]
+Schedule ThoughtSpot Sync [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot Sync schedules are now GA and on by default. When creating a sync from ThoughtSpot to an external business app (Google Sheets, Microsoft Teams, Slack), you can now schedule the sync to repeat on an hourly, daily, weekly, or monthly basis. To try it out, create a sync and select *Schedule your sync*. For more information, see xref:thoughtspot-sync.adoc#pipelines[ThoughtSpot Sync].
+[#delete-tables]
+Delete tables from ThoughtSpot [.badge.badge-ga-relnotes]#GA#::
+Previously, when deleting tables from Connections, ThoughtSpot did not delete the table’s metadata completely. Starting in 8.10.0.cl, tables deleted through the ThoughtSpot UI disappear completely from your cluster.
+
+// [#8-10-0-cl-data-engineer]
+// === For the Data Engineer
+
+[#8-10-0-cl-it-ops-engineer]
+=== For the IT/Ops Engineer
+
+[#multiple-aws]
+Multiple AWS PrivateLinks [.badge.badge-ga-relnotes]#GA#::
+
+ThoughtSpot now supports multiple AWS PrivateLinks in your environment, using any combination of the cloud data warehouses that ThoughtSpot supports for PrivateLink. If you have data in multiple cloud data warehouses that needs an additional layer of security and network reliability, you can set up an AWS PrivateLink between each CDW, for a maximum of five PrivateLinks.
++
+For more information, see xref:connections-private-link-intro.adoc[].
+[#multi-tenancy]
+Multi-tenancy with Orgs [.badge.badge-ga-relnotes]#GA#::
+
+This release introduces ThoughtSpot’s multi-tenancy feature, which allows a ThoughtSpot cloud instance to be logically partitioned into multiple tenant-specific environments called *Orgs*.
++
+This feature is off by default. To enable it, contact {support-url}. For more information, see xref:orgs-overview.adoc[Multi-tenancy with Orgs].
+[#object-usage]
+Object Usage Liveboard [.badge.badge-ga-relnotes]#GA#::
+Use the Object Usage Liveboard to easily track how specific objects (Liveboards, Answers, Worksheets, or tables) are trending over time. Our new visualizations allow you to understand adoption on the object-level, and filter on a specific user or users to see usage on the user-level.
+
+[#8-10-0-cl-developer]
+=== For the Developer
+
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

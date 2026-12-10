@@ -1,0 +1,496 @@
+= 26.4.0.cl release notes
+:experimental:
+:page-last_updated: Apr 21, 2026
+:linkattrs:
+:page-aliases:
+:description: These release notes include information about new and enhanced features in the 26.4.0.cl release.
+:jira: SCAL-277691, SCAL-305410
+
+++++
+<style>
+h2#_new_navigation_and_homepage_coming_soon {
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    margin-top: -.6rem !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    padding: .4rem 1rem .1rem !important;
+    border-bottom: 0px solid #e1e1e1;
+}
+
+h2#_new_navigation_and_homepage_coming_soon::after {
+    content: " " !important;
+    display: block !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    height: 1px !important;
+    margin-top: 0px !important;
+}
+
+h4#_highlights_of_the_new_navigation_and_homepage.discrete {
+    color: #444 !important;
+    font-weight: 500 !important;
+    font-family: Optimo-Plain, sans-serif !important;
+    -ms-hyphens: none !important;
+    hyphens: none !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    margin: 1rem 0 0 !important;
+}
+
+.doc-snippet h3 {
+    color: #444;
+    font-weight: 500;
+    font-family: Optimo-Plain, sans-serif;
+    -ms-hyphens: none;
+    hyphens: none;
+    line-height: 1.3;
+    margin: 1rem 0 0;
+}
+
+.doc-snippet .sidebarblock {
+    position: relative !important;
+    /* background-color: #e1e1e1 !important; */
+    background-color: #fef19f !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.7rem !important;
+}
+
+.doc-snippet .sidebarblock::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    left: -2px !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+}
+
+.doc-snippet .sidebarblock>.content>.title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: -.3em;
+    text-align: left;
+}
+
+.doc-snippet .sidebarblock>.content>.title:not(.discrete)::after {
+    content: " ";
+    display: block;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9));
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%);
+    height: 1px;
+    margin-top: 0px;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-home .admonitionblock td.icon {
+    padding-left: .1rem;
+    margin-top: 0 !important;
+}
+
+.doc-home .admonitionblock {
+    margin-top: 1rem;
+}
+
+.doc .admonitionblock > table {
+    background-color: #fff3e2 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    border-left: 0 !important;
+    height: 52px !important;
+    width: 90% !important;
+    display: table !important;
+}
+
+.doc-home .admonitionblock > table > tbody,
+.doc-home .admonitionblock > table > tbody > tr > td {
+    padding-left: 2px !important;
+    /* display: block !important; */
+}
+
+.doc-home .admonitionblock>table>tbody>tr {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-snippet i.fac {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 5px;
+}
+
+i.fa.icon-announce {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 50px;
+}
+
+.doc-snippet .admonitionblock td.icon-announce i::before {
+    background: no-repeat;
+    content: "";
+    margin-top: -10px;
+    margin-left: 10px;
+    margin-right: -3px;
+    display: block;
+    height: 18px;
+    width: 18px;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+
+.doc-home .admonitionblock.announce td.content::before, .doc-snippet .admonitionblock.announce td.content::before, .doc .admonitionblock.announce td.content::before {
+    color: #00aeef;
+}
+
+.doc-snippet .admonitionblock td.content::before {
+    font-weight: 500;
+    content: "" !important;
+}
+
+.doc-snippet .admonitionblock td.content>:first-child {
+    margin-top: 1px;
+}
+
+.doc-home .admonitionblock td.icon i::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    vertical-align: middle !important;
+    padding-left: 25px !important;
+}
+
+i.fa.icon-announce::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    /* background: no-repeat; */
+    content: "";
+    margin-top: -19px !important;
+    margin-left: 10px !important;
+    margin-right: -3px !important;
+    display: block;
+    height: 29px !important;
+    width: 33px !important;
+}
+
+.doc .admonitionblock>announce-table>tbody>tr>td {
+    padding-left: 2px;
+}
+
+.doc-snippet table.wide_table, td, th {
+    border: none !important;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+</style>
+++++
+ifdef::preview-docs[]
+++++
+<div class="admonitionblock announce">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-announce" title="Announce"></i>
+</td>
+<td class="content">
+<h2 id="_new_navigation_and_homepage_coming_soon"><a class="anchor" href="#_new_navigation_and_homepage_coming_soon"></a>26.4.0.cl preview documentation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These release notes include draft information about the new and updated features in the 26.4.0.cl release.</p><br>
+<p>Each time information is added or updated we will <mark>highlight</mark> it below.</p><br><p>As new or updated feature articles are added, we will add links to them in the corresponding sections describing them.</p>
+</tr>
+</tbody></table>
+</div>
+++++
+endif::[]
+
+These new and enhanced features of ThoughtSpot Cloud were released in April 2026.
+
+== ThoughtSpot Cloud 26.4.0.cl
+
+.ThoughtSpot Sage removal in 26.6.0.cl
+[.announce-box-narrow]
+--
+ThoughtSpot Sage is deprecated and has reached end-of-life. It will be removed from ThoughtSpot in the 26.6.0.cl release.
+
+When 26.6.0.cl is released, all clusters currently on Sage will be automatically upgraded to Spotter 2. Your AI usage preferences — including whether AI answer generation is enabled or disabled will be retained as part of the migration. We recommend all administrators migrate to Spotter as soon as possible.
+
+For customers using the ThoughtSpot Embed SDK, ensure your SDK is updated to the latest version before upgrading to 26.6.0.cl. Refer to xref:deprecation.adoc[Deprecated and removed features] for details.
+--
+
+[#26-4-0-cl-business-user]
+=== For the Business User
+
+////
+// Naomi. jira: SCAL-287205. docs jira: SCAL-297930. create gif.
+// PM: Dilip. add gif.
+#SpotterViz# [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot can now automatically create Liveboards based on your prompts, populating them with relevant visualizations and KPIs. In response to your prompt, ThoughtSpot evaluates available data sources, creates visualizations, and lays out the information for you. After creating a Liveboard, you can enter more prompts in SpotterViz at any time to revise and refine it. For more information, see xref:spotter-viz.adoc[SpotterViz].
+////
+
+// Naomi – docs jira: SCAL-300825
+// PM: Arpit.
+[#ai-auto]
+AI auto-translation for Liveboards and Answers [.badge.badge-ga-relnotes]#GA#::
+
+We now support locale-specific translations for all written text on saved Answers and Liveboards, including downloaded and scheduled PDFs, and downloaded PNGs of visualizations. Translations are matched with the locale chosen in the user profile. Note that admins must enable AI auto-translation for your instance.
++
+For more information, see
+xref:auto-translation.adoc[Translations of Answers and Liveboards].
+
+// Naomi – jira: SCAL-280890. docs jira: SCAL-304841
+// PM: Anshul Mehta
+[#kpi-chart]
+KPI chart settings [.badge.badge-ga-relnotes]#GA#::
+Advanced controls for KPI charts are now generally available (GA). You can now:
++
+--
+* Decide how missing dates are displayed (as gaps, ignored, or treated as 0).
+* Specify whether to show or hide the current date, previous date, and previous value.
+
+* Abbreviate previous month (PM) or previous quarter (PQ).
+
+* Specify whether the measure’s increase or decrease is positive or negative.
+--
++
+To enable this feature, contact your administrator. For more information, see
+xref:chart-kpi.adoc#advanced[KPI charts].
+
+// Mary. jira: SCAL-293254. docs jira: SCAL-293255
+// PM: Siddhant
+[#pivot-tables]
+Pivot tables in Liveboard exports [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces support for exporting pivot tables in XLSX format. This feature ensures that pivot tables retain their full visual formatting and structural integrity when exported as XLSX files from a Liveboard. To enable this feature, contact your administrator.
++
+For more information, see xref:chart-pivot-table.adoc#export-pivot-xlsx[Pivot tables in Liveboard exports].
+
+[#26-4-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. jira: SCAL-283701. docs jira: SCAL-283702
+// PM: Damian - waiting for more information
+[#formula-variables]
+Formula variables [.badge.badge-ga-relnotes]#GA#::
+Formula variables are now generally available (GA). Formula variables can be of any data type that ThoughtSpot supports, and can be associated with a single value or list of values. Formula variables created in the primary Org can be shared with other Orgs. A formula variable created in a non-primary Org is only visible in that Org. For more information, see xref:formula-reference.adoc#formula-variables[Formula variables].
+
+
+
+////
+// Naomi. docs jira: SCAL-300551
+// PM: Anant
+#Learn from a Liveboard# [.badge.badge-beta-relnotes]#Beta#::
+You can now select the *Learn from Liveboard* option on a data model to incorporate context from Liveboards built on the Model. Spotter fetches the learned context during conversations and produces responses that reflect this context.
+////
+
+
+
+
+
+[#26-4-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. jira: SCAL-262654. docs jira: SCAL-298489
+// PM: Akshat. add image or gif.
+[#spotter-model]
+SpotterModel [.badge.badge-beta-relnotes]#Beta#::
+You can now use SpotterModel to generate comprehensive, optimized Models ready to use in your analysis. SpotterModel automates table selection, join creation, and column selection, while allowing you to review and customize each step. To enable this feature, contact {support-url}. For more information, see xref:spotter-model-create.adoc[SpotterModel].
+
+// Naomi. jira: SCAL-282609. docs jira: SCAL-282610
+// PM: Aaghran. add image?
+[#spotter-connector]
+Spotter connector permissions [.badge.badge-ga-relnotes]#GA#::
+Spotter asks for permission before using integrated tools like Slack or Confluence in a conversation, specifying exactly which action it will take and the tool it will use. You can choose to allow once, allow in the current conversation, or deny. This allows you full control of Spotter’s actions.
++
+For more information, see xref:spotter-connectors-use.adoc#permissions[Spotter connector permissions].
+
+// Naomi. docs jira: SCAL-297359
+// PM: Shannon
+[#slack-connector]
+Slack connector available by default [.badge.badge-ga-relnotes]#GA#:: The Slack connector for Spotter is now available to enable by default. Administrators can easily and instantly set up a connection between Slack and Spotter. For more information, see
+xref:spotter-connectors-slack.adoc[Slack connector in Spotter].
+
+
+
+// Naomi. jira: SCAL-293765. docs jira: SCAL-293766.
+// PM: Sejal. waiting on info. image or gif.
+[#variables]
+Variables [.badge.badge-ga-relnotes]#GA#::
+Variables are now generally available (GA). ThoughtSpot introduces variables to allow you to substitute values for specific properties of an object and enable dynamic data propagation across Orgs in ThoughtSpot. You can create variables of the following types: table mapping, connection property, and formula variable. In addition, you can delete, search, edit, and rename the variables. Note that you can create variables in ThoughtSpot, or by using APIs. If you are using APIs, you can also create connection property per principle variables. To create variables using APIs, see
+link:https://developers.thoughtspot.com/docs/variables[Custom variables,window=_blank].
+To create variables in ThoughtSpot, see
+xref:create-variables.adoc[Create variables].
+
+// Naomi. jira: SCAL-278132. docs jira: SCAL-279448
+// PM: Prayansh. what happens to dependent objects? what's the value prop? is it to save costs?
+[#deactivate-a]
+Deactivate a Connection [.badge.badge-ga-relnotes]#GA#::
+You can now deactivate Connections directly within ThoughtSpot, suspending all activity on that Connection until it’s re-activated. To access the Connection deactivation feature, you must have the New connection configuration experience enabled. Administrators can access this option from the Early Access tab.
+To reference an example, see
+xref:connections-snowflake-deactivate.adoc[Deactivate a Snowflake connection].
+
+// Mark. jira: SCAL-221340. docs jira: SCAL-300476
+// PM: Akshat Shah add image or gif.
+[#column-property]
+Column property sync [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot now allows you to keep parts of a Model in sync with the underlying tables in the cloud data warehouse (CDW). Previously, as tables from the CDW were updated with new information from the CDW, it would cause the link for some column properties from the table to the Model to break. If there were multiple Models on the same table, for changes like renaming a column or updating a description, you would have to go into each Model and update the values individually. To enable this feature, contact {support-url}. For more information, see xref:model-column-property-sync.adoc[Model column property sync].
+
+// Mary. jira: SCAL-289968. docs jira: SCAL-282257
+// PM: Damian.
+[#answer-level]
+Answer-level Sets [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces sets at the Answer level to answer query-on-query questions by generating and consuming Query sets within a single Answer flow. Users with edit permissions on an Answer can view and modify the associated Sets.
++
+NOTE: These sets are Answer-specific and only saved if the Answer object is saved.
++
+To enable this feature, contact your administrator.
++
+For more information, see xref:query-sets.adoc[Answer-level sets].
+
+// Mark. jira: SCAL-276176. docs jira: SCAL-276177
+// PM: Akshat Shah add image or video, add an example use case.
+[#non-equi]
+Non-equi join modeling support [.badge.badge-beta-relnotes]#Beta#::
+In this release, we add support for non-equi joins when modeling in the ThoughtSpot UI which reduces modeling time. Up to now, only equi (=) joins were supported in the UI, which limited modeling flexibility. Beginning in this release, you can use the following non-equi joins in the UI: `<`, `>`, `\<=`, `>=`, and `!=`. To enable this feature, contact {support-url}. For more information, see xref:tables-join.adoc#non-equi-joins[Using non-equi joins].
+
+// Rani. jira: SCAL-289809. docs jira: SCAL-296427
+// PM: Swarnima
+[#support-removal]
+Support removal of logo from emails [.badge.badge-ga-relnotes]#GA#::
+Customers can now hide the header logo in ThoughtSpot notification emails, eliminating the need to upload a placeholder image.
++
+For more information, see xref:customize-email-template.adoc[Email properties supported for customization].
+
+
+// Mary. jira: SCAL-284295. docs jira: SCAL-284296
+// PM: Damian
+[#aggregate-aware]
+Aggregate-aware Model switching [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot introduces aggregate-aware query execution. This is a transparent query optimization feature where Search Data automatically switches from detailed Models to associated aggregate Models. This provides a mechanism to manage and reduce cloud costs and improve query latency while maintaining insight accuracy. To enable this feature, contact {support-url}.
++
+For more information, see xref:model-aggregate-aware.adoc[Aggregate-aware Model switching].
+
+// Naomi. jira: SCAL-286607. docs jira: SCAL-286608
+// PM: Damian. models.adoc#role-playing-dimensions
+[#aliasing-dimension]
+Aliasing dimension and fact tables in Models [.badge.badge-ga-relnotes]#GA#::
+Aliasing dimension and fact tables is now generally available (GA). Previously, table aliases were only supported for role-playing dimensions, or when a single physical dimension is referenced multiple times in a fact table, with each reference linking to a logically distinct role for the dimension. Now, we support table aliases for chasm trap models, and aliasing the primary fact table. Note that data security (row-level and column-level security) applies to the aliased table as well as the original table. We also now support progressive filters for table aliases. For more information, see xref:models.adoc#role-playing-dimensions[Role-playing dimensions].
+
+// Mark. jira: SCAL-276233. docs jira: SCAL-2276234
+// PM: Siddhant
+[#link-parameters]
+Link parameters across Models [.badge.badge-ga-relnotes]#GA#::
+Linking parameters across Models is now generally available (GA), and enabled by default for all users. Liveboard creators can link parameters of the same type across multiple different Models. This reduces the repetitive effort required for Liveboard users to individually set identical parameters for each Model. For more information, see xref:liveboard-parameters-link.adoc[Link parameters across Models in a Liveboard].
+
+// Naomi. jira: SCAL-290329. docs jira: SCAL-290330
+// PM: Damian. Do users opt in or admins? If it's enabled for your instance, do users have to opt in individually? Is it in tables? change title of article to Suggestion settings?
+[#suggestion-settings]
+Suggestion settings column [.badge.badge-ga-relnotes]#GA#::
+Suggestion settings are now generally available (GA). We have added the Suggestion Settings column to Models. This is used in conjunction with row-level security to ensure that values displayed in sample values and Spotter flows are secured.
++
+Where columns require that strict row-level security is applied to sample values and Spotter, then set the Suggestion Settings column as Secure Suggestions.
++
+For more information, see xref:data-modeling-suggestion-settings.adoc[Suggestion settings].
+
+// Naomi. jira: SCAL-287266. docs jira: SCAL-287267
+// PM: Sejal? waiting on info.
+[#skip-indexing]
+Skip indexing large tables [.badge.badge-ga-relnotes]#GA#::
+Admin users can now specify to skip indexing for tables of a certain size. By default, ThoughtSpot does not set a limit on the size of tables it indexes. You can choose to *Index all tables, Disable indexing for tables with ≥ 100M rows, Disable indexing for tables with ≥ 250M rows,* or *Disable indexing for tables it ≥ 1B rows*.
++
+For more information, see
+xref:search-spotiq-settings.adoc#index[Managing search and SpotIQ settings].
+
+// Rani. jira: SCAL-252380. docs jira: SCAL-?
+// PM: Siddhant
+[#centralized-filter]
+Centralized filter window [.badge.badge-early-access-relnotes]#Early Access#::
+You can now adjust multiple Liveboard filters and parameters together in a single, centralized modal. Instead of changing and applying each filter separately and reloading the page, you can combine your changes and apply them together.
++
+For more information, see xref:liveboard-filters.adoc#edit-lb-filter[Edit a Liveboard filter].
+
+// Mary. jira: SCAL-282743. docs jira: SCAL-282744
+// PM: Prayansh
+[#dbt-metricflow]
+dbt MetricFlow support [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces support for dbt MetricFlow that allows you to import semantic definitions like formulas, measures, dimensions, and metrics from dbt. This eliminates the need to maintain separate models in dbt and ThoughtSpot.
++
+For more information, see xref:dbt-integration.adoc[Integrate with dbt].
+
+// Naomi. jira: SCAL-288434. docs jira: SCAL-294851
+// PM: Damian. add an example. mention that you can still use a list of values.
+[#row-level]
+Row-level security variable TS_WILDCARD enhancement [.badge.badge-ga-relnotes]#GA#::
+You can now set variables in row-level security as TS_WILDCARD_ALL, which grants access to the data, and TS_WILDCARD_NONE, which denies access. Previously, ThoughtSpot only supported the TS_WILDCARD_ALL designation, and you had to set the variable as a value or list of values to control access.
++
+For more information, see
+xref:column-aliases-tenant.adoc[Tenant-based column aliasing].
+
+// Naomi. jira: SCAL-279520. docs jira: SCAL-279521
+// PM: Siddhant. add image.
+[#rolling-date]
+Rolling date filters: last period and this period [.badge.badge-early-access-relnotes]#Early Access#::
+You can now include the current period within a date filter chip, when selecting a rolling date filter. This allows you to define a date range such as "last two months, including this month." This rolling date filters enhancement applies to both Liveboard and Answer filters.
++
+For more information, see
+xref:date-filter.adoc#this-period[Date filters].
+
+// Rani. SCAL-286285. docs jira: SCAL-286286.
+// PM:Sidharth
+[#add-object]
+Add object to Collections from list pages [.badge.badge-ga-relnotes]#GA#::
+You can now add objects to Collections directly from your Answers, Liveboards, and Data list pages by clicking *Add to Collection* at the top of the list page. This eliminates the need to go to the *Collections* page for adding an object to a Collection.
++
+For more information, see xref:collections.adoc#add-collection[Add objects to a Collection].
+
+[#26-4-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-4-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#26-4-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

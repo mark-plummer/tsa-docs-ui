@@ -1,0 +1,921 @@
+
+@use './tokens';
+@use './highlight';
+
+// ── Panel ─────────────────────────────────────────────────────────────────────
+.floating-assistant__resize-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    cursor: ew-resize;
+    z-index: 10;
+
+    &:hover, &:active {
+        background: rgba(39, 112, 239, 0.15);
+    }
+}
+
+.floating-assistant__panel {
+    position: fixed;
+    top: var(--sc-top, 108px);
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    background:
+        linear-gradient(180deg, transparent 0%, var(--fa-conversation-bg) 35%),
+        linear-gradient(90deg,
+            var(--fa-panel-wash-1) 0%,
+            var(--fa-panel-wash-2) 60%,
+            var(--fa-panel-wash-3) 90%
+        ),
+        var(--fa-conversation-bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1002;
+    box-shadow: var(--fa-panel-shadow);
+    animation: fa-slide-in 0.25s ease-out forwards;
+
+    &.closing {
+        animation: fa-slide-out 0.25s ease-in forwards;
+    }
+
+    &--conversation {
+        background: var(--fa-conversation-bg);
+    }
+
+}
+
+// Redraws the site's subnav glow (.subnav::after: 30px of teal) at the top of the panel, which would otherwise
+// cover it. Strength comes from --fa-top-accent per theme. The site only draws it under the desktop subnav.
+.floating-assistant__panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(88, 215, 219, var(--fa-top-accent, 0.15)), transparent);
+
+    @media (max-width: 1023.5px) { display: none; }
+}
+
+// ── Header ────────────────────────────────────────────────────────────────────
+.floating-assistant__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 52px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 1px solid var(--fa-header-border);
+}
+
+.floating-assistant__close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 4px;
+    color: var(--fa-text);
+    transition: background 0.15s;
+
+    &:hover { background: var(--fa-surface); }
+}
+
+.floating-assistant__title {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    color: var(--fa-text);
+}
+
+
+// ── Messages area ─────────────────────────────────────────────────────────────
+.floating-assistant__messages {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: transparent;
+
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+        background: var(--fa-scrollbar);
+        border-radius: 2px;
+        &:hover { background: var(--fa-scrollbar-hover); }
+    }
+    scrollbar-width: thin;
+    scrollbar-color: var(--fa-scrollbar) transparent;
+}
+
+// ── Messages fade + scroll-to-bottom ─────────────────────────────────────────
+.floating-assistant__messages-fade {
+    position: relative;
+    flex-shrink: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 10;
+
+    &::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 48px;
+        background: linear-gradient(to top, var(--fa-fade-color) 0%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    &--visible::before {
+        opacity: 1;
+    }
+}
+
+.floating-assistant__scroll-down {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: all;
+    animation: fa-fade-in 0.15s ease-out forwards;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fa-scroll-btn-bg);
+    border: 1px solid var(--fa-scroll-btn-border);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+@keyframes fa-fade-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+// ── Landing ───────────────────────────────────────────────────────────────────
+.floating-assistant__landing {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 32px 16px 16px;
+}
+
+.floating-assistant__landing-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 24px;
+    flex: 1;
+}
+
+.floating-assistant__landing-title {
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    color: var(--fa-text);
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+    text-align: center;
+
+    span { color: var(--fa-accent); }
+}
+
+.floating-assistant__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding-bottom: 8px;
+}
+
+.floating-assistant__suggestion {
+    background: var(--fa-suggestion-bg);
+    border: 1px solid var(--fa-border);
+    border-radius: 40px;
+    color: var(--fa-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    line-height: 1.4;
+    padding: 14px;
+    text-align: left;
+    backdrop-filter: blur(4px);
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+    animation: fa-suggestion-in 0.3s ease-out both;
+    opacity: 0;
+
+    &:hover { background: var(--fa-suggestion-bg-hover); }
+}
+
+@keyframes fa-suggestion-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Conversation messages ─────────────────────────────────────────────────────
+.floating-assistant__message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+// User message wrapper
+.floating-assistant__user-message-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+// Timestamp + edit row
+.floating-assistant__user-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+}
+
+.floating-assistant__timestamp {
+    font-size: 11px;
+    color: var(--fa-text-muted);
+    font-family: var(--body-font-family, system-ui, sans-serif);
+}
+
+// Icon-only send/cancel buttons shown in edit mode (below the bubble)
+.floating-assistant__edit-action-btn {
+    border: none;
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.15s;
+    background: none;
+
+    &:hover {
+        background: var(--fa-scrollbar);
+    }
+
+    &--send {
+        background: var(--fa-accent);
+
+        &:hover {
+            background: var(--fa-accent-hover);
+        }
+    }
+}
+
+// Dismiss button on the input-row quote chip
+.floating-assistant__quote-dismiss {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    border-radius: 3px;
+    transition: opacity 0.15s;
+    flex-shrink: 0;
+    &:hover { opacity: 1; }
+}
+
+// Inline dismiss button inside the quote chip when editing
+.floating-assistant__quote-dismiss-inline {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    border-radius: 3px;
+    transition: opacity 0.15s;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+
+// User bubble — light gray rounded box
+.floating-assistant__user-bubble {
+    background: var(--fa-user-bubble-bg);
+    border: 1px solid var(--fa-user-bubble-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--fa-text);
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    line-height: 1.5;
+    word-break: break-word;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+
+    &--editing {
+        border-color: var(--fa-accent);
+        background: var(--fa-panel-bg);
+        cursor: text;
+        white-space: pre-wrap;
+    }
+}
+
+// Assistant block — avatar + content stacked
+.floating-assistant__assistant-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+// Small avatar: the three-star mark, in the accent colour
+.floating-assistant__avatar-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--fa-accent);
+
+    svg {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+}
+
+// Assistant message text — flat, no bubble
+.floating-assistant__message-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--fa-text);
+    word-break: break-word;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+
+    &--md {
+        padding: 0;
+        white-space: normal;
+
+        p { margin: 0 0 8px; &:last-child { margin-bottom: 0; } }
+        ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+        li { margin-bottom: 3px; }
+        strong { font-weight: 600; }
+        em { font-style: italic; }
+        a { color: var(--fa-accent); text-decoration: underline; }
+        h1, h2, h3 { font-weight: 600; margin: 10px 0 4px; color: var(--fa-text); }
+        h1 { font-size: 15px; }
+        h2 { font-size: 14px; }
+        h3 { font-size: 13px; }
+
+        code {
+            font-family: var(--monospace-font-family, ui-monospace, monospace);
+            font-size: 12px;
+            background: var(--fa-code-inline-bg);
+            color: var(--fa-text);
+            border-radius: 3px;
+            padding: 1px 5px;
+            border: 1px solid var(--fa-code-inline-border);
+        }
+
+        pre {
+            background: #1d232f;
+            color: #e6edf3;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 6px 0;
+            overflow-x: auto;
+            font-size: 12px;
+            line-height: 1.5;
+
+            code { background: none; border: none; padding: 0; color: inherit; }
+        }
+    }
+}
+
+// ── Generation summary bar ────────────────────────────────────────────────────
+.floating-assistant__gen-summary-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--fa-text-secondary);
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    cursor: default;
+    user-select: none;
+}
+
+// Feedback thumbs
+.floating-assistant__feedback {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+    min-height: 26px;
+}
+
+// Copy response button
+.fa-msg-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    color: var(--fa-text-muted);
+    transition: color 0.15s, background 0.15s;
+
+    &:hover {
+        color: var(--fa-text);
+        background: var(--fa-surface);
+    }
+
+    &--copied {
+        color: #0d9f6e;
+    }
+}
+
+// Feedback thumb buttons
+.fa-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    opacity: 0.7;
+    transition: opacity 0.15s, background 0.15s;
+    &:hover { opacity: 1; background: var(--fa-hover-overlay); }
+    &.fa-feedback-btn--active { opacity: 1; }
+}
+
+
+// ── Loading status ────────────────────────────────────────────────────────────
+.floating-assistant__loading-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.floating-assistant__loading-phase {
+    font-size: 13px;
+    color: var(--fa-text-secondary);
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    animation: fa-phase-in 0.4s ease-out forwards;
+}
+
+@keyframes fa-phase-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Quoted text chip above input ─────────────────────────────────────────────
+.floating-assistant__quote-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--fa-surface);
+    border-radius: 8px;
+    padding: 6px 8px 6px 10px;
+    margin-bottom: 4px;
+    color: var(--fa-text-secondary);
+
+    svg { flex-shrink: 0; color: var(--fa-text-muted); }
+}
+
+.floating-assistant__quote-text {
+    flex: 1;
+    font-size: 12px;
+    color: var(--fa-text-secondary);
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 240px;
+}
+
+
+// ── Code blocks inside assistant messages ────────────────────────────────────
+.fa-code-block {
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 6px 0;
+    background: #1d232f;
+
+    pre {
+        background: #1a1f2b;
+        color: #e6edf3;
+        padding: 12px 14px;
+        overflow-x: auto;
+        overflow-y: auto;
+        max-height: 300px;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0;
+        white-space: pre;
+        border-radius: 0 0 10px 10px;
+
+        code { background: none; border: none; padding: 0; color: inherit; font-family: var(--monospace-font-family, ui-monospace, monospace); white-space: pre; }
+    }
+}
+
+.fa-code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: #2a3142;
+    border-radius: 10px 10px 0 0;
+}
+
+// Code chrome for dark theme
+:host([data-theme='dark']) {
+    .fa-code-block {
+        background: var(--fa-bg);
+        pre { background: var(--fa-bg); }
+    }
+    .fa-code-header { background: var(--fa-surface-hover); }
+}
+
+.fa-code-lang {
+    font-size: 12px;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    color: #a5acb9;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.fa-code-copy {
+    background: none;
+    border: none;
+    color: #71a1f4;
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    font-weight: 500;
+    padding: 0;
+    transition: color 0.3s ease, opacity 0.3s ease;
+
+    &:hover { color: #5592f5; }
+    &--copied { color: #0d9f6e !important; }
+    &--fading { opacity: 0; }
+}
+
+// ── Input area ────────────────────────────────────────────────────────────────
+.floating-assistant__input-row {
+    padding: 8px 12px 8px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--fa-input-row-border);
+    background: var(--fa-conversation-bg);
+}
+
+.floating-assistant__input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--fa-bg);
+    border-radius: 12px;
+    padding: 10px 10px 8px;
+    cursor: text;
+    position: relative;
+
+    // Gradient border via pseudo-element
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        padding: 1.5px;
+        background: var(--fa-input-border-idle);
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        padding: 1.5px;
+        background: linear-gradient(135deg, #8C62F5, #48D1E0, #2770EF, #8C62F5);
+        background-size: 300% 300%;
+        -webkit-mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        animation: fa-gradient-border 3s ease 1 forwards;
+        pointer-events: none;
+    }
+
+    &:focus-within::before { opacity: 0; }
+    &:focus-within::after  { opacity: 1; }
+}
+
+.floating-assistant__input {
+    flex: 0 1 auto;
+    resize: none;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    background: transparent;
+    color: var(--fa-text);
+    min-height: 28px;
+    max-height: calc(14px * 1.5 * 4); // 4 lines at font-size 14px, line-height 1.5
+    overflow-y: auto;
+    line-height: 1.5;
+
+    &::placeholder { color: var(--fa-text-muted); }
+    scrollbar-width: thin;
+    scrollbar-color: var(--fa-scrollbar) transparent;
+}
+
+.floating-assistant__input-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.floating-assistant__reset-input {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--fa-border-strong);
+    background: var(--fa-btn-secondary-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    &:hover { background: var(--fa-btn-secondary-bg-hover); }
+    &:active { background: var(--fa-btn-secondary-bg-pressed); }
+}
+
+
+.floating-assistant__send {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--fa-accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    &:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    &:not(:disabled):hover {
+        background: var(--fa-accent-hover);
+    }
+    &:not(:disabled):active {
+        background: var(--fa-btn-primary-pressed);
+    }
+}
+
+.floating-assistant__stop {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--fa-accent);
+    border:0px;
+    color: #fff;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.floating-assistant__footer {
+    padding: 6px 16px 12px;
+    font-size: 11.5px;
+    color: var(--fa-text-muted);
+    text-align: center;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+
+    a {
+        color: var(--fa-accent);
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+    }
+}
+
+// ── Animations ────────────────────────────────────────────────────────────────
+@keyframes fa-slide-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes fa-slide-out {
+    from { transform: translateX(0);    opacity: 1; }
+    to   { transform: translateX(100%); opacity: 0; }
+}
+
+@keyframes fa-gradient-border {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+@media (max-width: 768px) {
+    .floating-assistant__panel {
+        width: 100vw !important;
+        max-width: 100vw;
+    }
+    .floating-assistant__resize-handle { display: none; }
+}
+
+@media print {
+    :host { display: none !important; }
+}
+
+
+// ── Shadow DOM base (site.css cannot reach in, so set sane defaults here) ────
+:host {
+    all: initial; // nothing inherits from the page's global element styles
+    font-family: var(--body-font-family, system-ui, sans-serif);
+    color: var(--fa-text);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+button { font: inherit; color: inherit; }
+button:focus-visible,
+.floating-assistant__edit-input:focus-visible {
+    outline: 2px solid var(--fa-accent);
+    outline-offset: 2px;
+}
+
+.fa-icon { display: block; flex-shrink: 0; }
+
+// ── Icon colours (inline SVG follows currentColor) ───────────────────────────
+.floating-assistant__scroll-down,
+.floating-assistant__reset-input,
+.floating-assistant__edit-action-btn,
+.fa-feedback-btn { color: var(--fa-text-secondary); }
+.fa-feedback-btn--active { color: var(--fa-accent); }
+.fa-msg-copy-btn--copied { color: #0d9f6e; }
+.floating-assistant__reset-input:disabled { opacity: 0.45; cursor: not-allowed; }
+.floating-assistant__send,
+.floating-assistant__stop,
+.floating-assistant__edit-action-btn--send { color: #fff; }
+:host([data-theme='dark']) .floating-assistant__send,
+:host([data-theme='dark']) .floating-assistant__edit-action-btn--send { color: #0b1220; }
+.floating-assistant__edit-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.floating-assistant__quote-chip .floating-assistant__quote-dismiss { color: var(--fa-text-secondary); }
+
+// Edit-in-place for the last user message (a textarea, so no Selection API inside the shadow tree)
+.floating-assistant__edit-input {
+    display: block;
+    width: 100%;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1.5;
+    padding: 0;
+    overflow: hidden;
+}
+
+// Loading spinner (replaces the Radiant LoadingIndicator)
+.fa-spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--fa-border-strong);
+    border-top-color: var(--fa-accent);
+    animation: fa-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes fa-spin { to { transform: rotate(360deg); } }
+
+// Toast (replaces Radiant's Alert.Toast)
+.fa-toast {
+    position: fixed;
+    top: calc(var(--sc-top, 108px) + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1003;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--fa-text);
+    background: var(--fa-panel-bg);
+    border: 1px solid var(--fa-border-strong);
+    box-shadow: var(--fa-shadow-hover);
+    animation: fa-toast-in 0.25s ease-out forwards;
+
+    &--exit { animation: fa-toast-out 0.25s ease-in forwards; }
+}
+
+.fa-toast__close {
+    display: inline-flex;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    color: var(--fa-text-secondary);
+}
+
+@keyframes fa-toast-in {
+    from { transform: translate(-50%, -12px); opacity: 0; }
+    to   { transform: translate(-50%, 0); opacity: 1; }
+}
+
+@keyframes fa-toast-out {
+    from { transform: translate(-50%, 0); opacity: 1; }
+    to   { transform: translate(-50%, -12px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .floating-assistant__suggestion { opacity: 1; }
+}
+
+// The input's focus state is the animated gradient ring on its wrapper, so no extra outline there.
+.floating-assistant__input:focus-visible { outline: none; }
+
+// Markdown tables, rules and quotes in answers
+.floating-assistant__message-text--md {
+    table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        margin: 8px 0;
+        font-size: 12px;
+    }
+    th, td {
+        padding: 5px 8px;
+        border: 1px solid var(--fa-border);
+        text-align: left;
+        vertical-align: top;
+        word-break: normal;
+        overflow-wrap: normal;
+        min-width: 4.5em;
+    }
+    th { background: var(--fa-surface); font-weight: 600; }
+    hr { border: none; border-top: 1px solid var(--fa-border); margin: 10px 0; }
+    blockquote {
+        margin: 6px 0;
+        padding: 2px 0 2px 10px;
+        border-left: 3px solid var(--fa-border-strong);
+        color: var(--fa-text-secondary);
+    }
+}

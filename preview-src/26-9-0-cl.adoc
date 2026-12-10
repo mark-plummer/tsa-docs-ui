@@ -1,0 +1,293 @@
+= 26.9.0.cl Release Notes
+:experimental:
+:page-last_updated: Sep 28, 2026
+:linkattrs:
+:page-aliases:
+:description: These release notes include information about new and enhanced features.
+:jira: SCAL-277691, SCAL-305410, SCAL-301650
+
+ifdef::preview-docs[]
+.26.8.0.cl preview documentation
+[.announce-box-narrow]
+--
+These release notes include draft information about the new and updated features in the 26.8.0.cl release.
+
+Each time information is added or updated we will highlight it below. As new or updated feature articles are added, we will add links to them in the corresponding sections describing them.
+--
+endif::[]
+
+These new and enhanced features of ThoughtSpot Cloud were released in September 2026.
+
+
+.New sign-in page coming soon!
+[.announce-box-narrow]
+--
+An updated and streamlined sign-in page will go live by the end of September. No functionality has changed.
+
+[.bordered]
+image::new-login.png[New login screen,320]
+--
+
+[#new]
+== New features and functionality
+
+The latest release of ThoughtSpot Cloud contains several new and enhanced features.
+
+.Spotter Memory is now GA!
+[.announce-box-narrow]
+--
+In this release, it is on by default and you can now generate memory from conversations and Liveboards.
+
+xref:spotter-memory.adoc[*Learn more*].
+--
+
+[#26-9-0-cl-business-user]
+=== For the Business User
+
+// Naomi. jira: SCAL-318863. docs jira: SCAL-318864
+// PM: Aaghran
+[#spotter-3]
+Spotter 3 visual redesign [.badge.badge-ga-relnotes]#GA#:: We have redesigned the experience in Spotter 3 to look more streamlined and conversational. No functional changes have been made to how Spotter defines its reasoning, the "thinking" behind the answer. The search bar options have been simplified, but no functionality has been removed.
+
+
+// Naomi. jira: SCAL-283614. docs jira: SCAL-283615
+// PM: Aaghran
+[#multiple-model]
+Multiple Model selection in Spotter [.badge.badge-beta-relnotes]#Beta#:: You can now select multiple Models to search on in a single Spotter conversation. For example, you could select a Revenue Model and a Finance Model and ask a question that spans data from both. To enable this feature, contact {support-url}. For more information, see
+xref:spotter-cross-model.adoc[Cross data model search in Spotter].
+
+
+// Naomi. jira: SCAL-309689. docs jira: SCAL-309690
+// PM: Mayur
+
+[#pin-a]
+Pin a chat in Spotter [.badge.badge-ga-relnotes]#GA#:: You can now pin chats to the top of the view in the Spotter side menu, so they'll be easy to find. Pinned chats are organized by which chat has the most recent activity-- most recently interacted with, or most recently pinned. For more information, see xref:spotter-conversation-history.adoc#pin[Pin a chat].
+
+// Naomi. jira: SCAL-293858. docs jira: SCAL-293859
+// PM: Aaghran
+[#spotter-quick]
+Spotter quick actions [.badge.badge-ga-relnotes]#GA#:: In addition to the thumbs up and down icons below a Spotter answer, click the copy response image:copy-spotter-answer.png[copy answer] icon or the double-check response image:spotter-double-check-answer.png[double-check answer] to create a copy of an answer or prompt Spotter to verify its reasoning. For more information, see xref:spotter-getting-started.adoc[Getting started with Spotter].
+
+
+// Naomi. jira: SCAL-309059. docs jira: SCAL-309060
+// PM: Peeyush
+[#spreadsheet-on]
+Spreadsheet on live data [.badge.badge-early-access-whats-new]#Early Access#:: Spreadsheet puts a familiar, editable grid directly on your live data. Open any ThoughtSpot data model, table, or dataset, and every column and formula you add runs as a live query against the governed model, with no export and no stale copy. Formula columns persist as governed logic, while sort, filter, conditional formatting, and text and number formatting let you shape the grid on the fly. Save your work as an Answer that stays searchable, shareable, and governed like anything else in ThoughtSpot.
++
+--
+* *Columns and formulas on live data*: Build new metrics with 70+ built-in functions. Every formula runs as a live query and persists as governed logic your team can reuse.
+* *Shape your view instantly*: Sort, filter, conditional formatting, and text and number formatting help you focus on what matters, applied live on the data.
+* *Save as a governed Answer*: Your spreadsheet becomes a searchable, shareable object with security and lineage intact, never a disconnected export.
+* *Built for real datasets*: Scroll seamlessly through large result sets and switch to full-screen mode for focused analysis.
+--
++
+To enable this feature, contact {support-url}.
+For more information, see xref:spreadsheet.adoc[].
+
+// Mary. jira: SCAL-293396. docs jira: SCAL-293397
+// PM: Abhijit
+[#search-data]
+Search data query cancellation [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot query cancellation for Search data is now generally available (GA). You can now stop in-progress queries on your cloud data warehouse (CDW) when you change or abandon a search. This reduces unnecessary CDW spend and lets you iterate faster.
++
+Previously, queries made using Search data continued running until timeout or completion even after you modified the search, navigated away, or edited an Answer. This release introduces two cancellation mechanisms:
++
+--
+* Implicit cancellation
++
+ThoughtSpot automatically sends a cancel signal to the CDW when your action clearly indicates you no longer need the current result. For example, when you change the search bar, navigate to a different page, or open an Answer for editing from a Liveboard or Spotter.
+* Explicit cancellation
++
+A cancel button is available on the *Search data* page for queries you want to stop manually.
+
+For more information, see xref:search-bar.adoc[].
+--
+
+// Naomi. jira: SCAL-316558. docs jira: SCAL-335943
+// PM: Swarnima
+[#new-login]
+New login screen and password reset email [.badge.badge-ga-relnotes]#GA#:: We have redesigned and streamlined the login screen for ThoughtSpot Cloud, and the email sent out when you request to reset your password. For more information, see xref:user-account-activation-okta.adoc[].
+
+// Mark. jira: SCAL-313050. docs jira: SCAL-313051
+// PM: Anshul
+[#gradient-legends]
+Gradient legends for charts [.badge.badge-ga-relnotes]#GA#:: You can now encode a continuous measure, like profit margin or revenue, as a color gradient directly in the following charts in the new charts library:
++
+--
+* Column (non-stacked)
+* Bar (non-stacked)
+* Line-column (non-stacked)
+* Scatter
+* Bubble
+* Donut (Arc marks, where the gradient applies to the slice fill)
+--
++
+Instead of building a separate chart or data table to surface a second variable, you can enable a gradient legend on any measure column and optionally set a "Vary by" measure to drive the color scale independently of the displayed value. This makes it faster to spot outliers, patterns, and directional trends at a glance. Hovering over a data point shows the exact value of the "Vary by" measure in the tooltip. For more information, see xref:chart-gradient-legend.adoc[].
+
+// Rani. jira: SCAL-317550. docs jira: SCAL-317551
+// PM: Anshul
+[#outline-encoding]
+Outline encoding support [.badge.badge-ga-relnotes]#GA#::
+You can now use data to drive the outline (border) color of chart markers such as bars, arcs, and points. Bind a field to the outline color encoding to automatically generate an ordinal color palette or a continuous gradient, complete with legend and tooltip support. Outline width and dash style remain configurable per data point. Existing outline configurations are fully backward compatible.
++
+For more information, see xref:chart-marker-style.adoc[Chart marker styles].
+
+// Mary. jira: SCAL-312449. docs jira: SCAL-?
+// PM: Anshul
+[#horizontal-scrollbar]
+Horizontal scrollbar for charts and pivot tables [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now renders a horizontal scrollbar across all chart types. For pivot tables, this removes the previous row-header column width cap, so attribute labels render at their full natural width instead of being truncated. The scrollbar behavior is consistent across chart types and viewport sizes. For more information, see xref:charts.adoc[].
+
+[#faster-chart]
+Faster chart rendering for charts in Spotter answers [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark. jira: SCAL-330485. docs jira: SCAL-330486
+// PM: Anshul.
+Spotter now uses progressive rendering to display charts instantly as soon as your query returns results, rather than waiting for the chart generation to complete. An initial chart appears immediately, then automatically updates in the background with refined styling and data-aware formatting — with a subtle indicator letting you know the enhancement is in progress. Any manual adjustments you make always take priority. The result is a noticeably faster and smoother experience when exploring data with Spotter. This feature works with non-token-based answers only. To enable this feature, contact {support-url}. For more information, see xref:charts-agentic-progressive-rendering.adoc[].
+
+[#26-9-0-cl-analyst]
+=== For the Analyst
+
+// Rani. jira: SCAL-314461. docs jira: SCAL-314462
+// PM: Shreyash
+[#collections-enhancements]
+Collections enhancements [.badge.badge-ga-relnotes]#GA#::
+Collections now support favorites and filters. You can mark a collection as a favorite directly from the Collections page a dedicated favorites column lets you see starred status at a glance. You can also filter collection contents by type or author using the column headers, consistent with the filtering experience on the Answers and Liveboards pages.
++
+For more information, see *Filter content in a Collection* and *Star a Collection* in xref:collections.adoc#filter[Collections in ThoughtSpot].
+
+[#26-9-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. jira: SCAL-306173. docs jira: SCAL-306174, SCAL-320715, SCAL-315909
+// PM: Anant
+
+[#spotter-memory]
+Spotter memory [.badge.badge-ga-relnotes]#GA#:: Spotter memory from Liveboards and conversations is now generally available (GA). Additionally, we have added a regenerate option to refresh your memory in the Memory sources page in order to stay in line with changes to underlying Liveboards. For more information, see
+xref:spotter-conversation-learn.adoc[Add memory from conversations], xref:spotter-liveboard-learn.adoc[Add memory from Liveboards], and xref:spotter-personal-memory.adoc[Spotter personal memory].
+
+
+// Naomi. jira: SCAL-326331. docs jira: SCAL-326332
+// PM: Anant
+[#remember-this]
+Remember this button in Spotter 3 [.badge.badge-ga-relnotes]#GA#:: We have replaced the previous *+ Add to Coaching* button with a *Remember this* button. If you click *Remember this* below a Spotter answer, it triggers a command for Spotter to add the answer's specifications directly to memory. You see a preview of the exact definitions it adds to conversational memory. For more information, see xref:spotter-conversation-learn.adoc#remember[Add memory from conversations].
++
+NOTE: *Remember this* is only supported for Spotter 3.
+
+// Naomi. jira: SCAL-332747
+// PM: Shannon
+
+[#access-spotter]
+Access Spotter connectors [.badge.badge-ga-relnotes]#GA#:: To enable, disable, or add custom connectors, navigate to a Spotter conversation, click the Settings icon image:icon-gear-10px.png[gear icon] in the lower left corner, and select Connectors. This option has been moved from the ThoughtSpot AI settings page. Note that you can only access the Connectors page in the primary Org. Connectors set up in the primary Org are accessible from all Orgs in a cluster. For more information, see xref:spotter-connectors.adoc[].
+
+
+// Naomi. jira: SCAL-277656, SCAL-273103. docs jira: SCAL-273104, SCAL-326606
+// PM: Anant
+[#ai-context]
+AI context redesign [.badge.badge-ga-relnotes]#GA#:: You can now prompt the creation of AI context from the Spotter optimization tab on a Model. Note that you must have edit access to a Model to create AI context. If you enable Spotter on a Model, it triggers AI context generation automatically. For more information, see xref:spotter-ai-context.adoc[AI Context].
+
+// Mary.  jira: SCAL-276416. docs jira: SCAL-276417
+// PM: Reshma/Swarnima
+[#return-to]
+Return to last screen on Admin portal refresh [.badge.badge-ga-relnotes]#GA#::
+The Admin portal now preserves your navigation state across browser refreshes and through back and forward navigation. This feature is generally available (GA). Previously, a refresh dropped you back to a default screen and the back button exited the Admin portal entirely.  This could be especially disruptive for cluster admins working across All Orgs and Primary Org view modes. Now the browser URL is the source of truth for the active admin tab, screen, and Org context. This means that you can link and bookmark admin pages so that they are restored exactly where you left off after a refresh.
++
+The Command Palette (⌘K / Spotlight) has also been extended so every admin screen is searchable with sub-tab path labels navigable directly from the ⌘K overlay.
+
+
+// Mary. jira: SCAL-319110. docs jira: SCAL-319128
+// PM: Sidharth
+[#early-access]
+Early Access flag management [.badge.badge-ga-relnotes]#GA#::
+Cluster admins can now view and manage Early Access flags that are not Org-aware directly from *Admin* > *Feature Management* > *Early Access*. Previously, these flags were only accessible via CLI and did not appear in the *Feature Management* UI.
++
+This feature is visible only to cluster admins. Org Admins do not see non-Org-aware flags in *Feature Management*.
++
+For more information, see xref:admin-portal-2.adoc[].
+
+// Mary. jira: SCAL-312738. docs jira: SCAL-312739
+// PM: Prayansh
+[#scheduled-liveboards]
+Scheduled Liveboards: dedicated connection configuration [.badge.badge-ga-relnotes]#GA#::
+You can now add a *Scheduled Liveboards* process type to a connection configuration, so scheduled Liveboard queries can use a separate warehouse, credentials, or non-OAuth authentication method instead of the parent connection's defaults.
++
+Look for the new *Scheduled Liveboards* checkbox under the *Processes* policy type in Connection Configuration, alongside the existing *Row count stats* option.
++
+[cols="1,3"]
+|===
+| Supported connectors | Snowflake, Databricks, Google BigQuery
+| Authentication | Non-OAuth only
+| Query routing | Scheduled Liveboard tasks automatically route to this configuration
+| Limits | One configuration per process type; multiple processes can share a single configuration
+|===
+For more information, see xref:connections-snowflake-add.adoc[], xref:connections-databricks-add.adoc[], and  xref:connections-gbq-add.adoc[].
+
+
+// Mark. jira: SCAL-292420. docs jira: SCAL-293152
+// PM: Sejal
+[#granular-indexing]
+Granular indexing controls on the instance level [.badge.badge-ga-relnotes]#GA#:: Administrators can now configure more flexible indexing schedules for search and SpotIQ indexing directly within the admin portal. Options include hourly intervals, daily runs, specific weekly days, and monthly dates. For more information, see xref:search-spotiq-settings.adoc#index[Index settings].
+
+// Mark. jira: SCAL-292420. docs jira: SCAL-292421
+// PM: Sejal
+[#manage-and]
+Manage and remove parameterization from the UI [.badge.badge-ga-relnotes]#GA#:: Administrators can now manage and remove parameterization on tables and connections directly from the ThoughtSpot UI when publishing is enabled. From the tables or Connections page, administrators can remove variable bindings from one or more objects or use the new _Manage Parameters_ option to view, edit, add, or remove individual field-to-variable mappings without starting over. To use this feature, publishing must be enabled by {support-url}. For more information, see xref:metadata-objects-unparameterize.adoc[].
+
+// Mary. jira: SCAL-296396. docs jira: SCAL-296397
+// PM: Damian
+[#aggregate-aware]
+Aggregate-aware query execution [.badge.badge-ga-relnotes]#GA#:: Aggregate-aware query execution is now generally available (GA). Search data automatically switches from detailed Models to associated aggregate Models based on query granularity, reducing cloud costs and improving query latency without affecting insight accuracy. For more information, see
+xref:model-aggregate-aware.adoc[Aggregate-aware Model switching].
+
+////
+// Mary. jira: SCAL-318874. docs jira: SCAL-318875
+// PM: Anshul
+Table summaries: table aggregate for all measure types::
+ThoughtSpot now supports table aggregate (TABLE_AGGR) as a selectable headline aggregation option for all measure types in tables and pivot tables, including composable measures such as sum, min, max, and count.
++
+Previously, table aggregate was available only for non-composable measures (for example, average and unique count). This caused incorrect headline and summary values in data models with many-to-many joins, where join fan-out inflated rollup totals. With this change, you can select TABLE_AGGR for any measure to compute a true grand total across the result set.
++
+[cols="1,3"]
+|===
+| Default aggregation | Unchanged for composable measures — TABLE_AGGR becomes a selectable option only, not the new default
+
+| Incompatible measures | Constant and variable expressions do not qualify for TABLE_AGGR even when the flag is enabled
+
+| Incompatible formulas | Summary cells for measures incompatible with table aggregate semantics render blank rather than returning an error; row-level values are unaffected
+
+| Scope | Headline cells and summary/subtotal rows in tables and pivot tables
+|===
++
+To enable this feature, contact your administrator.
+////
+// Naomi. jira: SCAL-313897. docs jira: SCAL-313898
+// PM: Prayansh
+[#databricks-driver]
+Databricks driver upgrade [.badge.badge-ga-relnotes]#GA#::
+We have upgraded the Databricks OSS driver to version 3.4.1. For more information, see xref:connections-driver-reference.adoc[].
+
+// Naomi. jira: SCAL-268367. docs jira: SCAL-268368
+// PM: Prayansh
+[#x509-authentication]
+x509 authentication for Databricks and Snowflake [.badge.badge-ga-relnotes]#GA#::
+We now support x509 authentication for xref:connections-databricks-add.adoc[Databricks] and xref:connections-snowflake-add.adoc#x509[Snowflake].
+
+[#caching-support]
+Caching support for new charts library and custom charts [.badge.badge-ga-relnotes]#GA#::
+In this release, all charts in the new charts library and custom charts can be cached. For information about how to enable caching, see: xref:liveboard-loads-caching.adoc[]
+
+[#26-8-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-9-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+
+
+[#26-9-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

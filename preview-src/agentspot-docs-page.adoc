@@ -1,0 +1,38 @@
+= Connect a data source
+:page-layout: default-agentspot-docs
+:description: Preview of the new AgentSpot docs article layout.
+
+Use this page to check headings, links, code, tables and admonitions in the new AgentSpot docs layout.
+
+== Prerequisites
+
+* An AgentSpot workspace
+* Admin access to the data source
+
+[TIP]
+====
+Connect read-only credentials first.
+====
+
+== Configure the connection
+
+[source,bash]
+----
+agentspot connect --source salesforce --read-only
+----
+
+|===
+|Setting |Description
+
+|Source |The system to connect.
+|Scope |What the agent may read.
+|===
+
+[WARNING]
+====
+Revoking access stops every agent that uses this connection.
+====
+
+=== Next steps
+
+See xref:agentspot-docs-index.adoc[the home page].

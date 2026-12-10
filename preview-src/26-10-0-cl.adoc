@@ -1,0 +1,261 @@
+= 26.10.0.cl Release Notes
+:experimental:
+:page-last_updated: Nov 12, 2026
+:linkattrs:
+:page-aliases:
+:description: These release notes include information about new and enhanced features.
+:jira: SCAL-277691, SCAL-305410, SCAL-301650
+
+These new and enhanced features of ThoughtSpot Cloud were released in October 2026.
+
+
+[#new.release-notes-filter]
+== New features and functionality
+
+The latest release of ThoughtSpot Cloud contains several new and enhanced features.
+
+The features described in these release notes may have one of the following statuses.
+
+[.borderless,width=88%]
+|===
+|Feature statuses
+
+|[.badge.badge-beta-relnotes]#Beta#
+
+Beta features are incomplete and may change before GA. They are enabled for select customers to collect feedback and have limited documentation. Beta features are disabled by default. Your administrator must contact {support-url} to enable them.
+
+|[.badge.badge-early-access-relnotes]#Early Access#
+
+Early Access features are complete and supported, but not yet enabled by default. You can try them before GA, with full documentation available. Early Access features are disabled by default. Refer to the feature documentation for how to enable them.
+
+|[.badge.badge-ga-relnotes]#GA#
+
+General Availability (GA) features are usually enabled by default for all customers. They are fully supported. If the GA feature is not enabled by default, the process for enabling it is noted in the documentation.
+|===
+
+[#26-10-0-cl-business-user]
+=== For the Business User
+
+
+[#spotter-analyst]
+Spotter analyst builder [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-317811. docs jira: SCAL-317812
+// PM: Aaghran.
+The Spotter analyst builder is now generally available (GA). In this chat-based interface, you can describe the analyst you would like to use, and Spotter translates your requests into instructions for the agent. Spotter analysts are also GA in this release.
++
+For more information, see
+xref:spotter-analysts.adoc[Spotter analysts].
+
+[#spreadsheet]
+Spreadsheets [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-324098. docs jira: SCAL-324099
+// PM: Peeyush.
+The spreadsheet interface puts a familiar, editable grid directly on your live data. Save your work as an Answer that stays searchable, shareable, and governed like anything else in ThoughtSpot.
+
+* *Columns and formulas on live data*: Build new metrics with 70+ built-in functions. Every formula runs as a live query and persists as governed logic your team can reuse.
+* *Shape your view instantly*: Sorting, filtering, conditional formatting, and text and number formatting help you focus on what matters, and are applied live on your data.
+* *Save as a governed Answer*: Your spreadsheet becomes a searchable, shareable object with security and lineage intact, never a disconnected export.
+* *Built for real datasets*: Scroll seamlessly through large result sets and switch to full-screen mode for focused analysis.
++
+For more information, see
+xref:spreadsheet.adoc[Spreadsheet].
+
+[#spotter-connector-marketplace]
+Spotter connector marketplace [.badge.badge-ga-relnotes]#GA#::
+// Mark. jira: SCAL-330286. docs jira: SCAL-330287
+// PM: Shannon
+Spotter now features a browsable catalog with more than 100 third-party connectors, making it easier than ever to discover and add third-party data integrations. Every user can browse, search, and explore available connectors, including one-click options like Slack and Web Search, plus connectors for services like Microsoft Teams that guide you through setup. Your administrator or users with the `CanManageSpotter` privilege can add and configure connectors for your organization. If you don't see a specific MCP server in the catalog, any MCP-compliant server can still be added manually. The Spotter marketplace connectors are available to all users in Spotter by selecting *Settings > Connectors*. This feature and the *Can Manage Spotter* privilege will be rolled out in the first weekly patch after the 26.10.0.cl release. For more information, see xref:spotter-connector-marketplace.adoc[].
+
+[#charts-added]
+Charts added to the new charts library [.badge.badge-ga-relnotes]#GA#::
+// Mark. jira: SCAL-299459, SCAL-299450, SCAL-299440. docs jira: SCAL-299460, SCAL-299451, SCAL-299441
+// PM: Anshul.
+The new charts library expands to add waterfall, pareto, funnel, and heatmap charts, bringing enhanced analytical flexibility and modernized styling across search, Spotter, and Liveboards. This release introduces support for multi-panel trellis and faceting modes, new multivariate axis configuration logic, and expanded customization options — including independent color controls for increment and decrement bars on Waterfall charts, refined gradient and label positioning on Heatmaps, and enhanced axis formatting on pareto charts. For more information, see xref:charts-library-new.adoc#26-10-0-cl[Changes in 26.10.0.cl].
+
+[#command-palette]
+Command palette redesign::
+// Mark. jira: SCAL-323049. docs jira: SCAL-335174
+// PM: Arpit. add screenshot. add to release notes.
+The command palette has a new, polished look and feel that introduces full support for light and dark modes, smooth open and close animations, and a cleaner layout with updated icons and filter chips. Search results now highlight matching terms for faster scanning, and improved loading and visuals make it easier to understand what's happening as you search. The keyboard shortcuts and commands have not changed. For more information, see xref:thoughtspot-homepage.adoc#command-palette[Command palette].
+
+[#faster-chart]
+Faster chart rendering for all charts in Spotter answers [.badge.badge-early-access-relnotes]#Early Access#::
+// Mark. jira: SCAL-330485. docs jira: SCAL-330486
+// PM: Anshul.
+Spotter now uses progressive rendering to display charts instantly as soon as your query returns results, rather than waiting for the chart generation to complete. An initial chart appears immediately, then automatically updates in the background with refined styling and data-aware formatting — with a subtle indicator letting you know the enhancement is in progress. Any manual adjustments you make always take priority. The result is a noticeably faster and smoother experience when exploring data with Spotter. This feature now works with token and non-token-based answers. To enable this feature, contact {support-url}. For more information, see xref:charts-agentic-progressive-rendering.adoc[].
+
+[#26-10-0-cl-analyst]
+=== For the Analyst
+
+[#liveboard-contextual]
+Liveboard contextual filtering [.badge.badge-early-access-relnotes]#Early Access#::
+// Mary. jira: SCAL-298005. docs jira: SCAL-298006
+// PM: Dilip.
+Liveboard creators can now scope filters and parameters to a specific tab or group, instead of applying them globally across the entire Liveboard. This makes it easier to build focused, information-dense Liveboards where you can analyze a specific area without inadvertently affecting unrelated visualizations. To enable this feature, contact your administrator.
++
+When a Liveboard with tab or group filters is imported into a cluster where this feature is disabled, the scoped filters are removed on import.
++
+For more information, see
+xref:liveboard-filters.adoc#contexual-filtering[Liveboard contextual filtering].
+
+[#liveboards-with]
+Liveboards with column-security rules [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira: SCAL-284082. docs jira: SCAL-284083
+// PM: Siddhant.
+The enhanced behavior of Liveboards built with column security rules is now generally available (GA). If users restricted by column security access the Liveboard, they can see and interact with the Liveboard filters and visualizations, but cannot edit the Liveboard as a whole. If such inaccessible columns are used as filters in the Liveboard, the Liveboard will no longer be blocked. Schedules now honor column security rules, and each recipient receives their own report based on their column security rule assignments.
++
+For more information, see
+xref:security-data-object.adoc#csr-liveboard[Column security rules on Liveboards].
+
+[#26-10-0-cl-data-engineer]
+=== For the Data Engineer
+
+
+[#spotter-connector-user]
+Spotter connector user group sharing [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-304864. docs jira: SCAL-304865
+// PM: Shannon.
+We've added more granular controls for sharing Spotter connectors in ThoughtSpot. Previously, if an administrator enabled a Spotter connector like Slack, it was shared with all users across all Orgs. Now, if you add a connector in the primary Org, you can choose whether to share it with certain users and groups, and it will be hidden by default from all other users and groups. You can still only add or edit connectors from the primary Org, but you can share connectors within any Org.
++
+For more information, see
+xref:spotter-connector-marketplace.adoc#sharing[Sharing a connector].
+
+[#liveboard-depedency]
+Liveboard dependency management [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira: SCAL-323877. docs jira: SCAL-323878
+// PM: Siddhant.
+Liveboard dependency management is now generally available (GA). Admin users can now delete data model columns even if they're in use on Liveboards. When a data model column that a Liveboard depends on is deleted, ThoughtSpot now detects the impact and shows you exactly what's broken instead of displaying a generic error or silently failing. For more information, see xref:liveboard.adoc#liveboard-dependency-management[Liveboard dependency management].
+
+[#writeback-for]
+Writeback for Snowflake [.badge.badge-beta-relnotes]#Beta#::
+// Mary. jira: SCAL-311902, SCAL-311849. docs jira: SCAL-311903, SCAL-311850
+// PM: Abhijit.
+Writeback with input tables allows you to create and edit tables directly in ThoughtSpot, where you can add new columns and update values. Data is saved back to your cloud data warehouse so you can use these tables across Answers and Liveboards. Currently, we support Snowflake cloud data warehouses. This feature supports planning, and operational workflows, removing the need for spreadsheets or manual uploads. Only users with edit permissions can make changes, and all edits are tracked for governance. To enable this feature, contact {support-url}.
++
+For more information, see
+xref:writeback.adoc[Writeback].
+
+[#muze-studio]
+Muze Studio AI [.badge.badge-beta-relnotes]#Beta#::
+// Mark. jira: SCAL-325477, docs jira: SCAL-325478
+// PM: Anshul. confirm whether Muze or Muze Studio.
+Muze Studio now includes an AI chat assistant that lets you build and refine custom charts using natural language. Simply describe the visualization you want, or ask follow-up questions to iterate on it, and the AI generates the configuration for you directly inside the Muze Studio editor. A built-in "Show work" timeline lets you trace each step the AI took, giving you full visibility into how your chart was constructed. To enable this feature, contact {support-url}. For more information, see xref:chart-create.adoc#ai-chat[Use AI chat to create and refine charts].
+
+[#publishing-from]
+Publishing from object lists [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira: SCAL-321926. docs jira: SCAL-333386
+// PM: Sejal
+Publishing, and publishing from object lists are now generally available (GA). You can now publish, unpublish, and manage the publishing state of Answers, Liveboards, and Models directly from the list page view without having to open each object individually.
++
+The *Publish*, *Unpublish*, and *Manage publishing* options are available in the row-level action menu on the Answers, Liveboards, and Data Workspace list pages. The publish and unpublish options allow you to select target Orgs, handle dependents, and confirm the action.
++
+Publishing is a multi-Org feature. These actions are only visible in multi-Org environments where object publishing is enabled. You must be in the primary Org and be a cluster administrator to see the publish and unpublish actions.
++
+For Models specifically, the publish action is not available for objects authored by a superuser or system user.
++
+For more information about publishing objects across Orgs, see xref:publishing.adoc[Publishing objects between Orgs].
+
+
+[#connection-level]
+Connection-level query timeout [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-263005. docs jira: SCAL-334887
+// PM: Prayansh. use case.
+You can now set query timeout in the *Advanced Config* setting when you add xref:connections.adoc[Connections]. You can define how many seconds a query should run for before it automatically times out.
+
+[#user-impersonation]
+Act as user [.badge.badge-early-access-relnotes]#Early Access#::
+// Rani. jira: SCAL-325381, SCAL-325379. docs jira: SCAL-325382, SCAL-325380
+// PM: Swarnima. request image.
+ThoughtSpot administrators can now impersonate a specific user to troubleshoot issues directly, without requiring screen shares or shadow accounts. To initiate a session, the administrator first requests the user to configure their *Act as user* preferences on their profile page, where the user sets the permitted time window for impersonation. Sessions expire automatically at 60 minutes, and the administrator can end the session at any time using the *Exit session* button. The user receives email notifications when a session starts and ends. All actions taken during the session are captured in audit logs.
++
+This feature is available for customers with the xref:admin-portal-2.adoc[new Admin Portal] enabled. Administrators can enable it from *Feature Management* > *Early Access*.
++
+For more information, see xref:act-as-user.adoc[Act as user].
+
+[#databricks-metric]
+Databricks Metric Views integration [.badge.badge-early-access-relnotes]#Early Access#::
+// Naomi. jira: SCAL-313894. docs jira: SCAL-313895
+// PM: Prayansh
+Databricks Metric Views integration is now available in ThoughtSpot. This integration allows you to connect directly to Metric Views defined in Databricks and use them to automatically create Models in ThoughtSpot. You can import Metric Views, including metrics, formulas, and column metadata, and immediately use them for building Liveboards, running queries, analytics, and Spotter. Users with Can manage data privileges can manage and resync Metric Views as needed to reflect changes made in Databricks. To enable this feature, contact your administrator.
++
+For more information, see
+xref:databricks-metric-views.adoc[Integrate Databricks Metric Views].
+
+////
+[#llm-driven]
+#LLM-driven semantic integrations for formula generation# [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot now uses AI to translate external semantic definitions into ThoughtSpot formulas and Models during import, delivering higher accuracy than the previous rule-based translator, especially for complex SQL expressions that the deterministic parser could not handle. This feature is supported for Snowflake Semantic Views, Databricks Metric Views, and dbt MetricFlow imports.
+For Databricks Metric Views, you can provide the Metric View definition either by uploading a YAML file or by connecting directly to Databricks to retrieve the definition at import time.
++
+To enable this feature, contact {support-url}.
+////
+////
+[#use-llm]
+#Use LLM in dbt MetricFlow for formula conversion# [.badge.badge-beta-relnotes]#Beta#::
+// Mary. jira: SCAL-324142. docs jira: SCAL-324143
+// PM: Prayansh. - removed from 26.10 per PM.
+When importing a dbt MetricFlow semantic model from Snowflake or Databricks, ThoughtSpot now uses AI to translate metric measures and dimension expressions into ThoughtSpot formulas.
++
+
+// For more information, see xref:dbt-metricflow.adoc[Import a dbt MetricFlow model].
+// For more information, see xref:dbt-metricflow.adoc[Import a dbt MetricFlow model].
+////
+[#data-workspace]
+Data workspace page [.badge.badge-ga-relnotes]#GA#::
+// Mary. jira: SCAL-309506, docs jira: SCAL-309507
+// PM: Prayansh
+The new Data workspace page is now generally available (GA). It now uses a modernized object table, making it easier to find, filter, and manage your data objects in one place.
++
+For more information, see xref:data-workspace.adoc[Data workspace].
+
+[#secure-suggestions]
+Secure suggestions in saved filter values [.badge.badge-beta-relnotes]#Beta#::
+// Naomi. jira: SCAL-289352. docs jira: SCAL-289353
+// PM: Prayansh
+ThoughtSpot now enforces row-level security (RLS) on saved filter values in Answers and Liveboards. When a filter chip displays values from a column marked as *Secure Suggestions* in the data model, ThoughtSpot checks whether the current user has RLS access to those values before displaying them.
++
+When filter values are cleared due to RLS enforcement, the user still sees data, but only the rows their RLS policy permits. An empty
+filter chip on a secured column does not mean *no data*; it means the saved filter values were not applicable to this user and the RLS policy
+is the active constraint.
++
+
+To enable this feature, contact {support-url}.
+For more information on secure suggestions and RLS, see
+xref:data-modeling-suggestion-settings.adoc#secure-suggestions[Secure suggestions in saved filter values].
+
+[#object-ids]
+Object IDs in template variables [.badge.badge-beta-relnotes]#Beta#::
+
+// Naomi. jira: SCAL-318593. docs jira: SCAL-335175
+// PM: Shreyash
+You can now define object IDs for variables in TML or the API. Object IDs now support multi-tenant objects. Use object IDs in tandem with GUIDs that identify objects in TML. You can use object IDs to identify objects that you export in TML and import to other Orgs, removing the need to completely recreate objects between Orgs. For more information, see
+xref:tml-models.adoc#model[*model* in TML for Models] and xref:tml-tables.adoc#db_table[*db_table* in TML for tables].
+
+// Naomi. jira: SCAL-314932. docs jira: SCAL-314933
+// PM: Aashna. release commit marked Stretch
+[#languages]
+Language support for Polish, Romanian, Turkish, and Ukrainian [.badge.badge-ga-relnotes]#GA#::
+We have added language support for xref:keywords-pl-PL.adoc[Polish], xref:keywords-ro-RO.adoc[Romanian], xref:keywords-tr-TR.adoc[Turkish], and xref:keywords-uk-UA.adoc[Ukrainian].
+
+[#amazon-athena]
+Amazon Athena driver upgrade [.badge.badge-ga-relnotes]#GA#::
+// Naomi. jira: SCAL-318884. docs jira: SCAL-318885
+// PM: Prayansh. release notes only?
+We have upgraded the Amazon Athena driver to version 3.8.0.
++
+For more information, see xref:connections-driver-reference.adoc[Cloud data warehouse driver details for connections].
+
+[#26-8-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-10-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#26-10-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

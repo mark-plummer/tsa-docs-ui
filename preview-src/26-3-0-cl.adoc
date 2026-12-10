@@ -1,0 +1,400 @@
+= 26.3.0.cl release notes
+:page-last_updated:  Mar 2, 2026
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 26.3.0.cl release notes
+:jira:
+
+++++
+<style>
+h2#_new_navigation_and_homepage_coming_soon {
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    margin-top: -.6rem !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    padding: .4rem 1rem .1rem !important;
+    border-bottom: 0px solid #e1e1e1;
+}
+
+h2#_new_navigation_and_homepage_coming_soon::after {
+    content: " " !important;
+    display: block !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    height: 1px !important;
+    margin-top: 0px !important;
+}
+
+h4#_highlights_of_the_new_navigation_and_homepage.discrete {
+    color: #444 !important;
+    font-weight: 500 !important;
+    font-family: Optimo-Plain, sans-serif !important;
+    -ms-hyphens: none !important;
+    hyphens: none !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    margin: 1rem 0 0 !important;
+}
+
+.doc-snippet h3 {
+    color: #444;
+    font-weight: 500;
+    font-family: Optimo-Plain, sans-serif;
+    -ms-hyphens: none;
+    hyphens: none;
+    line-height: 1.3;
+    margin: 1rem 0 0;
+}
+
+.doc-snippet .sidebarblock {
+    position: relative !important;
+    /* background-color: #e1e1e1 !important; */
+    background-color: #fef19f !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.7rem !important;
+}
+
+.doc-snippet .sidebarblock::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    left: -2px !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+}
+
+.doc-snippet .sidebarblock>.content>.title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: -.3em;
+    text-align: left;
+}
+
+.doc-snippet .sidebarblock>.content>.title:not(.discrete)::after {
+    content: " ";
+    display: block;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9));
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%);
+    height: 1px;
+    margin-top: 0px;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-home .admonitionblock td.icon {
+    padding-left: .1rem;
+    margin-top: 0 !important;
+}
+
+.doc-home .admonitionblock {
+    margin-top: 1rem;
+}
+
+.doc .admonitionblock > table {
+    background-color: #fff3e2 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    border-left: 0 !important;
+    height: 52px !important;
+    width: 90% !important;
+    display: table !important;
+}
+
+.doc-home .admonitionblock > table > tbody,
+.doc-home .admonitionblock > table > tbody > tr > td {
+    padding-left: 2px !important;
+    /* display: block !important; */
+}
+
+.doc-home .admonitionblock>table>tbody>tr {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-snippet i.fac {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 5px;
+}
+
+i.fa.icon-announce {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 50px;
+}
+
+.doc-snippet .admonitionblock td.icon-announce i::before {
+    background: no-repeat;
+    content: "";
+    margin-top: -10px;
+    margin-left: 10px;
+    margin-right: -3px;
+    display: block;
+    height: 18px;
+    width: 18px;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+
+.doc-home .admonitionblock.announce td.content::before, .doc-snippet .admonitionblock.announce td.content::before, .doc .admonitionblock.announce td.content::before {
+    color: #00aeef;
+}
+
+.doc-snippet .admonitionblock td.content::before {
+    font-weight: 500;
+    content: "" !important;
+}
+
+.doc-snippet .admonitionblock td.content>:first-child {
+    margin-top: 1px;
+}
+
+.doc-home .admonitionblock td.icon i::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    vertical-align: middle !important;
+    padding-left: 25px !important;
+}
+
+i.fa.icon-announce::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    /* background: no-repeat; */
+    content: "";
+    margin-top: -19px !important;
+    margin-left: 10px !important;
+    margin-right: -3px !important;
+    display: block;
+    height: 29px !important;
+    width: 33px !important;
+}
+
+.doc .admonitionblock>announce-table>tbody>tr>td {
+    padding-left: 2px;
+}
+
+.doc-snippet table.wide_table, td, th {
+    border: none !important;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+</style>
+++++
+
+These new and enhanced features of ThoughtSpot Cloud were released in March 2026.
+
+== ThoughtSpot Cloud 26.3.0.cl
+
+The latest release of ThoughtSpot Cloud contains several new and enhanced features.
+
+[#26-3-0-cl-business-user]
+=== For the Business User
+
+// Naomi – jira: SCAL-265718. docs jira: SCAL-265719
+// PM: Anshul Mehta
+[#kpi-chart]
+KPI chart settings [.badge.badge-early-access-relnotes]#Early Access#::
+ThoughtSpot introduces more granular controls for KPI charts. You can now:
++
+--
+* Decide how missing dates are displayed (as gaps, ignored, or treated as 0).
+* Specify whether to show or hide the current date, previous date, and previous value.
+
+* Abbreviate previous month (PM) or previous quarter (PQ).
+
+* Specify whether the measure’s increase or decrease is positive or negative.
+--
++
+To enable this feature, contact your administrator. For more information, see
+xref:chart-kpi.adoc#advanced[KPI charts].
+
+// Mary – jira: SCAL-244743. docs jira: SCAL-294280
+// PM: Siddhant
+[#improved-experience]
+Improved experience for Liveboard downloads and schedules [.badge.badge-early-access-relnotes]#Early Access#::
+
+ThoughtSpot introduces an improved experience for Liveboard downloads and schedules:
+
+* When you select *Download*, you can now select CSV and XLSX in addition to PDF. When you select CSV or XLSX, you can choose which visualizations to download and a bulk download of the Liveboard data is triggered instead of a static image.
+* When you select *Schedule*, you can now select specific visualizations to include in the scheduled email attachment as CSV or XLSX files.
++
+To enable this feature, contact your administrator. For more information, see xref:liveboard-download.adoc[] and xref:liveboard-schedule.adoc[Schedule a Liveboard job].
+
+
+// Mark. jira: SCAL-260580. docs jira: SCAL-269159
+// PM: Manan? Vaibhav?
+[#enhanced-dynamic]
+Enhanced dynamic parameters in charts [.badge.badge-ga-relnotes]#GA#::
+Enhanced dynamic parameters are now generally available (GA) and on by default. You can use any parameter from an axis or column name of a chart in the title or description of the Answer which contains that chart. A parameter used in the title or description always displays the value of the same parameter used in the chart itself.
++
+For more information, see
+xref:charts.adoc#parameters[Parameters in axis and column names of charts and tables].
+
+// Mark. jira: SCAL-271016. docs jira: SCAL-271017
+// PM: Manan/Anshul
+[#improved-chart]
+Improved chart recommendations [.badge.badge-ga-relnotes]#GA#::
+
+Improved chart recommendations are now generally available (GA) and on by default. When you search, ThoughtSpot can automatically suggest a chart type based on your search query. The following capabilities are improved:
+
+* When you submit a query for the first time, ThoughtSpot analyzes the data and automatically selects the most appropriate chart.
+* If you modify an existing query by adding or removing fields, ThoughtSpot retains the existing chart type unless it is forced to change.
+* When you drill down into data, ThoughtSpot maintains the current chart type whenever possible.
++
+For more information, see
+xref:charts.adoc#chart-recs[Improved chart recommendations].
+
+
+
+
+[#26-3-0-cl-analyst]
+=== For the Analyst
+
+// Rani. jira: SCAL-230831. docs jira: SCAL-230835
+// PM: Akshat
+[#add-user]
+Add user-defined ID (object ID) in TML [.badge.badge-ga-relnotes]#GA#::
+You can now manage content across multiple Orgs without having to manually change the GUID of an object each time you move it between Orgs. You can directly add or edit an object ID in the TML of an Answer, table, Model, Liveboard, or View.
++
+For more information, see
+xref:tml.adoc#object-id[Object ID in TML files].
+
+[#26-3-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Mary. jira: SCAL-286048. docs jira: SCAL-286049
+// PM: Sidharth
+[#admin-settings]
+Admin settings [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot introduces a new and improved user experience for Administration. Administration is now part of the left navigation panel.
+
+// Naomi. jira: SCAL-280966. docs jira: SCAL-280967
+// PM: Mayur. release notes only!
+[#rename-sage]
+Rename Sage privilege to Spotter [.badge.badge-ga-relnotes]#GA#::
+We have renamed the privilege that grants users access to Spotter, previously *Can preview thoughtspot sage*, to *Can use Spotter* across all user and group management interfaces.
++
+To maintain consistency and avoid disrupting existing Role-Based Access Control (RBAC) setups, ThoughtSpot will not automatically rename existing system-generated roles. For customers already using RBAC, the role named *Can preview thoughtspot sage* will remain the same, even though the underlying privilege it grants has been renamed to CAN_USE_SPOTTER. ThoughtSpot recommends that administrators create a new role to align with the new *Can use Spotter* privilege.
++
+As we continue the phased removal of Sage components from the product, we strongly encourage all remaining Sage users to upgrade to the Spotter AI experience.
++
+For more information, see xref:spotter-enable.adoc#privilege[Enabling Spotter].
+
+
+// Naomi. jira: SCAL-263976. docs jira: SCAL-281408
+// PM: Sejal, Anant
+[#spotter-coaching]
+Spotter coaching access [.badge.badge-ga-relnotes]#GA#::
+You can now grant coaching access to users or groups from the Spotter-enabled Model you want them to coach. Users with Spotter coaching access on a data model can import or export associated coaching TML, as well as grant Spotter coaching access to other users or groups. Sharing Spotter coaching access is no longer restricted to data model editors. You can also grant Spotter coaching access to system-level Models like the Query Stats Model, and on published data models. Spotter coaching access does not require users to have edit access to the Model.
++
+For more information, see xref:spotter-coaching-permissions.adoc#grant[Grant Spotter coaching access].
+
+// Rani. jira: SCAL-287600. docs jira: SCAL-287601
+// PM: Shreyash Sharma
+[#object-tracking]
+Object Tracking [.badge.badge-beta-relnotes]#Beta#::
+ThoughtSpot now has a new data model, *Object Tracking*, to capture creation date, creator, last modification date, and last modifier for any supported Liveboard, Model, and Answer.
+Administrators can leverage this data model to build custom monitoring Liveboards, offering visibility into who created or modified objects and when these actions occurred.
++
+For more information, see xref:system-model.adoc[System Models, tables, and views]
+
+// Naomi. jira: SCAL-286092. docs jira: SCAL-286093
+// PM: Damian
+[#suggestion-settings]
+Suggestion settings column [.badge.badge-ga-relnotes]#GA#::
+Suggestion settings are now generally available (GA). We have added the Suggestion Settings column to Models to allow you to control data that shows in typeahead suggestions and column knowledge cards. Previously, on Models with row-level security defined, you would see suggested names of data that you could not access in typeahead suggestions or in column knowledge cards.
++
+For example, if you only had access to data in California, you could see that data for Texas existed, although you could not access the data. Set the Suggestion Settings column as *Secure Suggestions* to ensure users never see references to data they shouldn't be able to access. To enable this feature, contact {support-url}.
++
+For more information, see
+xref:data-modeling-suggestion-settings.adoc[Suggestion settings].
+
+// Mary. jira: SCAL-287376, SCAL-282499. docs jira: SCAL-287377, SCAL-270663, SCAL-282500, SCAL-284624
+// PM: Damian
+[#column-level]
+Column-level property for strict indexing and disabling typeahead [.badge.badge-ga-relnotes]#GA#::
+Column-level properties for strict indexing and disabling typeahead are now generally available (GA). To enable this feature, contact {support-url}.
++
+For more information, see xref:security-data-object.adoc#csr[Column security rules].
+
+// Mary. jira: SCAL-281407. docs jira: SCAL-281408
+// PM: Sejal.
+[#publishing-coaching]
+Publishing coaching to Orgs [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports publishing Spotter coaching to Orgs. In addition to Org admins, now non-admin users with Spotter coaching management access on published data models in secondary Orgs can provide coaching access permissions to other users. You can import and export coaching TML and share the data model with other users. Previously, coaching was Org-specific. Coaching changes made in the primary Org are synced with the secondary Orgs where the Model is published. to enable the publishing feature, contact your administrator.
++
+For more information, see xref:publishing.adoc[].
+
+// Rani. jira: SCAL-279485. docs jira: SCAL-279486
+// PM: Sidharth Misra
+[#delete-subobjects]
+Delete subobjects in Collections [.badge.badge-ga-relnotes]#GA#::
+To reduce the risk of accidental data loss while deleting objects from a Collection, ThoughtSpot now has an additional step to the deletion process. If you choose to delete the objects along with or without the Collection, you must explicitly type the word DELETE (in all caps) to confirm the action. If you do not type DELETE exactly as required, the deletion will not proceed.
++
+For more information, see xref:collections.adoc[Collections].
+
+// Mary. jira: SCAL-268026. docs jira: SCAL-291455
+// PM: Damian
+[#support-for]
+Support for formula variables in query generation [.badge.badge-ga-relnotes]#GA#::
+The use of formula variables in query generation is now generally available (GA) and on by default. Formula variables can be of any data type that ThoughtSpot supports, and can be associated with a single value or list of values. Formula variables created in the primary Org can be shared with other Orgs. A formula variable created in a non-primary Org is only visible in that Org.
++
+For more information, see
+xref:formula-reference.adoc#formula-variables[Formula variables].
+
+[#26-3-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-3-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+[#26-3-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

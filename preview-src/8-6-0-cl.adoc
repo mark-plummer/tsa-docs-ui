@@ -1,0 +1,82 @@
+= 8.6.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 8.6.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in August 2022.
+
+== ThoughtSpot Cloud 8.6.0.cl
+
+[#8-6-0-cl-analyst]
+=== For the Analyst
+[#new-liveboard]
+New Liveboard experience [.badge.badge-ga-relnotes]#GA#::
+The xref:liveboard-experience-new.adoc[new Liveboard experience] is now GA and on by default. It contains multiple new features and feature enhancements.
+It is part of ThoughtSpot's move to a new stack.
+To learn how to manage its enablement, refer to xref:liveboard-experience-new.adoc[].
++
+The new Liveboard experience contains the following new features:
+
+include::partial$new-liveboard-experience-features.adoc[]
+
+include::partial$new-liveboard-experience-deprecations.adoc[]
+[#tml-import]
+TML import improvements [.badge.badge-ga-relnotes]#GA#::
+You can now import xref:tml.adoc[TML] files that contain certain errors. During the import process, ThoughtSpot removes the part of the object that contains errors, and allows you to import the rest of the object. These errors include the following:
++
+--
+* Some Liveboard visualizations contain errors, but the overall Liveboard is valid: ThoughtSpot removes the visualizations that contain errors and imports the Liveboard.
+* Some Liveboard filters contain errors, but the overall Liveboard is valid: ThoughtSpot removes the filters that contain errors and imports the Liveboard.
+* Destination tables for some joins in a table do not exist, but the overall table is valid: ThoughtSpot removes the joins that do not have destination tables and imports the table.
+--
++
+Refer to xref:scriptability.adoc#migrate-object[Migrate an object].
+
+
+[#8-6-0-cl-business-user]
+=== For the Business User
+[#discoverable-answers]
+Discoverable Answers and Liveboards [.badge.badge-beta-relnotes]#Beta#:: You can now make content easily available to your team members when you save or share an Answer or Liveboard. Use the *Make this [Answer | Liveboard] discoverable* checkbox that appears when you save or share an Answer or Liveboard to grant _view_ access to your teammates. Any user who has access to the underlying data source (Worksheet, table, view), and is part of the same user group as the author of the content, will be able to  discover and access the Answer or Liveboard in *Search Answers*. +
+Select this checkbox to publish your content in the list of relevant results when a teammate uses the *Search Answers* feature, or deselect to keep your content private.
+[#delete-objects]
+Delete objects from home page [.badge.badge-ga-relnotes]#GA#:: You can now delete Answers and Liveboards directly from the list on the home page, as well as from the *Answers* and *Liveboards* tabs. To delete an Answer or Liveboard from the home page, scroll down the list or search tags and author name to select the object name. After selecting the checkbox to the left of the object name, click the *Delete* button that appears. +
+//Note: you will see a warning when you delete an object with dependents.
+[#choose-sources]
+Choose sources limitation [.badge.badge-ga-relnotes]#GA#::
+You can no longer select more than 100 data sources to search on when searching data. This maximum of 100 sources improves performance and limits timeouts due to the selection of too many sources.
+[#data-panel]
+Data panel multi-word search [.badge.badge-ga-relnotes]#GA#:: In the data panel search bar, you can now search text and a list of columns separated by one of the following delimiters: comma (*,*), period (*.*), backslash (*\*), dash (*-*), underscore (*_*), or space. If all of your search words find a match with column name words then it is considered as a match.
+
+[#8-6-0-cl-data-engineer]
+=== For the Data Engineer
+
+[#dbt-improvements]
+Integration with dbt improvements [.badge.badge-ga-relnotes]#GA#::
+This release includes the following improvements to the dbt integration:
+* Integration with dbt for Databricks connections
+* Import of multiple folders at a time
+* Import of a single table within a folder
+* Support for joins across multiple folders
+
+[#connections-denodo]
+Denodo for Connections [.badge.badge-ga-relnotes]#GA#::
+Denodo is now supported as a connection. See xref:connections-denodo.adoc[Denodo].
+
+[#tags]
+Edit tags from the Data workspace [.badge.badge-ga-relnotes]#GA#::
+You can now edit tags for tables, Worksheets, views, and SQL views from the Data workspace home page. Refer to xref:tags.adoc#data-workspace-create[Use tags to organize].
+
+[#8-6-0-cl-it-ops-engineer]
+=== For the IT Ops Engineer
+
+[#private-link]
+AWS PrivateLink between ThoughtSpot Cloud and your Denodo data warehouse [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports AWS PrivateLink for Denodo connections. ThoughtSpot encrypts all your data by default. For an additional layer of security and network reliability, you can use an AWS PrivateLink.
++
+See xref:connections-denodo-private-link.adoc[Enabling an AWS PrivateLink between ThoughtSpot Cloud and your Denodo data warehouse].
+
+[#8-6-0-cl-developer]
+=== For the Developer
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

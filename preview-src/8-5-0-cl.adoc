@@ -1,0 +1,115 @@
+= 8.5.0.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 8.5.0.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in July 2022.
+
+== ThoughtSpot Cloud 8.5.0.cl
+
+[#8-5-0-cl-analyst]
+=== For the Analyst
+[#table-formatting]
+Table formatting for downloaded tables [.badge.badge-ga-relnotes]#GA#::
+When you download a table in `XLSX` format, the downloaded table now shows the same column width and date formatting as the table in ThoughtSpot. Refer to xref:search-download.adoc#table-formatting[Download your search].
+[#discoverable-liveboard]
+Discoverable Liveboard edit button [.badge.badge-ga-relnotes]#GA#::
+The *Edit* button for Liveboards in the xref:liveboard-experience-new.adoc[new Liveboard experience] is now more discoverable. We moved it out of the more menu image:icon-more-10px.png[more menu icon] and into the main Liveboard menu. It is now at the upper right of the Liveboard.
+
+[#8-5-0-cl-business-user]
+=== For the Business User
+[#threshold-based]
+Threshold-based alerts for KPI charts [.badge.badge-beta-relnotes]#Beta#::
+You can now use the Monitor feature to receive alerts when your KPI satisfies a given threshold condition. For example, create a condition to receive an alert when your Sales KPI becomes `greater than 200,000`, or when your KPI for Sales weekly `increases by 2%`. For more information, see xref:monitor-alert-threshold.adoc[Create a threshold-based alert].
++
+This feature is in beta and off by default. To enable threshold-based alerts, contact {support-url}.
+[#make-content]
+Make content discoverable [.badge.badge-beta-relnotes]#Beta#::
+You can now make content easily available to your team members when you save or share an Answer or Liveboard. Use the *Make this [Answer | Liveboard] discoverable* checkbox that appears when you save or share an Answer or Liveboard to grant _view_ access to your teammates. Any user who has access to underlying data source (Worksheet, table, view) and is part of the same user group as the author of the content, will be able to  discover and access the Answer in *Search Answers*. +
+Select this checkbox to publish your content in the list of relevant results when a teammate uses the *Search Answers* feature, or deselect to keep your content private.
+
+[#improved-usage]
+Improved usage-based ranking of date columns in Search [.badge.badge-ga-relnotes]#GA#::
+
+To help you construct Answers based on the most relevant time data, ThoughtSpot now supports session-level ranking of Date columns in Search. For example, when you add a date column such as `promotion date` to your search, then the `promotion date` column rises to the top of Search completion suggestions for the duration of your session. Any time keywords you add to your search, such as `monthly`, will automatically filter based on the `promotion date` column, rather than `sale date`, or other possibilities.
+
+[#8-5-0-cl-data-engineer]
+=== For the Data Engineer
+
+[#data-workspace]
+Data workspace [.badge.badge-ga-relnotes]#GA#::
+The new Data workspace is now GA and on by default. It redesigns the *Data* section of the product. To access it, select *Data* from the top navigation bar. The redesign introduces several new features, such as SQL-based views, dbt integration, and SpotApps, and makes the UI more intuitive.
++
+See xref:data-workspace.adoc[Data workspace].
+
+[#sql-views]
+SQL-based views [.badge.badge-ga-relnotes]#GA#::
+SQL-based views are now GA and on by default. Users can create views based on custom SQL queries, and use those views as data sources. This type of view has the same functionality as a view based on searching your data.
++
+See xref:sql-views.adoc[SQL views].
+
+[#dbt]
+Integration with dbt [.badge.badge-ga-relnotes]#GA#::
+The dbt integration is now GA and on by default. You can provide your existing dbt models and automatically create Worksheets in ThoughtSpot that you can use to perform searches on your data. Integration with dbt is certified only for Snowflake connections in 8.5.0.cl.
++
+See xref:dbt-integration.adoc[dbt integration].
+
+////
+[#spotapps]
+SpotApps::
+SpotApps are now GA and on by default. SpotApps are ThoughtSpot's new out-of-the-box solution templates built for specific use cases and data sources. They are built on xref:tml.adoc[ThoughtSpot Modeling Language (TML)] Blocks, which are pre-built pieces of code that are easy to download and implement directly from the product.
++
+SpotApps mimic the data models of the applications they are based on, such as ServiceNow or Jira. After you connect to your data in your cloud data warehouse, ThoughtSpot maps that data to SpotApp columns, and creates pre-built but still customizable Worksheets, Answers, and Liveboards, based on your data.
++
+The following SpotApps are now available:
++
+--
+* xref:spotapps-databricks.adoc[Databricks Storage and Performance]
+* xref:spotapps-gbq.adoc[GBQ Performance and Consumption]
+* xref:spotapps-google-analytics.adoc[Google Analytics]
+* xref:spotapps-hubspot.adoc[HubSpot Email Marketing]
+* xref:spotapps-jira-issue.adoc[Jira Issue Management]
+* xref:spotapps-jira-sprint.adoc[Jira Sprint Management]
+* xref:spotapps-okta.adoc[Okta Application Management]
+* xref:spotapps-redshift.adoc[Redshift Performance and Consumption]
+* xref:spotapps-servicenow.adoc[ServiceNow Incident Management]
+* xref:spotapps-snowflake.adoc[Snowflake Performance and Consumption]
+--
++
+See xref:spotapps.adoc[SpotApps].
+////
+[#okta]
+Okta OAuth for Snowflake connections [.badge.badge-ga-relnotes]#GA#::
+You can now use Okta as your authorization server for external OAuth. For details, see xref:connections-snowflake-okta-oauth.adoc[Configure Okta OAuth for a Snowflake connection].
+
+[#external-tables]
+Query external tables [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports querying external tables in data stores, after you create these tables in your Amazon Redshift, Google BigQuery, or Snowflake environments.
++
+For more information, refer to the following articles:
+
+* xref:connections-gbq-external-tables.adoc[]
+* xref:connections-redshift-external-tables.adoc[]
+* xref:connections-snowflake-external-tables.adoc[]
+
+[#8-5-0-cl-it-ops-engineer]
+=== For the IT Ops Engineer
+
+[#private-link]
+AWS PrivateLink between ThoughtSpot Cloud and your cloud data warehouse [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports AWS PrivateLink for several new data warehouse connections. ThoughtSpot encrypts all your data by default. For an additional layer of security and network reliability, you can use an AWS PrivateLink.
+This option is now available for the following new data warehouse connections:
+* xref:connections-databricks-private-link.adoc[Databricks PrivateLink]
+* xref:connections-dremio-private-link.adoc[Dremio PrivateLink]
+* xref:connections-adw-private-link.adoc[Oracle PrivateLink]
+* xref:connections-hana-private-link.adoc[SAP HANA PrivateLink]
+* xref:connections-starburst-private-link.adoc[Starburst PrivateLink]
+* xref:connections-teradata-private-link.adoc[Teradata PrivateLink]
++
+This option was already available for xref:connections-redshift-private-link.adoc[Amazon Redshift] and xref:connections-snowflake-private-link.adoc[Snowflake].
+
+[#8-5-0-cl-developer]
+=== For the Developer
+For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].

@@ -1,0 +1,475 @@
+= 26.6.0.cl release notes
+:experimental:
+:page-last_updated: May 29, 2026
+:linkattrs:
+:page-aliases:
+:description: These release notes include information about new and enhanced features.
+:jira: SCAL-277691, SCAL-305410, SCAL-301650
+
+++++
+<style>
+h2#_new_navigation_and_homepage_coming_soon {
+    margin-left: -1rem !important;
+    margin-right: -1rem !important;
+    margin-top: -.6rem !important;
+    font-size: 18px !important;
+    text-align: left !important;
+    padding: .4rem 1rem .1rem !important;
+    border-bottom: 0px solid #e1e1e1;
+}
+
+h2#_new_navigation_and_homepage_coming_soon::after {
+    content: " " !important;
+    display: block !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    height: 1px !important;
+    margin-top: 0px !important;
+}
+
+h4#_highlights_of_the_new_navigation_and_homepage.discrete {
+    color: #444 !important;
+    font-weight: 500 !important;
+    font-family: Optimo-Plain, sans-serif !important;
+    -ms-hyphens: none !important;
+    hyphens: none !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    margin: 1rem 0 0 !important;
+}
+
+.doc-snippet h3 {
+    color: #444;
+    font-weight: 500;
+    font-family: Optimo-Plain, sans-serif;
+    -ms-hyphens: none;
+    hyphens: none;
+    line-height: 1.3;
+    margin: 1rem 0 0;
+}
+
+.doc-snippet .sidebarblock {
+    position: relative !important;
+    /* background-color: #e1e1e1 !important; */
+    background-color: #fef19f !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1.5rem !important;
+    padding-top: 0.75rem !important;
+    padding-right: 2rem !important;
+    padding-bottom: 0.75rem !important;
+    padding-left: 0.7rem !important;
+}
+
+.doc-snippet .sidebarblock::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    right: -2px !important;
+    bottom: -2px !important;
+    left: -2px !important;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9)) !important;
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%) !important;
+    z-index: -1 !important;
+    border-radius: inherit !important;
+}
+
+.doc-snippet .sidebarblock>.content>.title {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: -.3em;
+    text-align: left;
+}
+
+.doc-snippet .sidebarblock>.content>.title:not(.discrete)::after {
+    content: " ";
+    display: block;
+    background: -webkit-gradient(linear, right top, left top, color-stop(0, #fba76f), color-stop(29%, #d89af0), color-stop(67%, #99d8da), color-stop(96%, #0a6cf9));
+    background: linear-gradient(270deg, #fba76f 0, #d89af0 29%, #99d8da 67%, #0a6cf9 96%);
+    height: 1px;
+    margin-top: 0px;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-home .admonitionblock td.icon {
+    padding-left: .1rem;
+    margin-top: 0 !important;
+}
+
+.doc-home .admonitionblock {
+    margin-top: 1rem;
+}
+
+.doc .admonitionblock > table {
+    background-color: #fff3e2 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    border-left: 0 !important;
+    height: 52px !important;
+    width: 90% !important;
+    display: table !important;
+}
+
+.doc-home .admonitionblock > table > tbody,
+.doc-home .admonitionblock > table > tbody > tr > td {
+    padding-left: 2px !important;
+    /* display: block !important; */
+}
+
+.doc-home .admonitionblock>table>tbody>tr {
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+}
+
+.doc-snippet .admonitionblock td.icon {
+    padding-left: .1rem;
+    padding-top: 3px;
+}
+
+.doc-snippet i.fac {
+    -ms-hyphens: none;
+    hyphens: none;
+    font-style: normal;
+    padding-left: 5px;
+}
+
+
+.doc-snippet .admonitionblock td.icon-announce i::before {
+    background: no-repeat;
+    content: "";
+    margin-top: -10px;
+    margin-left: 10px;
+    margin-right: -3px;
+    display: block;
+    height: 18px;
+    width: 18px;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+
+.doc-home .admonitionblock.announce td.content::before, .doc-snippet .admonitionblock.announce td.content::before, .doc .admonitionblock.announce td.content::before {
+    color: #00aeef;
+}
+
+.doc-snippet .admonitionblock td.content::before {
+    font-weight: 500;
+    content: "" !important;
+}
+
+.doc-snippet .admonitionblock td.content>:first-child {
+    margin-top: 1px;
+}
+
+.doc-home .admonitionblock td.icon i::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    vertical-align: middle !important;
+    padding-left: 25px !important;
+}
+
+i.fa.icon-announce::before {
+    background-image: url(https://docs.thoughtspot.com/cloud/latest/_images/megaphone_ts.png) !important;
+    /* background: no-repeat; */
+    content: "";
+    margin-top: -19px !important;
+    margin-left: 10px !important;
+    margin-right: -3px !important;
+    display: block;
+    height: 29px !important;
+    width: 33px !important;
+}
+
+.doc .admonitionblock>announce-table>tbody>tr>td {
+    padding-left: 2px;
+}
+
+.doc-snippet table.wide_table, td, th {
+    border: none !important;
+}
+
+.doc-snippet .admonitionblock td.content {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    font-size: 14px;
+    -ms-hyphens: auto;
+    hyphens: auto;
+    line-height: 1.6;
+    min-width: 0;
+    padding: .9rem .75rem .75rem .2rem;
+    border-radius: 5px;
+}
+</style>
+++++
+ifdef::preview-docs[]
+++++
+<div class="admonitionblock announce">
+<table>
+<tbody><tr>
+<td class="icon">
+<i class="fa icon-announce" title="Announce"></i>
+</td>
+<td class="content">
+<h2 id="_new_navigation_and_homepage_coming_soon"><a class="anchor" href="#_new_navigation_and_homepage_coming_soon"></a>26.6.0.cl preview documentation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These release notes include draft information about the new and updated features in the 26.6.0.cl release.</p><br>
+<p>Each time information is added or updated we will <mark>highlight</mark> it below.</p><br><p>As new or updated feature articles are added, we will add links to them in the corresponding sections describing them.</p>
+</tr>
+</tbody></table>
+</div>
+++++
+endif::[]
+
+
+These new and enhanced features of ThoughtSpot Cloud were released in June 2026.
+
+
+[#new]
+== ThoughtSpot Cloud 26.6.0.cl
+
+[#26-6-0-cl-business-user]
+
+.ThoughtSpot Sage removal in 26.6.0.cl
+[.announce-box]
+--
+ThoughtSpot Sage is deprecated and has reached end-of-life. It is removed from ThoughtSpot in this release.
+
+All clusters currently on Sage have been automatically upgraded to Spotter 2. Your AI usage preferences — including whether AI answer generation is enabled or disabled will be retained as part of the migration. We recommend all administrators migrate to Spotter as soon as possible.
+
+For customers using the ThoughtSpot Embed SDK, ensure your SDK is updated to the latest version before upgrading to 26.6.0.cl. Refer to Deprecated and removed features for details.
+--
+
+[#26-6-0-cl-business-user]
+=== For the Business User
+
+[#spotter3]
+Spotter 3 [.badge.badge-ga-relnotes]#GA#::
+Spotter 3 is now generally available:
++
+--
+Key features:
+
+* *Data-aware intelligence*: Now securely reads the specific results of your query to write accurate insights and answer follow-up questions with full context.
+* *Insight storage and chat history*: Generates insights from your data and stores them in ThoughtSpot Cloud as your conversation history with Spotter.
+* *Data security*: Processes only the data needed to answer your question. Your data is sent to the LLM only to generate insights and is never stored or used for training.
+* *Analyst-grade reasoning*: Creates a plan, validates assumptions, and self-corrects to provide you verifiable results.
+* *Narrative insights*: Provides rich text summaries explaining why your data looks the way it does.
+* *Automatic Model selection*: Identifies and queries across multiple data models at the same time and selects the most relevant data source(s) based on your question.
+* *Integrate your tools into Spotter*: Integrate ThoughtSpot's powerful agentic analytics capabilities into your own custom AI agents using the ThoughtSpot MCP server.
+--
++
+More information:
++
+--
+- For details on the features each Spotter version supports, see xref:spotter-versions.adoc#version-comparison[Spotter versions].
+- For an overview of Spotter 3, watch the xref:spotter.adoc#spotter3-in-action[Spotter 3 introduction] video.
+- To get started with Spotter, see xref:spotter-getting-started.adoc[Getting started with Spotter].
+--
+
+// Naomi. jira: SCAL-293519, SCAL-298380. docs jira: SCAL-293521, SCAL-298381
+// PM: Aaghran
+[#spotter-csv]
+Spotter CSV upload support [.badge.badge-ga-relnotes]#GA#::
+
+You can now upload CSV files directly to Spotter, enabling ad-hoc data analysis without requiring a pre-built data model. This feature makes it faster to explore and get insights from external data files directly in the Spotter interface. Simply click the *+* icon next to the Model selection button in the search bar and select the file you plan to upload. Note that the files you upload remain only in your conversation, and are not stored in ThoughtSpot. Files persist in your conversation for up to an hour. The size limit is 5 mb per file, 10 files per message.
++
+For more information, see xref:spotter-getting-started.adoc#csv-upload[Spotter CSV upload].
+
+// Naomi. jira: SCAL-257617. docs jira: SCAL-268083
+// PM: Mayur
+[#spotter-stop]
+Spotter answer stop button [.badge.badge-ga-relnotes]#GA#::
+
+You can now stop in-progress answer generation in Spotter, giving greater control over query execution and improving the experience when you need to revise a query. For more information, see
+xref:spotter-getting-started.adoc[Getting started with Spotter].
+
+// Naomi. jira: SCAL-305012. docs jira: SCAL-305013
+// PM: Rahul PJP.
+[#spotterviz-enhance]
+SpotterViz enhancements [.badge.badge-ga-relnotes]#GA#::
+We have made the following enhancements to SpotterViz:
++
+--
+* When you create a new Liveboard and SpotterViz is enabled, the Liveboard opens in edit mode.
+* You can now drag the SpotterViz window to resize it.
+* While SpotterViz is working, you can add additional prompts.
+--
++
+For more information, see
+xref:spotter-viz.adoc[SpotterViz].
+
+// Naomi. jira: SCAL-303119. docs jira: SCAL-303120
+// PM: Dilip
+[#spotterviz-charting]
+SpotterViz charting skills [.badge.badge-ga-relnotes]#GA#::
+
+You can now make the following types of changes by prompting SpotterViz:
+
+Visual editing::: Reference and modify specific visualizations, groups, or tabs.
+Bulk formatting::: Apply changes across multiple objects simultaneously.
+Structural transformation::: Change visual representations (chart types, axes, stacking).
+Cosmetic styling::: Fine-tune colors, labels, legends, and branding.
++
+For more information, see xref:spotter-viz.adoc[SpotterViz].
+
+// Mark – jira: SCAL-289824. docs jira: SCAL-289825
+// PM: Rudram
+[#command-palette]
+Command palette [.badge.badge-early-access-relnotes]#Early Access#::
+
+You can now access anything in ThoughtSpot from a single keystroke. The command palette (kbd:[`Cmd`] + kbd:[`K`] on Mac / kbd:[`Ctrl`] + kbd:[`K`] on Windows and Linux) is a global command center that unifies navigation, search, and actions across the ThoughtSpot platform. Instead of switching between menus, list pages, and contextual controls, you can find content, trigger workflows, and navigate to any part of the product — all from one place.
++
+With the command palette, you can:
++
+--
+* Search across Liveboards, Answers, Models, and more in one place.
+* Launch a new Answer, Liveboard, or Spotter chat.
+* Jump to any section of ThoughtSpot directly, from Home to Admin settings.
+* Type your data question and send it straight to Spotter.
+* Press forward slash (/) to filter your search by Liveboards, Answers, Admin Settings, Create, Spotter, Models, Tables, and Collections.
+--
++
+To enable this feature, contact your ThoughtSpot administrator. For more information, see xref:thoughtspot-homepage.adoc#command-palette[Command palette].
+
+[#26-6-0-cl-analyst]
+=== For the Analyst
+
+// Naomi. jira: SCAL-292250, SCAL-290534. docs jira: SCAL-292251
+// PM: Damian/Abhijit
+[#dynamic-values]
+Dynamic values for date type parameters [.badge.badge-ga-relnotes]#GA#::
+You can now configure dynamic date type parameters when creating parameters, meaning that you can specify a dynamic rule like "start of current month", which updates with the current date rather than remaining static (for example, "June 14th"). For more information, see xref:parameters-create.adoc[Creating parameters].
+
+// Mark. jira: SCAL-300025. docs jira: SCAL-300026
+// PM: Rudram
+[#models-in]
+Models in object search [.badge.badge-beta-relnotes]#Beta#::
+Models are now fully discoverable through ThoughtSpot's unified search. Whether you're using the global search bar or the search results page, Models appear alongside Answers and Liveboards — making it faster and easier to find the data foundation your analyses are built on.
++
+Models are indexed alongside Answers and Liveboards. When you search for a term, relevant Models surface in both the inline suggestions and the full results page, identified by a distinct icon. You can use the same filters you already use for other object types — such as author, creation date, and object type — to narrow results down to the Model you need. To enable this feature, contact {support-url}.
+
+// Mary. jira: SCAL-295148. docs jira: SCAL-295149
+// PM: Siddhant
+[#centralized-filter]
+Centralized filter window [.badge.badge-ga-relnotes]#GA#::
+The centralized filter window is now generally available (GA). This feature introduces a single, unified interface for managing all Liveboard filters. Users can use this to view, update, and apply multiple filters at once, rather than interacting with each filter individually. This feature supports bulk filter changes, clear and reset actions, and provides a streamlined workflow for complex analyses. This improves efficiency, especially when working with Liveboards containing many filters or when users need to adjust several dimensions simultaneously. For more information, see xref:liveboard-filters.adoc[Centralized filter window].
+
+[#send-now]
+Send now option in scheduling [.badge.badge-ga-relnotes]#GA#::
+The option to send Liveboard schedule emails immediately is now generally available (GA). Unlike recurring schedules, you can now trigger immediate delivery for a one-time email or send an existing schedule instantly without altering its cadence.
++
+For more information, see xref:liveboard-schedule.adoc#scheduling_a_liveboard[Scheduling a Liveboard].
+// Rani. jira: SCAL-248908. docs jira: SCAL-301650.
+// PM: Siddhant.
+
+// Naomi. jira: SCAL-313046
+[#deprecation-of]
+Deprecation of auto-generated business terms [.badge.badge-ga-relnotes]#GA#:: We are deprecating the process of adding business terms directly from a conversation. Starting in 26.8.0.cl, the only way to add a business term to coaching will be from the Business terms tab in the Memory sources page.
+
+[#time-zone]
+Time zone-aware keywords [.badge.badge-early-access]#Early Access#::
+Time zone-aware keywords ensure that relative date filters in ThoughtSpot — like "today," "yesterday," and "last 7 days" — always reflect the correct time for each user, no matter where they are in the world. This ensures that all searches, Liveboards, and dashboards automatically show time-based data that matches local business hours. To enable this feature, contact your ThoughtSpot administrator. If your administrator needs assistance, they can contact {support-url}. For more information, see xref:keywords.adoc#time-zone-keywords[Time-zone aware keywords].
+
+[#26-6-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi. jira: SCAL-293535, SCAL-302617. docs jira: SCAL-293536, SCAL-303390
+// PM: Aaghran
+[#spotter-instructions]
+Spotter instructions [.badge.badge-ga-relnotes]#GA#::
+Administrators and Org administrators can now configure instructions at the agent level to customize how Spotter responds to queries across your organization. Spotter instructions let you tailor Spotter's behavior for specific use cases, ensuring more consistent and relevant AI-generated answers. You can use Spotter instructions to specify output defaults like format and currency, tell Spotter how to handle ambiguous queries, and set guardrails for sensitive data. For example, you can say, “If the user doesn't specify a breakdown, default to department, region, and location. Always compare year-over-year.”
++
+To configure Spotter instructions, click the gear icon in the lower left corner of your Spotter conversation and select *Spotter instructions*.
++
+For more information, see
+xref:spotter-instructions.adoc[Spotter instructions].
+
+// Naomi. jira: SCAL-286534. docs jira: SCAL-286535
+// PM: Akshat
+[#spotter-model]
+SpotterModel [.badge.badge-early-access-relnotes]#Early Access#::
+
+You can now use SpotterModel to generate comprehensive, optimized Models ready to use in your analysis. SpotterModel automates table selection, join creation, and column selection, while allowing you to review and customize each step. To enable this feature, contact your administrator.
++
+For more information, see xref:spotter-model-create.adoc[SpotterModel].
+
+// Naomi. jira: SCAL-312267
+[#asana-connector]
+Asana connector in Spotter [.badge.badge-ga-relnotes]#GA#:: Because Asana has sunset its previous MCP server, we have removed Asana as a default connector in Spotter. You can still xref:spotter-connectors.adoc#register[register Asana as a connector], but an Asana admin must first link:https://developers.asana.com/docs/integrating-with-asanas-mcp-server[create and configure an OAuth app in Asana^].
+
+// Naomi. jira: SCAL-295866. docs jira: SCAL-295867
+// PM: Anant
+[#memory-from]
+Memory from Liveboards enhancements [.badge.badge-ga-relnotes]#GA#::
+You can now reference the Status field in the Memory sources page to see whether your memory has been generated. ThoughtSpot also notifies you once the Liveboard memory is fully generated. To enable memory from Liveboards and conversations, contact your administrator. For more information, see
+xref:spotter-memory-manage.adoc[Manage memory].
+
+// Mary. jira:SCAL-299280. docs jira: SCAL-299281
+// PM: Prayansh
+
+// Naomi
+[#spotter-conversations]
+Spotter Conversations Liveboard data retention [.badge.badge-ga-relnotes]#GA#:: Beginning July 2026, in order to streamline the Spotter Conversations Liveboard with Spotter chat history, each event in the Spotter Conversations Liveboard is retained for 180 days and then automatically removed. Export any Liveboard data you need to keep (CSV or Excel) before the July 2026 cleanup. See xref:spotter-conversations-liveboard.adoc[Spotter Conversations Liveboard] and xref:spotter-data-handling.adoc[Data retention].
+
+[#spotter-semantic]
+Snowflake Semantic Views integration [.badge.badge-early-access-relnotes]#Early Access#::
+Snowflake Semantic Views integration is now available in ThoughtSpot. This integration allows you to connect directly to Semantic Views defined in Snowflake and use them to automatically create Models in ThoughtSpot. You can import Semantic Views, including metrics, formulas, and column metadata, and immediately use them for building Liveboards, running queries, and analytics. The integration supports both direct connection to Snowflake and YAML file uploads for flexibility. Administrators can manage and resync Semantic Views as needed to reflect changes made in Snowflake. To enable this feature, contact {support-url}. For more information see, xref:snowflake-semantic-integration.adoc[].
+
+// Naomi – jira: SCAL-297519. docs jira: SCAL-297520
+// PM: Prayansh
+[#connect-to]
+Connect to Iomete [.badge.badge-early-access-relnotes]#Early Access#::
+You can now connect to Iomete cloud data warehouses. To enable this feature, contact your administrator. For more information, see xref:connections-iomete.adoc[Connect to Iomete].
+[#save-and]
+Save and exit in the Connection flow [.badge.badge-ga-relnotes]#GA#::
+To save your changes without proceeding, click *Save and exit* while creating or updating a connection. ThoughtSpot will save your configuration and return you to the Connections page. You can return later to resume the process right where you left off.
+
+// Naomi. jira: SCAL-295052. docs jira: SCAL-295053
+// PM: Siddhant. add image.
+[#rolling-date]
+Rolling date filters: last period and this period [.badge.badge-ga-relnotes]#GA#::
+You can now include the current period within a date filter chip, when selecting a rolling date filter. This allows you to define a date range such as "last two months, including this month." This rolling date filters enhancement applies to both Liveboard and Answer filters.
++
+For more information, see
+xref:date-filter.adoc#this-period[Date filters].
+
+[#26-6-0-cl-wysiwyg]
+Continuous Liveboard PDF experience [.badge.badge-early-access]#Early Access#::
+The Continuous Liveboard PDF experience is in Early Access in this release. This feature eliminates page breaks and preserves the layout of the original Liveboard, ensuring the exported PDF remains true to the on-screen experience. In addition, we've reduced the scheduled Liveboard download size from 25 MB to 22 MB. To enable this feature, contact {support-url}.
+
++
+For more information, see
+xref:liveboard-download.adoc[].
+
+[#26-6-0-cl-developer]
+=== For the Developer
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
+
+[#26-6-0-cl-analyst-studio]
+=== For Analyst Studio users
+
+Analyst Studio:: For information about the new features and enhancements introduced in the latest release, refer to xref:analyst-studio-release.adoc[Analyst Studio release notes].
+
+
+
+[#26-6-0-cl-mobile]
+=== For Mobile users
+
+ThoughtSpot Mobile:: For information about the new features and enhancements introduced in the latest release, refer to https://docs.thoughtspot.com/mobile/latest[ThoughtSpot Mobile Documentation^].

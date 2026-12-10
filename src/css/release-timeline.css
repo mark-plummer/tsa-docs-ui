@@ -1,0 +1,97 @@
+/* Combined weekly + monthly release timeline (`:page-role: release-timeline`). Each month's weeklies come first and its
+   monthly release (which shipped first) closes the group. Monthly entries are a summary
+   (paragraph + bullets + link) and weekly entries are badge/text tables, so both sit in the shared date column. */
+.release-timeline .doc .sect1.release-monthly {
+  border-bottom: 1px solid var(--toc-border-color, #e1e1e1);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+}
+
+.release-timeline .doc .sect1.release-monthly:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.release-timeline .doc .sect1.release-monthly .sectionbody > :first-child {
+  margin-top: 0;
+}
+
+.release-timeline .doc .sect1.release-monthly .paragraph:last-child p {
+  margin-top: 0.75rem;
+}
+
+@media screen and (min-width: 1024px) {
+  .release-timeline .doc .sect1.release-monthly {
+    align-items: baseline;
+  }
+
+  .release-timeline .doc .sect1.release-monthly h2:not(.discrete) {
+    font-size: calc(16 / var(--rem-base) * 1rem);
+    margin-top: 0;
+  }
+
+  .release-timeline .doc .sect1.release-monthly h2:not(.discrete)::before {
+    background: #3d2894;
+    border-radius: 8px;
+    color: #fff;
+    content: "Monthly";
+    display: block;
+    font-size: 10px;
+    font-weight: var(--body-font-weight-bold);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    padding: 3px 7px;
+    width: fit-content;
+  }
+
+  .release-timeline .doc .sect1.release-monthly h2[data-version]::before {
+    content: attr(data-version);
+  }
+
+  .release-timeline .doc .sect1.release-weekly {
+    margin-top: 0.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .release-timeline .doc .sect1.release-monthly h2:not(.discrete)::before {
+    background: #8aafff;
+    color: #101828;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  [data-theme="dark"] .release-timeline .doc .sect1.release-monthly h2:not(.discrete)::before {
+    background: #8aafff;
+    color: #101828;
+  }
+}
+
+/* sort control, shown beside the feature-category filter (14-notes-weekly-filter.js) */
+.release-sort {
+  display: inline-block;
+  margin-left: 0.5rem;
+  position: relative;
+}
+
+.release-sort .notes-weekly-filter-menu {
+  top: calc(100% + 4px);
+}
+
+/* oldest first: each month opens with its monthly release, so the divider moves above it */
+.release-sort-oldest.release-timeline .doc .sect1.release-monthly {
+  border-bottom: 0;
+  border-top: 1px solid var(--toc-border-color, #e1e1e1);
+  margin-bottom: 0;
+  margin-top: 1.5rem;
+  padding-bottom: 0;
+  padding-top: 1.25rem;
+}
+
+.release-sort-oldest.release-timeline .doc .sect1.release-monthly:first-of-type {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}

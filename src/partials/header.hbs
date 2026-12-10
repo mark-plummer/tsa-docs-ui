@@ -1,2 +1,6 @@
 {{> header-scripts}}
+{{#if (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs'))}}
+{{> header-content-agentspot-docs}}
+{{else}}
 {{> header-content}}
+{{/if}}

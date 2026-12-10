@@ -1,3 +1,4 @@
+/* eslint max-len: off */
 ;(function () {
   const anim = document.querySelector('.sce #anim')
   if (!anim) return

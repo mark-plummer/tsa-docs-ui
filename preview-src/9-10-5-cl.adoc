@@ -1,0 +1,135 @@
+= 9.10.5.cl release notes
+:page-last_updated: 3/23/2021
+:experimental:
+:linkattrs:
+:page-aliases:
+:description: ThoughtSpot Cloud 9.10.5.cl release notes
+
+These new and enhanced features of ThoughtSpot Cloud were released in April 2024.
+
+== ThoughtSpot Cloud 9.10.5.cl
+
+[#9-11-0-cl-analyst]
+=== For the Analyst
+
+////
+// Naomi -- scal-177005
+Advanced conditional formatting [.badge.badge-early-access-relnotes]#Early Access#::
+Rather than simply using conditional formatting comparing a column's measures to a single value (for example, `sales > 10000`), you can now use conditional formatting to compare a column's measures to another column or to a parameter. For example, if you search for `sales this year` versus `sales last year`, you can highlight where sales this year were less than last year. You can set multiple conditional formatting rules to a single table.
+For more information, see xref:search-conditional-formatting.adoc#advanced-conditional-formatting[Advanced conditional formatting].
+////
+
+// Naomi -- scal-174127
+[#thoughtspot-sync]
+ThoughtSpot Sync for Google BigQuery [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot Sync for Google BigQuery is now on by default and available to all users. Using ThoughtSpot Sync, you can now sync data directly from an Answer or a custom SQL view, to your Google BigQuery cloud data warehouse.
+For more information, see xref:sync-gbq.adoc[Sync to Google BigQuery].
+
+// Mark -- SCAL-202002, doc jira: SCAL-179003
+[#custom-charts]
+Custom charts [.badge.badge-beta-relnotes]#Beta#::
+You can now use custom charts created outside of ThoughtSpot, including third-party chart libraries. To enable this feature, contact {support-url}. For more information, see xref:chart-custom.adoc[Custom charts].
+
+
+// Mary -- SCAL-150356
+[#custom-sets]
+Custom sets [.badge.badge-early-access-whats-new]#Early Access#::
+You can create custom sets, which can be used to classify values in a list that you can then reuse across multiple analyses. ThoughtSpot introduces custom column sets in this release. A column set is a custom group of values from a single column. For example, you can use custom sets to define regions with specific countries included or excluded. Custom sets are community objects which remain when you navigate away from the Search Data page and can be used by any user with view access to the underlying Worksheet. To enable this feature, contact {support-url}. For more information, see xref:column-sets.adoc[Custom sets].
+
+[#9-11-0-cl-business-user]
+=== For the Business User
+// Mark -- SCAL-162712, doc jira: SCAL-178264
+[#ai-highlights]
+AI Highlights [.badge.badge-early-access-relnotes]#Early Access#::
+
+With AI Highlights, you get quick insights on how top metrics have changed in your Liveboard, dramatically reducing the time to derive insights from your KPIs. To enable this feature, contact your administrator.
+For more information, see xref:liveboard-ai-highlights.adoc[AI Highlights].
+[#keywords-of]
+Keywords "of", "percentage of" [.badge.badge-beta-relnotes]#Beta#:: To enable business users to answer questions related to mix, contribution, share of, percentage, and total ratios, we added the keywords "of" and "percentage of". These keywords help answer questions such as "What is the share of a certain store’s sales as a percentage of the regional whole?" To try out this feature, enter a search phrase in the search bar containing the keyword, such as `sales percentage of store region`, and press *Go*. +
+For more information, see
+xref:formulas-keywords.adoc[Keywords: Of and Percentage of].
+
+// Naomi -- SCAL-174136, SCAL-201297
+[#collibra-integration]
+Collibra integration [.badge.badge-beta-relnotes]#Beta#::
+You can now see verification status and descriptions on tables and columns imported from Collibra. This information appears when you click on the corresponding table or column in *Search data*. Once connected, this information is visible to all users. To enable this feature, contact {support-url}.
++
+For more information, see xref:catalog-integration-collibra.adoc[Collibra integration].
+
+
+[#9-11-0-cl-data-engineer]
+=== For the Data Engineer
+
+// Naomi -- SCAL-176923, SCAL-201296
+[#mode-connector]
+Mode connector [.badge.badge-early-access-relnotes]#Early Access#:: ThoughtSpot now supports connections to Mode. Import reusable Datasets created in Mode as table extracts to leverage the full ThoughtSpot product, from Worksheet/Model creation to Search, Answer creation, and KPI monitoring. For more information, see
+Connect to Mode.
+[#click-and-drag]
+Click and drag to create joins with Models [.badge.badge-early-access-relnotes]#Early Access#::
+
+You can now create joins in your Model by clicking and dragging from one table to another. To enable the Models feature, contact your administrator. For more information, see xref:models.adoc[Create models].
+
+// Mark -- SCAL-194041
+
+[#granular-privileges]
+Granular privileges for can-manage-data [.badge.badge-beta]#Beta#::
+ThoughtSpot Role-Based Access Control (RBAC) enhances the granularity of permissions with the addition of new data management privileges. The following data control privileges have been added:
+
+* Can create/edit Connections
+* Can manage data models
+* Can manage custom calendars
+* Can upload user data
+
+RBAC is disabled by default. To enable this feature, contact {support-url}.
+// Mary -- SCAL-139496
+
+
+
+// Naomi -- SCAL-154204, SCAL-201299
+[#feedback-review]
+Feedback review [.badge.badge-ga-relnotes]#GA#::
+We made the following changes to ThoughtSpot feedback review for AI Answers:
+
+* Feedback for AI Answers is now Org-aware.
+* When you make a change to a Worksheet, ThoughtSpot now alerts you if this will affect any related query feedback. If you accept this and make the change, the feedback depending on that Worksheet is deleted.
+//* You can now import query feedback when you move information from a development cluster to a production cluster.
+
+// Naomi -- SCAL-126451
+[#sharing-dbt]
+Sharing dbt connections [.badge.badge-ga-relnotes]#GA#::
+You can now select a dbt connection and click *Share* to share the connection with other users or groups. You can select whether to allow edit access to the dbt user from the *Share connection* dialog box. For more information, see
+xref:dbt-integration.adoc#share[Share a dbt connection].
+
+// Naomi -- SCAL-180960
+[#dbt-error]
+dbt error message handling [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot displays dbt error messages that clearly describe whether the error originated in dbt or in ThoughtSpot, where the error was encountered, and what steps users should take to resolve the issue. For a list of the error messages ThoughtSpot supports, see xref:dbt-integration.adoc#error[dbt error messages].
+
+// Naomi -- SCAL-126453, SCAL-201305
+[#dbt-connections]
+dbt connections join enhancement [.badge.badge-ga-relnotes]#GA#::
+When creating a Worksheet from a dbt connection, ThoughtSpot joins the tables based on the relationships defined in the underlying .yml schema file. Now, joins between the tables will be created local to the Worksheet instead of creating a global join between the tables.
+
+// Naomi -- SCAL-164290, SCAL-201306
+[#ts-groups]
+Ts_Groups system variable [.badge.badge-ga-relnotes]#GA#::
+ThoughtSpot now supports the `ts_groups` system variable in Answer and Worksheet formulas. You can use the `ts_groups` variable for data masking, or deciding whether to display the value of a column to a user based on their group membership.
+
+// Naomi -- SCAL-178532, SCAL-201307
+[#enhancements-to]
+Enhancements to error messages for Search and Answers [.badge.badge-ga-relnotes]#GA#::
+To improve our error messaging when an error prevents data from loading, we introduced a broader classification that allows you to understand issues more clearly. You can click "Copy error details" to download and send a file to your administrators.
+
+// Doc jira: SCAL-202377
+[#answer-data]
+Answer data panel enhancements [.badge.badge-ga-relnotes]#GA#::
+Now in the new Answer data panel, you can filter as you hover on a column, _By category_ grouping by default, and display the information panel when you click a column.
+
+[#9-11-0-cl-developer]
+=== For the Developer
+
+// mark -- SCAL-194041
+[#develop-custom]
+Develop custom charts [.badge.badge-beta-relnotes]#Beta#:: Developers can now create custom charts for ThoughtSpot using the ThoughtSpot Charts SDK. To enable this feature, contact {support-url}. For more information, see xref:chart-custom.adoc[Custom charts].
+
+ThoughtSpot Embedded:: For information about the new features and enhancements introduced in this release, refer to https://developers.thoughtspot.com/docs/?pageid=whats-new[ThoughtSpot Developer Documentation^].
