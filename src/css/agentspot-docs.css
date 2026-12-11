@@ -119,11 +119,11 @@ body.agentspot-docs {
     --as-page-bg: #0f0f13;
     --as-page-gradient: linear-gradient(#16161a 0%, #0f0f13 100%);
     --as-page-glow:
-      radial-gradient(1088px 480px at 38.6% 88px, rgba(249, 196, 163, 0.38) 0%, rgba(249, 196, 163, 0.2) 32%, rgba(249, 196, 163, 0.06) 60%, rgba(0, 0, 0, 0) 88%),
-      radial-gradient(864px 384px at 52.3% 128px, rgba(247, 170, 138, 0.2) 0%, rgba(247, 170, 138, 0.07) 46%, rgba(0, 0, 0, 0) 80%),
-      radial-gradient(832px 320px at 56.8% 104px, rgba(255, 246, 239, 0.2) 0%, rgba(255, 246, 239, 0.063) 34%, rgba(0, 0, 0, 0) 68%),
-      radial-gradient(736px 288px at 65.9% 168px, rgba(251, 218, 164, 0.106) 0%, rgba(251, 218, 164, 0.035) 34%, rgba(0, 0, 0, 0) 74%),
-      radial-gradient(480px 224px at 34.1% 224px, rgba(242, 157, 126, 0.07) 0%, rgba(0, 0, 0, 0) 74%);
+      radial-gradient(1088px 480px at 256px -112px, rgba(214, 122, 84, 0.288) 0%, rgba(214, 122, 84, 0.135) 32%, rgba(214, 122, 84, 0.0297) 60%, rgba(0, 0, 0, 0) 88%),
+      radial-gradient(864px 384px at 448px -72px, rgba(247, 170, 138, 0.126) 0%, rgba(247, 170, 138, 0.0432) 46%, rgba(0, 0, 0, 0) 80%),
+      radial-gradient(832px 320px at 512px -96px, rgba(255, 246, 239, 0.063) 0%, rgba(0, 0, 0, 0) 68%),
+      radial-gradient(736px 288px at 640px -32px, rgba(198, 146, 73, 0.072) 0%, rgba(0, 0, 0, 0) 74%),
+      radial-gradient(480px 224px at 192px 24px, rgba(147, 78, 109, 0.0297) 0%, rgba(0, 0, 0, 0) 74%);
     --scrollbar-thumb-color: rgba(255, 255, 255, 0.2);
     --scrollbar_hover-thumb-color: rgba(255, 255, 255, 0.35);
     --panel-background: #1c1c21;
@@ -162,11 +162,11 @@ body.agentspot-docs {
   --as-page-bg: #0f0f13;
   --as-page-gradient: linear-gradient(#16161a 0%, #0f0f13 100%);
   --as-page-glow:
-    radial-gradient(1088px 480px at 38.6% 88px, rgba(249, 196, 163, 0.38) 0%, rgba(249, 196, 163, 0.2) 32%, rgba(249, 196, 163, 0.06) 60%, rgba(0, 0, 0, 0) 88%),
-    radial-gradient(864px 384px at 52.3% 128px, rgba(247, 170, 138, 0.2) 0%, rgba(247, 170, 138, 0.07) 46%, rgba(0, 0, 0, 0) 80%),
-    radial-gradient(832px 320px at 56.8% 104px, rgba(255, 246, 239, 0.2) 0%, rgba(255, 246, 239, 0.063) 34%, rgba(0, 0, 0, 0) 68%),
-    radial-gradient(736px 288px at 65.9% 168px, rgba(251, 218, 164, 0.106) 0%, rgba(251, 218, 164, 0.035) 34%, rgba(0, 0, 0, 0) 74%),
-    radial-gradient(480px 224px at 34.1% 224px, rgba(242, 157, 126, 0.07) 0%, rgba(0, 0, 0, 0) 74%);
+    radial-gradient(1088px 480px at 256px -112px, rgba(214, 122, 84, 0.288) 0%, rgba(214, 122, 84, 0.135) 32%, rgba(214, 122, 84, 0.0297) 60%, rgba(0, 0, 0, 0) 88%),
+    radial-gradient(864px 384px at 448px -72px, rgba(247, 170, 138, 0.126) 0%, rgba(247, 170, 138, 0.0432) 46%, rgba(0, 0, 0, 0) 80%),
+    radial-gradient(832px 320px at 512px -96px, rgba(255, 246, 239, 0.063) 0%, rgba(0, 0, 0, 0) 68%),
+    radial-gradient(736px 288px at 640px -32px, rgba(198, 146, 73, 0.072) 0%, rgba(0, 0, 0, 0) 74%),
+    radial-gradient(480px 224px at 192px 24px, rgba(147, 78, 109, 0.0297) 0%, rgba(0, 0, 0, 0) 74%);
   --scrollbar-thumb-color: rgba(255, 255, 255, 0.2);
   --scrollbar_hover-thumb-color: rgba(255, 255, 255, 0.35);
   --panel-background: #1c1c21;
@@ -633,4 +633,64 @@ body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .cont
 :root[data-theme="dark"] body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
 :root[data-theme="dark"] body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
   background-color: #d08e68;
+}
+
+/* ---------- Dated-updates headings (dark mode) ---------- */
+/* The date headings on the release-notes pages use a light blue in dark mode (release-notes-dates.css); on the
+   AgentSpot docs layouts they match the peach link colour instead. Same breakpoint as the original rule. */
+@media screen and (min-width: 1024px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs.dated-updates .doc h2:not(.discrete) {
+    color: #f9c4a3;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  :root[data-theme="dark"] body.agentspot-docs.dated-updates .doc h2:not(.discrete) {
+    color: #f9c4a3;
+  }
+}
+
+/* ---------- Dark page glow: no blur ---------- */
+/* The glow's gradients are already soft. In dark mode the 40px blur also fades the top edge of the layer to
+   transparent, which is exactly where the glow is strongest, so it came out dimmer than in the AgentSpot app. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .bg-ovals::before {
+    filter: none;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .bg-ovals::before {
+  filter: none;
+}
+
+/* ---------- Dark page gradient: fixed ---------- */
+/* Like the AgentSpot app, the dark gradient and glow stay put in the background while the page scrolls (light mode
+   keeps scrolling with the page). The layer covers the viewport, so the base gradient spans the viewport height. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .bg-ovals {
+    position: fixed;
+    background-size: 100% 100%;
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .bg-ovals {
+  position: fixed;
+  background-size: 100% 100%;
+}
+
+/* ---------- H2 rule ---------- */
+/* The line under each H2 (the shared default is a navy / cyan gradient): brightest at the left edge and fading out
+   toward the right. Light mode #ecac8f, dark mode #c6916e. */
+body.agentspot-docs .doc h2:not(.discrete)::after {
+  background: linear-gradient(90deg, #ecac8f 0%, rgba(236, 172, 143, 0) 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.agentspot-docs .doc h2:not(.discrete)::after {
+    background: linear-gradient(90deg, #c6916e 0%, rgba(198, 145, 110, 0) 100%);
+  }
+}
+
+:root[data-theme="dark"] body.agentspot-docs .doc h2:not(.discrete)::after {
+  background: linear-gradient(90deg, #c6916e 0%, rgba(198, 145, 110, 0) 100%);
 }
