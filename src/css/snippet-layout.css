@@ -1,8 +1,8 @@
-/* Snippet layout — no navbar, no nav, white background with a colored wash at the top. Light by default;
+/* Snippet layout — no navbar, no nav, white background. Light by default;
    snippet-dark.css switches it to the dark scheme. */
 
 :root {
-  /* Radiance glow, light: the product's wash (same layers and colors as the in-product Help), with the product's
+  /* Currently unused (the wash is disabled on the snippet page). Radiance glow, light: the product's wash (same layers and colors as the in-product Help), with the product's
      fade-out mask baked in as a final white overlay so it blends into the white page base */
   --snippet-glow-light:
     radial-gradient(58% 36% at 22% -4%, rgba(80, 220, 180, 0.043), rgba(80, 220, 180, 0.015) 44%, rgba(0, 0, 0, 0) 78%),
@@ -17,12 +17,6 @@ body.snippet {
   background: #fff;
   color: #191919;
   padding-top: 0;
-
-  /* the wash stays put while the content scrolls, like the in-product Help */
-  background-image: var(--snippet-glow-light);
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: 100% 560px;
 }
 
 body.snippet .snippet-main {

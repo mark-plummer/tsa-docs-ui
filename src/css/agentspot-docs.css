@@ -575,18 +575,18 @@ body.agentspot-docs .algolia_search_wrapper[class*="theme_docs_"].full_screen_se
 
 /* ---------- Card-link boxes ---------- */
 /* Warm tinted fill instead of the shared purplish/white default. Light: #fcf6ee (hover #f7ede2), dark: #312a28 (hover #40362f);
-   hover steps a little darker (light) / lighter (dark) so the card reads as interactive without a big colour jump. Borders: #efbba3 in light, the same colour at 50%
+   hover steps a little darker (light) / lighter (dark) so the card reads as interactive without a big colour jump. Borders: #6260b7 in light, #efbba3 at 50%
    opacity in dark, unchanged on hover. */
 body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content,
 body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content {
   background: #fcf6ee;
-  border-color: #efbba3;
+  border-color: #6260b7;
 }
 
 body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover,
 body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover {
   background: #f7ede2;
-  border-color: #efbba3;
+  border-color: #6260b7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -615,12 +615,12 @@ body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .cont
   border-color: rgba(239, 187, 163, 0.5);
 }
 
-/* Hover arrow on card-links: same accent in both themes (the shared rules in doc.css use purple #3d2894 in light mode
-   and cyan #9fe9ff in dark mode; those are still there and apply to the other layouts). To go back to them, delete the
+/* Hover arrow on card-links: #6260b7 in light mode, #d08e68 in dark mode (the shared rules in doc.css use purple
+   #3d2894 and cyan #9fe9ff; those are still there and apply to the other layouts). To go back to them, delete the
    three rules below. */
 body.agentspot-docs .doc .openblock:is(.card-link, .card-link-narrow) > .content:hover::after,
 body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .content:hover::after {
-  background-color: #d08e68;
+  background-color: #6260b7;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -680,9 +680,9 @@ body.agentspot-docs .doc .exampleblock:is(.card-link, .card-link-narrow) > .cont
 
 /* ---------- H2 rule ---------- */
 /* The line under each H2 (the shared default is a navy / cyan gradient): brightest at the left edge and fading out
-   toward the right. Light mode #ecac8f, dark mode #c6916e. */
+   toward the right. Light mode #4742a0 (matches the light-mode H1), dark mode #c6916e. */
 body.agentspot-docs .doc h2:not(.discrete)::after {
-  background: linear-gradient(90deg, #ecac8f 0%, rgba(236, 172, 143, 0) 100%);
+  background: linear-gradient(90deg, #4742a0 0%, rgba(71, 66, 160, 0) 100%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -693,4 +693,46 @@ body.agentspot-docs .doc h2:not(.discrete)::after {
 
 :root[data-theme="dark"] body.agentspot-docs .doc h2:not(.discrete)::after {
   background: linear-gradient(90deg, #c6916e 0%, rgba(198, 145, 110, 0) 100%);
+}
+
+/* ---------- Page title (H1), light mode ---------- */
+/* The shared H1 is gradient text (transparent text over a clipped navy gradient). In light mode the AgentSpot docs
+   layouts use a solid #4742a0 instead. Dark mode keeps the shared white-to-cyan gradient. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body.agentspot-docs .doc h1 {
+    background-image: none;
+    color: #4742a0;
+  }
+}
+
+:root[data-theme="light"] body.agentspot-docs .doc h1 {
+  background-image: none;
+  color: #4742a0;
+}
+
+/* ---------- Section headings (H2-H5), light mode ---------- */
+/* #6260b7 in light mode (also the date headings on the release-notes pages) on the AgentSpot docs layouts; dark mode keeps the shared heading colour. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body.agentspot-docs .doc :is(h2, h3, h4, h5) {
+    color: #6260b7;
+  }
+}
+
+:root[data-theme="light"] body.agentspot-docs .doc :is(h2, h3, h4, h5) {
+  color: #6260b7;
+}
+
+/* ---------- Page title (H1), dark mode ---------- */
+/* The shared dark-mode H1 is gradient text (white fading to cyan). On the AgentSpot docs layouts it is solid white,
+   the colour at the left end of that gradient. The extra html / .article parts keep this above the shared rules. */
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) body.agentspot-docs.article .doc h1 {
+    background-image: none;
+    color: #fff;
+  }
+}
+
+html:root[data-theme="dark"] body.agentspot-docs.article .doc h1 {
+  background-image: none;
+  color: #fff;
 }

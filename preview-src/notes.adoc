@@ -244,25 +244,6 @@ ThoughtSpot also provides weekly updates containing bug fixes and enhancements w
 == New features and functionality
 The latest release of ThoughtSpot Cloud contains several new and enhanced features.
 
-The features described in these release notes may have one of the following statuses.
-
-[.borderless,width=88%]
-|===
-|Feature statuses
-
-|[.badge.badge-beta-relnotes]#Beta#
-
-Beta features are incomplete and may change before GA. They are enabled for select customers to collect feedback and have limited documentation. Beta features are disabled by default. Your administrator must contact {support-url} to enable them.
-
-|[.badge.badge-early-access-relnotes]#Early Access#
-
-Early Access features are complete and supported, but not yet enabled by default. You can try them before GA, with full documentation available. Early Access features are disabled by default. Refer to the feature documentation for how to enable them.
-
-|[.badge.badge-ga-relnotes]#GA#
-
-General Availability (GA) features are usually enabled by default for all customers. They are fully supported. If the GA feature is not enabled by default, the process for enabling it is noted in the documentation.
-|===
-
 [#26-8-0-cl-business-user]
 === For the Business User
 

@@ -52,12 +52,58 @@
     color: inherit !important;
   }
 
+  /* Remove the header rule/glow that prints above the page title */
+  .navbar {
+    border-bottom: 0 !important;
+  }
+
+  .navbar::before,
+  .navbar::after,
+  .subnav::before,
+  .subnav::after {
+    display: none !important;
+  }
+
+  /* Hide the "Copy page" button */
+  .copy-page {
+    display: none !important;
+  }
+
+  /* Put the horizontal rule just below the page title instead */
+  .doc h1.page {
+    border-bottom: 1px solid var(--panel-border-color, #2a2860);
+    padding-bottom: 0.5rem;
+  }
+
+  /* The header logo is white (made for the dark navbar); render it dark on white paper. */
+  .navbar-logo {
+    filter: brightness(0) !important;
+  }
+
   .navbar > :not(.navbar-brand),
   .nav-container,
   .toolbar,
   aside.toc,
   nav.pagination {
     display: none;
+  }
+
+  /*
+   * The page title uses gradient text (color: transparent + background-clip: text).
+   * Browsers don't print backgrounds by default, so the title disappears in print
+   * (and in dark mode the gradient is white on white paper). Use a solid color instead.
+   */
+  body .doc h1,
+  body .doc h1.page,
+  :root body.article .doc h1,
+  :root[data-theme="dark"] body .doc h1,
+  :root:not([data-theme="light"]) body .doc h1 {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #1b1b61 !important;
+    color: #1b1b61 !important;
   }
 
   .doc {
