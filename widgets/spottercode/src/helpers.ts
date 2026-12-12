@@ -25,6 +25,16 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   }
 });
 
+/**
+ * The panel footer already shows "You are interacting with an AI system. Responses should be reviewed.", so drop
+ * the copy the agent appends to its answers (plain or wrapped in markdown emphasis, optionally after a rule).
+ */
+export const stripDisclaimer = (text: string): string =>
+  text.replace(
+    /(?:\n\s*(?:[-*_]{3,}\s*\n)?)?\s*[*_>\s]*You are interacting with an AI system\.?\s*(?:Responses should be reviewed\.?)?[*_\s]*$/i,
+    '',
+  );
+
 /** Strips citation artefacts the model sometimes emits. */
 const cleanCitations = (text: string): string =>
   text
@@ -80,7 +90,7 @@ function enhanceCodeBlocks(html: string): string {
 
 /** Markdown from the model -> sanitised HTML. Never put model output in innerHTML any other way. */
 export function renderMarkdown(text: string): string {
-  const html = marked.parse(cleanCitations(text), { async: false }) as string;
+  const html = marked.parse(cleanCitations(stripDisclaimer(text)), { async: false }) as string;
   const sanitized = DOMPurify.sanitize(html, { ADD_ATTR: ['target', 'rel'] });
   return enhanceCodeBlocks(sanitized);
 }

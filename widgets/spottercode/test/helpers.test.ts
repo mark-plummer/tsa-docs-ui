@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { formatDuration, formatTimestamp, parseSseStream, renderMarkdown, stripMarkdown } from '../src/helpers';
+import { formatDuration, formatTimestamp, parseSseStream, renderMarkdown, stripDisclaimer, stripMarkdown } from '../src/helpers';
 import hljs from '../src/highlight';
 
 const streamOf = (...chunks: string[]): Response => {
@@ -95,5 +95,18 @@ describe('formatters', () => {
   });
   it('strips markdown for copy', () => {
     expect(stripMarkdown('# Title\n**bold** `code` [link](http://x)\n- item\n1. one')).toBe('Title\nbold code link\nitem\none');
+  });
+});
+
+describe('stripDisclaimer', () => {
+  const D = 'You are interacting with an AI system. Responses should be reviewed.';
+  it('removes a trailing disclaimer in plain, emphasised or rule-separated form', () => {
+    expect(stripDisclaimer(`Answer.\n\n${D}`)).toBe('Answer.');
+    expect(stripDisclaimer(`Answer.\n\n*${D}*\n`)).toBe('Answer.');
+    expect(stripDisclaimer(`Answer.\n\n---\n_${D}_`)).toBe('Answer.');
+  });
+  it('leaves other text alone and keeps it out of rendered HTML', () => {
+    expect(stripDisclaimer('Answer.')).toBe('Answer.');
+    expect(renderMarkdown(`Hello\n\n${D}`)).not.toContain('interacting with an AI');
   });
 });

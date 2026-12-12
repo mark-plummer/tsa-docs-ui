@@ -11,7 +11,7 @@ import {
   PANEL_MIN_WIDTH,
   TOOL_LABELS,
 } from './constants';
-import { formatDuration, formatTimestamp, stripMarkdown } from './helpers';
+import { formatDuration, formatTimestamp, stripDisclaimer, stripMarkdown } from './helpers';
 import { currentRelease, starterQuestions } from './release';
 import { loadState, saveState } from './storage';
 import type { Message } from './types';
@@ -38,7 +38,7 @@ const MsgCopyButton = ({ text }: { text: string }) => {
       className={`fa-msg-copy-btn${copied ? ' fa-msg-copy-btn--copied' : ''}`}
       aria-label="Copy response"
       onClick={() => {
-        navigator.clipboard?.writeText(stripMarkdown(text)).catch(() => {});
+        navigator.clipboard?.writeText(stripMarkdown(stripDisclaimer(text))).catch(() => {});
         clearTimeout(timer.current);
         setCopied(true);
         timer.current = setTimeout(() => setCopied(false), 1500);
@@ -419,7 +419,10 @@ export const Assistant = () => {
         >
           <div className="floating-assistant__resize-handle" onMouseDown={onResizeMouseDown} />
           <div className="floating-assistant__header">
-            <span className="floating-assistant__title">{ASSISTANT_NAME}</span>
+            <div className="floating-assistant__title-group">
+              <span className="floating-assistant__title">{ASSISTANT_NAME}</span>
+              <span className="floating-assistant__beta-badge">Beta</span>
+            </div>
             <button className="floating-assistant__close-btn" onClick={close} aria-label="Close assistant">
               <Icon name="cross" size={16} />
             </button>
@@ -537,20 +540,20 @@ export const Assistant = () => {
                         <Markdown text={msg.content} />
                         <div className="floating-assistant__feedback">
                           <button
-                            className={`fa-feedback-btn${feedbackGiven[i] === 'down' ? ' fa-feedback-btn--active' : ''}`}
-                            aria-label="Thumbs down"
-                            aria-pressed={feedbackGiven[i] === 'down'}
-                            onClick={() => giveFeedback(i, 'down', msg)}
-                          >
-                            <Icon name={feedbackGiven[i] === 'down' ? 'thumb-down-undo' : 'thumb-down'} />
-                          </button>
-                          <button
                             className={`fa-feedback-btn${feedbackGiven[i] === 'up' ? ' fa-feedback-btn--active' : ''}`}
                             aria-label="Thumbs up"
                             aria-pressed={feedbackGiven[i] === 'up'}
                             onClick={() => giveFeedback(i, 'up', msg)}
                           >
                             <Icon name={feedbackGiven[i] === 'up' ? 'thumb-up-undo' : 'thumb-up'} />
+                          </button>
+                          <button
+                            className={`fa-feedback-btn${feedbackGiven[i] === 'down' ? ' fa-feedback-btn--active' : ''}`}
+                            aria-label="Thumbs down"
+                            aria-pressed={feedbackGiven[i] === 'down'}
+                            onClick={() => giveFeedback(i, 'down', msg)}
+                          >
+                            <Icon name={feedbackGiven[i] === 'down' ? 'thumb-down-undo' : 'thumb-down'} />
                           </button>
                           <MsgCopyButton text={msg.content} />
                         </div>

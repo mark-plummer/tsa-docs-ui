@@ -93,6 +93,26 @@
     &:hover { background: var(--fa-surface); }
 }
 
+.floating-assistant__title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+// Same look as the docs' Beta badge (.badge-beta-relnotes, e.g. "Save Charts Studio code as a reusable chart type")
+.floating-assistant__beta-badge {
+    display: inline-block;
+    padding: 3px 5px;
+    border-radius: 6px;
+    background-color: #06bf7f;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: normal;
+    font-family: var(--body-font-family, system-ui, sans-serif);
+}
+
 .floating-assistant__title {
     font-size: 16px;
     font-weight: 600;
@@ -431,7 +451,7 @@
 .floating-assistant__feedback {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
     margin-top: 2px;
     min-height: 26px;
 }
@@ -563,6 +583,52 @@
         pre { background: var(--fa-bg); }
     }
     .fa-code-header { background: var(--fa-surface-hover); }
+}
+
+// Code chrome for light theme: a white card (label + Copy on the card, no dark bar) holding a bordered white code area
+:host(:not([data-theme='dark'])) {
+    .fa-code-block {
+        background: #fff;
+        padding: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px 0 rgba(25, 35, 49, 0.10);
+
+        pre {
+            background: #fff;
+            color: #1d232f;
+            border: 1px solid #eaedf2;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 12px;
+            line-height: 22px;
+            max-height: 300px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+
+            code { color: #1d232f; white-space: pre-wrap; overflow-wrap: anywhere; }
+        }
+    }
+    .fa-code-header {
+        background: transparent;
+        padding: 0 0 8px;
+        border-radius: 0;
+    }
+    .fa-code-lang { font-size: 14px; color: var(--fa-accent); }
+    .fa-code-copy { font-size: 14px; color: var(--fa-accent); &:hover { color: var(--fa-accent-hover); } }
+    .fa-code-copy--copied { color: #0d9f6e !important; }
+
+    // Syntax colours for a white background (the default palette is tuned for dark)
+    .hljs { color: #1d232f; }
+    .hljs-comment, .hljs-quote { color: #6e7781; }
+    .hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-type, .hljs-meta .hljs-keyword { color: #cf222e; }
+    .hljs-string, .hljs-regexp, .hljs-meta .hljs-string, .hljs-addition { color: #0a3069; }
+    .hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-symbol, .hljs-bullet { color: #0550ae; }
+    .hljs-title, .hljs-title.function_, .hljs-section { color: #8250df; }
+    .hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-name, .hljs-tag { color: #116329; }
+    .hljs-params, .hljs-subst { color: #1d232f; }
+    .hljs-deletion { color: #82071e; }
 }
 
 .fa-code-lang {
