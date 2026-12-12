@@ -44,6 +44,7 @@
 
   .navbar {
     background: none;
+    border-bottom: 0 !important;
     color: inherit;
     position: absolute;
   }
@@ -53,10 +54,6 @@
   }
 
   /* Remove the header rule/glow that prints above the page title */
-  .navbar {
-    border-bottom: 0 !important;
-  }
-
   .navbar::before,
   .navbar::after,
   .subnav::before,
