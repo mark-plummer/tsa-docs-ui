@@ -380,10 +380,85 @@ body {
   .mobile-controls {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.25rem;
     margin-left: auto;
     padding-right: 0.75rem;
   }
+
+  /* let the logo give up width so the extra controls fit */
+  .navbar-brand .navbar-item:first-child {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .navbar-brand .navbar-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 50px;
+    object-fit: contain;
+  }
+
+  /* nav toggle: left of the search box */
+  .navbar .navbar-search-wrapper .mobile-nav-toggle {
+    display: block;
+    width: calc(38 / var(--rem-base) * 1rem);
+    height: calc(38 / var(--rem-base) * 1rem);
+  }
+
+  /* SpotLine AI: a square icon-only button to the right of the (shortened) search box */
+  .navbar-search-wrapper .algolia_search_wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .navbar-search-wrapper .ask-ai-btn {
+    height: 38px;
+    width: 38px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .navbar-search-wrapper .ask-ai-label {
+    display: none;
+  }
+
+  /* Version menu copy in the controls */
+  .mobile-controls .page-versions {
+    margin: 0;
+    flex: none;
+  }
+
+  .mobile-controls .page-versions .version-menu-toggle {
+    font-size: calc(13 / var(--rem-base) * 1rem);
+    padding: 0.5rem 1rem 0.5rem 0.25rem;
+    white-space: nowrap;
+  }
+
+  .mobile-controls .page-versions .version-menu-toggle::after {
+    right: 0.25rem;
+    background-image: url(../img/chevron-white.svg);
+  }
+
+  .mobile-controls .page-versions .version-menu {
+    background: var(--navbar-menu-background);
+    border-color: var(--navbar-button-border-color);
+    left: auto;
+    right: 0;
+  }
+
+  .mobile-controls .page-versions .version {
+    color: var(--navbar-menu-font-color);
+  }
+
+  .mobile-controls .page-versions .version.is-missing {
+    color: var(--navbar-menu-font-color);
+    opacity: 0.5;
+  }
+}
+
+/* the toggle lives in the search row at mobile width; not shown on desktop */
+.navbar-search-wrapper .mobile-nav-toggle {
+  display: none;
 }
 
 .mobile-nav-toggle {
