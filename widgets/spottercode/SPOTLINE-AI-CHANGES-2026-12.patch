@@ -1,0 +1,244 @@
+diff --git a/widgets/spottercode/src/Assistant.tsx b/widgets/spottercode/src/Assistant.tsx
+index 06bc2b7..e32687d 100644
+--- a/widgets/spottercode/src/Assistant.tsx
++++ b/widgets/spottercode/src/Assistant.tsx
+@@ -11,7 +11,7 @@ import {
+   PANEL_MIN_WIDTH,
+   TOOL_LABELS,
+ } from './constants';
+-import { formatDuration, formatTimestamp, stripMarkdown } from './helpers';
++import { formatDuration, formatTimestamp, stripDisclaimer, stripMarkdown } from './helpers';
+ import { currentRelease, starterQuestions } from './release';
+ import { loadState, saveState } from './storage';
+ import type { Message } from './types';
+@@ -38,7 +38,7 @@ const MsgCopyButton = ({ text }: { text: string }) => {
+       className={`fa-msg-copy-btn${copied ? ' fa-msg-copy-btn--copied' : ''}`}
+       aria-label="Copy response"
+       onClick={() => {
+-        navigator.clipboard?.writeText(stripMarkdown(text)).catch(() => {});
++        navigator.clipboard?.writeText(stripMarkdown(stripDisclaimer(text))).catch(() => {});
+         clearTimeout(timer.current);
+         setCopied(true);
+         timer.current = setTimeout(() => setCopied(false), 1500);
+@@ -419,7 +419,10 @@ export const Assistant = () => {
+         >
+           <div className="floating-assistant__resize-handle" onMouseDown={onResizeMouseDown} />
+           <div className="floating-assistant__header">
+-            <span className="floating-assistant__title">{ASSISTANT_NAME}</span>
++            <div className="floating-assistant__title-group">
++              <span className="floating-assistant__title">{ASSISTANT_NAME}</span>
++              <span className="floating-assistant__beta-badge">Beta</span>
++            </div>
+             <button className="floating-assistant__close-btn" onClick={close} aria-label="Close assistant">
+               <Icon name="cross" size={16} />
+             </button>
+@@ -536,14 +539,6 @@ export const Assistant = () => {
+                         )}
+                         <Markdown text={msg.content} />
+                         <div className="floating-assistant__feedback">
+-                          <button
+-                            className={`fa-feedback-btn${feedbackGiven[i] === 'down' ? ' fa-feedback-btn--active' : ''}`}
+-                            aria-label="Thumbs down"
+-                            aria-pressed={feedbackGiven[i] === 'down'}
+-                            onClick={() => giveFeedback(i, 'down', msg)}
+-                          >
+-                            <Icon name={feedbackGiven[i] === 'down' ? 'thumb-down-undo' : 'thumb-down'} />
+-                          </button>
+                           <button
+                             className={`fa-feedback-btn${feedbackGiven[i] === 'up' ? ' fa-feedback-btn--active' : ''}`}
+                             aria-label="Thumbs up"
+@@ -552,6 +547,14 @@ export const Assistant = () => {
+                           >
+                             <Icon name={feedbackGiven[i] === 'up' ? 'thumb-up-undo' : 'thumb-up'} />
+                           </button>
++                          <button
++                            className={`fa-feedback-btn${feedbackGiven[i] === 'down' ? ' fa-feedback-btn--active' : ''}`}
++                            aria-label="Thumbs down"
++                            aria-pressed={feedbackGiven[i] === 'down'}
++                            onClick={() => giveFeedback(i, 'down', msg)}
++                          >
++                            <Icon name={feedbackGiven[i] === 'down' ? 'thumb-down-undo' : 'thumb-down'} />
++                          </button>
+                           <MsgCopyButton text={msg.content} />
+                         </div>
+                       </div>
+diff --git a/widgets/spottercode/src/helpers.ts b/widgets/spottercode/src/helpers.ts
+index 4af2f9a..fe55732 100644
+--- a/widgets/spottercode/src/helpers.ts
++++ b/widgets/spottercode/src/helpers.ts
+@@ -25,6 +25,16 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+   }
+ });
+ 
++/**
++ * The panel footer already shows "You are interacting with an AI system. Responses should be reviewed.", so drop
++ * the copy the agent appends to its answers (plain or wrapped in markdown emphasis, optionally after a rule).
++ */
++export const stripDisclaimer = (text: string): string =>
++  text.replace(
++    /(?:\n\s*(?:[-*_]{3,}\s*\n)?)?\s*[*_>\s]*You are interacting with an AI system\.?\s*(?:Responses should be reviewed\.?)?[*_\s]*$/i,
++    '',
++  );
++
+ /** Strips citation artefacts the model sometimes emits. */
+ const cleanCitations = (text: string): string =>
+   text
+@@ -80,7 +90,7 @@ function enhanceCodeBlocks(html: string): string {
+ 
+ /** Markdown from the model -> sanitised HTML. Never put model output in innerHTML any other way. */
+ export function renderMarkdown(text: string): string {
+-  const html = marked.parse(cleanCitations(text), { async: false }) as string;
++  const html = marked.parse(cleanCitations(stripDisclaimer(text)), { async: false }) as string;
+   const sanitized = DOMPurify.sanitize(html, { ADD_ATTR: ['target', 'rel'] });
+   return enhanceCodeBlocks(sanitized);
+ }
+diff --git a/widgets/spottercode/src/styles/index.scss b/widgets/spottercode/src/styles/index.scss
+index 49c9d68..fef8b79 100644
+--- a/widgets/spottercode/src/styles/index.scss
++++ b/widgets/spottercode/src/styles/index.scss
+@@ -93,6 +93,28 @@
+     &:hover { background: var(--fa-surface); }
+ }
+ 
++.floating-assistant__title-group {
++    display: flex;
++    align-items: center;
++    gap: 8px;
++}
++
++// Same look as the docs' Beta badge (.badge-beta-relnotes, e.g. "Save Charts Studio code as a reusable chart type")
++.floating-assistant__beta-badge {
++    display: inline-block;
++    padding: 3px 5px;
++    border-radius: 6px;
++    background-color: #06bf7f;
++    color: #fff;
++    font-size: 13px;
++    font-weight: 400;
++    font-style: normal;
++    line-height: 1; // same as the docs badge (.badge): 13px text, 19px tall with the 3px padding
++    text-align: center;
++    white-space: nowrap;
++    font-family: var(--body-font-family, system-ui, sans-serif);
++}
++
+ .floating-assistant__title {
+     font-size: 16px;
+     font-weight: 600;
+@@ -383,7 +405,8 @@
+         li { margin-bottom: 3px; }
+         strong { font-weight: 600; }
+         em { font-style: italic; }
+-        a { color: var(--fa-accent); text-decoration: underline; }
++        // Links use the site's own link colours (--link-font-color is defined on :root for light and dark)
++        a { color: var(--link-font-color, #3d2894); text-decoration: underline; &:hover { color: var(--link_hover-font-color, #104d92); } }
+         h1, h2, h3 { font-weight: 600; margin: 10px 0 4px; color: var(--fa-text); }
+         h1 { font-size: 15px; }
+         h2 { font-size: 14px; }
+@@ -431,7 +454,7 @@
+ .floating-assistant__feedback {
+     display: flex;
+     align-items: center;
+-    gap: 4px;
++    gap: 8px;
+     margin-top: 2px;
+     min-height: 26px;
+ }
+@@ -565,6 +588,52 @@
+     .fa-code-header { background: var(--fa-surface-hover); }
+ }
+ 
++// Code chrome for light theme: a white card (label + Copy on the card, no dark bar) holding a bordered white code area
++:host(:not([data-theme='dark'])) {
++    .fa-code-block {
++        background: #fff;
++        padding: 12px;
++        border-radius: 10px;
++        box-shadow: 0 2px 8px 0 rgba(25, 35, 49, 0.10);
++
++        pre {
++            background: #fff;
++            color: #1d232f;
++            border: 1px solid #eaedf2;
++            border-radius: 8px;
++            padding: 12px 14px;
++            font-size: 12px;
++            line-height: 22px;
++            max-height: 300px;
++            overflow-x: hidden;
++            overflow-y: auto;
++            white-space: pre-wrap;
++            overflow-wrap: anywhere;
++
++            code { color: #1d232f; white-space: pre-wrap; overflow-wrap: anywhere; }
++        }
++    }
++    .fa-code-header {
++        background: transparent;
++        padding: 0 0 8px;
++        border-radius: 0;
++    }
++    .fa-code-lang { font-size: 14px; color: var(--fa-accent); }
++    .fa-code-copy { font-size: 14px; color: var(--fa-accent); &:hover { color: var(--fa-accent-hover); } }
++    .fa-code-copy--copied { color: #0d9f6e !important; }
++
++    // Syntax colours for a white background (the default palette is tuned for dark)
++    .hljs { color: #1d232f; }
++    .hljs-comment, .hljs-quote { color: #6e7781; }
++    .hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-type, .hljs-meta .hljs-keyword { color: #cf222e; }
++    .hljs-string, .hljs-regexp, .hljs-meta .hljs-string, .hljs-addition { color: #0a3069; }
++    .hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable, .hljs-symbol, .hljs-bullet { color: #0550ae; }
++    .hljs-title, .hljs-title.function_, .hljs-section { color: #8250df; }
++    .hljs-attr, .hljs-attribute, .hljs-built_in, .hljs-name, .hljs-tag { color: #116329; }
++    .hljs-params, .hljs-subst { color: #1d232f; }
++    .hljs-deletion { color: #82071e; }
++}
++
+ .fa-code-lang {
+     font-size: 12px;
+     font-family: var(--body-font-family, system-ui, sans-serif);
+@@ -740,12 +809,14 @@
+     font-size: 11.5px;
+     color: var(--fa-text-muted);
+     text-align: center;
++    // When the disclaimer needs two lines, split it evenly instead of leaving one word alone on line 2
++    text-wrap: balance;
+     font-family: var(--body-font-family, system-ui, sans-serif);
+ 
+     a {
+-        color: var(--fa-accent);
++        color: var(--link-font-color, #3d2894);
+         text-decoration: none;
+-        &:hover { text-decoration: underline; }
++        &:hover { color: var(--link_hover-font-color, #104d92); text-decoration: underline; }
+     }
+ }
+ 
+diff --git a/widgets/spottercode/test/helpers.test.ts b/widgets/spottercode/test/helpers.test.ts
+index 97660fc..b2ec4dd 100644
+--- a/widgets/spottercode/test/helpers.test.ts
++++ b/widgets/spottercode/test/helpers.test.ts
+@@ -1,5 +1,5 @@
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+-import { formatDuration, formatTimestamp, parseSseStream, renderMarkdown, stripMarkdown } from '../src/helpers';
++import { formatDuration, formatTimestamp, parseSseStream, renderMarkdown, stripDisclaimer, stripMarkdown } from '../src/helpers';
+ import hljs from '../src/highlight';
+ 
+ const streamOf = (...chunks: string[]): Response => {
+@@ -97,3 +97,16 @@ describe('formatters', () => {
+     expect(stripMarkdown('# Title\n**bold** `code` [link](http://x)\n- item\n1. one')).toBe('Title\nbold code link\nitem\none');
+   });
+ });
++
++describe('stripDisclaimer', () => {
++  const D = 'You are interacting with an AI system. Responses should be reviewed.';
++  it('removes a trailing disclaimer in plain, emphasised or rule-separated form', () => {
++    expect(stripDisclaimer(`Answer.\n\n${D}`)).toBe('Answer.');
++    expect(stripDisclaimer(`Answer.\n\n*${D}*\n`)).toBe('Answer.');
++    expect(stripDisclaimer(`Answer.\n\n---\n_${D}_`)).toBe('Answer.');
++  });
++  it('leaves other text alone and keeps it out of rendered HTML', () => {
++    expect(stripDisclaimer('Answer.')).toBe('Answer.');
++    expect(renderMarkdown(`Hello\n\n${D}`)).not.toContain('interacting with an AI');
++  });
++});

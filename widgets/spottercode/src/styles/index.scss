@@ -109,7 +109,9 @@
     font-size: 13px;
     font-weight: 400;
     font-style: normal;
-    line-height: normal;
+    line-height: 1; // same as the docs badge (.badge): 13px text, 19px tall with the 3px padding
+    text-align: center;
+    white-space: nowrap;
     font-family: var(--body-font-family, system-ui, sans-serif);
 }
 
@@ -403,7 +405,8 @@
         li { margin-bottom: 3px; }
         strong { font-weight: 600; }
         em { font-style: italic; }
-        a { color: var(--fa-accent); text-decoration: underline; }
+        // Links use the site's own link colours (--link-font-color is defined on :root for light and dark)
+        a { color: var(--link-font-color, #3d2894); text-decoration: underline; &:hover { color: var(--link_hover-font-color, #104d92); } }
         h1, h2, h3 { font-weight: 600; margin: 10px 0 4px; color: var(--fa-text); }
         h1 { font-size: 15px; }
         h2 { font-size: 14px; }
@@ -806,12 +809,14 @@
     font-size: 11.5px;
     color: var(--fa-text-muted);
     text-align: center;
+    // When the disclaimer needs two lines, split it evenly instead of leaving one word alone on line 2
+    text-wrap: balance;
     font-family: var(--body-font-family, system-ui, sans-serif);
 
     a {
-        color: var(--fa-accent);
+        color: var(--link-font-color, #3d2894);
         text-decoration: none;
-        &:hover { text-decoration: underline; }
+        &:hover { color: var(--link_hover-font-color, #104d92); text-decoration: underline; }
     }
 }
 

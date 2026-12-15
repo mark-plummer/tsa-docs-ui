@@ -1,0 +1,127 @@
+/* SpotLine AI panel: CSS changes since Friday, Dec 11, 2026 (light mode only).
+ *
+ * Plain-CSS version of the changes in src/styles/index.scss. These rules live in the widget's Shadow DOM stylesheet,
+ * so add them to the widget's compiled CSS (or to src/styles/index.scss) -- NOT to the site's global CSS.
+ * Class names are the widget's own. Put this block AFTER the existing rules; the `:host` prefix on the code-block
+ * rules makes them win over the existing dark-bar defaults regardless of order.
+ */
+
+/* ── 1. Feedback buttons: gap 4px -> 8px (the order thumbs up, thumbs down, copy is a markup change in Assistant.tsx) ── */
+.floating-assistant__feedback {
+  gap: 8px;
+}
+
+/* ── 2. Beta badge next to the "SpotLine AI" title (same look and size as the docs' Beta badge: 37.85 x 19px) ── */
+.floating-assistant__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-assistant__beta-badge {
+  display: inline-block;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background-color: #06bf7f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--body-font-family, system-ui, sans-serif);
+}
+
+/* ── 3. Light code block: white card, label + Copy on the card, bordered white code area, wrapping, 300px max ── */
+:host .fa-code-block {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px 0 rgba(25, 35, 49, 0.1);
+}
+
+:host .fa-code-block pre {
+  background: #fff;
+  color: #1d232f;
+  border: 1px solid #eaedf2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 22px;
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:host .fa-code-block pre code {
+  color: #1d232f;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+:host .fa-code-header {
+  background: transparent;
+  padding: 0 0 8px;
+  border-radius: 0;
+}
+
+/* 14px label and Copy in the panel's primary blue (--fa-accent #2770ef, hover --fa-accent-hover #1a5fd4) */
+:host .fa-code-lang {
+  font-size: 14px;
+  color: #2770ef;
+}
+
+:host .fa-code-copy {
+  font-size: 14px;
+  color: #2770ef;
+}
+
+:host .fa-code-copy:hover {
+  color: #1a5fd4;
+}
+
+:host .fa-code-copy--copied {
+  color: #0d9f6e !important;
+}
+
+/* Syntax colours for a white background (the default palette is tuned for a dark one) */
+:host .hljs { color: #1d232f; }
+:host .hljs-comment, :host .hljs-quote { color: #6e7781; }
+:host .hljs-keyword, :host .hljs-selector-tag, :host .hljs-doctag, :host .hljs-type, :host .hljs-meta .hljs-keyword { color: #cf222e; }
+:host .hljs-string, :host .hljs-regexp, :host .hljs-meta .hljs-string, :host .hljs-addition { color: #0a3069; }
+:host .hljs-number, :host .hljs-literal, :host .hljs-variable, :host .hljs-template-variable, :host .hljs-symbol, :host .hljs-bullet { color: #0550ae; }
+:host .hljs-title, :host .hljs-title.function_, :host .hljs-section { color: #8250df; }
+:host .hljs-attr, :host .hljs-attribute, :host .hljs-built_in, :host .hljs-name, :host .hljs-tag { color: #116329; }
+:host .hljs-params, :host .hljs-subst { color: #1d232f; }
+:host .hljs-deletion { color: #82071e; }
+
+/* ── 4. Links match the site's links ──
+ * Our site defines --link-font-color / --link_hover-font-color on :root (light: #3d2894 / #104d92) and they reach into
+ * the Shadow DOM. On the other site, define those two variables, or replace them (and the fallbacks) with that site's
+ * own link colours. */
+.floating-assistant__message-text--md a {
+  color: var(--link-font-color, #3d2894);
+  text-decoration: underline;
+}
+
+.floating-assistant__message-text--md a:hover {
+  color: var(--link_hover-font-color, #104d92);
+}
+
+.floating-assistant__footer a {
+  color: var(--link-font-color, #3d2894);
+  text-decoration: none;
+}
+
+.floating-assistant__footer a:hover {
+  color: var(--link_hover-font-color, #104d92);
+  text-decoration: underline;
+}
+
+/* ── 5. Footer disclaimer: split evenly over two lines instead of leaving one word on line 2 ── */
+.floating-assistant__footer {
+  text-wrap: balance;
+}
