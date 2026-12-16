@@ -139,7 +139,7 @@ describe('selection', () => {
     p.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 10, clientY: 10 }));
     p.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, clientX: 200, clientY: 10 }));
     const cta = document.querySelector<HTMLButtonElement>('.spottercode-ask-cta')!;
-    expect(cta.textContent).toBe('Ask SpotLine AI');
+    expect(cta.textContent).toBe('Ask AI');
     cta.click();
     expect(asked).toHaveBeenCalledTimes(1);
     expect((asked.mock.calls[0][0] as CustomEvent).detail).toEqual({ quotedText: 'Body text' });

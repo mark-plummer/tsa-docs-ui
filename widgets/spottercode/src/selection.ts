@@ -68,7 +68,7 @@ export function bindSelectionCta(): () => void {
     cta.type = 'button';
     cta.className = CTA_CLASS;
     cta.style.setProperty('--sc-spark', SPARK);
-    cta.textContent = `Ask ${ASSISTANT_NAME}`;
+    cta.textContent = ASSISTANT_NAME;
     const headerBottom = parseInt(document.getElementById(HOST_ID)?.style.getPropertyValue('--sc-top') ?? '0', 10) || 0;
     cta.style.top = `${Math.max(headerBottom + 4, rect.top - 42)}px`;
     cta.style.left = `${Math.max(8, Math.min(e.clientX - 80, window.innerWidth - 180))}px`;

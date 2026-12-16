@@ -399,7 +399,7 @@ body {
   }
 
   /* nav toggle: left of the search box */
-  .navbar .navbar-search-wrapper .mobile-nav-toggle {
+  body:not(.home) .navbar .navbar-search-wrapper .mobile-nav-toggle {
     display: block;
     width: calc(38 / var(--rem-base) * 1rem);
     height: calc(38 / var(--rem-base) * 1rem);
@@ -420,6 +420,35 @@ body {
 
   .navbar-search-wrapper .ask-ai-label {
     display: none;
+  }
+
+  /* light/dark toggle: right of the SpotLine AI icon (the home page hides it, as before) */
+  body:not(.home) .navbar .navbar-search-wrapper .theme-toggle {
+    display: flex;
+    flex: none;
+  }
+
+  /* iOS Safari zooms the whole page when an input under 16px gets focus, which pushes the results off the right edge */
+  .navbar-search-wrapper .algolia_search_wrapper input[type="search"] {
+    font-size: 16px !important;
+  }
+
+  /* search box (X) and results: match the desktop look, and keep the results inside the screen width */
+  body:not(.agentspot-docs) .navbar-search-wrapper .algolia_search_wrapper.inline .clear_search {
+    width: 30px;
+    height: 30px;
+    top: 50%;
+    right: 5px;
+    background-image: url(../img/x.svg);
+  }
+
+  body:not(.agentspot-docs) .navbar .navbar-search-wrapper .algolia_search_wrapper.inline.header_algolia_search .hits_parent_container {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   /* Version menu copy in the controls */
@@ -456,8 +485,9 @@ body {
   }
 }
 
-/* the toggle lives in the search row at mobile width; not shown on desktop */
-.navbar-search-wrapper .mobile-nav-toggle {
+/* the nav toggle and theme toggle live in the search row at mobile width; not shown on desktop */
+.navbar-search-wrapper .mobile-nav-toggle,
+.navbar-search-wrapper .theme-toggle {
   display: none;
 }
 
@@ -480,10 +510,6 @@ body {
 /* Section dropdown */
 .mobile-section-dropdown {
   position: relative;
-}
-
-html.is-clipped--nav .mobile-section-dropdown {
-  display: none;
 }
 
 .mobile-section-toggle {

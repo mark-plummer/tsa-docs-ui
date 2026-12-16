@@ -4,7 +4,7 @@
       <a class="navbar-item" href="{{{site.url}}}/cloud/latest"><img src="{{{uiRootPath}}}/img/ts-docs-blue-v2.svg" alt="{{site.title}}" class="navbar-logo"></a>
       <div class="mobile-controls">
         {{!-- Mobile copy of the version menu (the desktop one lives in .navbar-menu, which is not shown at mobile width).
-              Order: version, theme, section. The SpotLine AI button stays in .navbar-search-wrapper and
+              Order: version, section. The SpotLine AI button stays in .navbar-search-wrapper and
               becomes a square icon button beside the search box. --}}
         {{#if page.versions}}
         <div class="page-versions mobile-page-versions">
@@ -18,22 +18,6 @@
           </div>
         </div>
         {{/if}}
-        <button class="theme-toggle" aria-label="Toggle dark mode">
-            <svg class="theme-icon theme-icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-            <svg class="theme-icon theme-icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-            </svg>
-          </button>
         <div class="mobile-section-dropdown">
           <button class="mobile-section-toggle" aria-expanded="false">{{#if (eq page.layout 'home')}}Home{{else}}{{page.component.title}}{{/if}}</button>
           <div class="mobile-section-menu">
@@ -78,15 +62,33 @@
             assistant in footer-scripts.hbs). Leave unset for production until the feature is ready to launch. --}}
       {{!-- Never shown on any AgentSpot layout (old or new); spottercode.js is not loaded there either. --}}
       {{#if (and env.SPOTLINE_AI (not (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs') (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index'))))}}
-      <a class="ask-ai-btn" href="#" aria-label="SpotLine AI">
+      <a class="ask-ai-btn" href="#" aria-label="Ask AI">
         <svg class="ask-ai-icon" viewBox="-0.87 0.84 20.37 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M13 4.5L15.08 8.92L19.5 11L15.08 13.08L13 17.5L10.92 13.08L6.5 11L10.92 8.92Z"/>
           <path d="M3.5 1.63L4.77 4.73L7.87 6L4.77 7.27L3.5 10.37L2.23 7.27L-0.87 6L2.23 4.73Z"/>
           <path d="M5.1 13.95L6.32 15.78L8.15 17L6.32 18.22L5.1 20.05L3.88 18.22L2.05 17L3.88 15.78Z"/>
         </svg>
-        <span class="ask-ai-label">SpotLine AI</span>
+        <span class="ask-ai-label">Ask AI</span>
       </a>
       {{/if}}
+      {{!-- Mobile light/dark toggle: right of the SpotLine AI icon in the search row (hidden on desktop, where the
+            navbar-end one is used). --}}
+      <button class="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="theme-icon theme-icon--moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon theme-icon--sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
     </div>
     <div id="topbar-nav" class="navbar-menu">
       <div class="navbar-end">

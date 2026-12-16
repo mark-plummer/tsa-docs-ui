@@ -19,7 +19,7 @@ export const API_PATHS = {
   FEEDBACK: '/agent/embed-assistant/feedback',
 } as const;
 
-export const ASSISTANT_NAME = 'SpotLine AI';
+export const ASSISTANT_NAME = 'Ask AI';
 
 export const LOADING_PHASES = [
   'Processing your request...',
