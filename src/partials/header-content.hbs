@@ -60,8 +60,9 @@
       </div> --}}
       {{!-- SpotLine AI button: off unless the site is built with SPOTLINE_AI=true (also gates the spottercode.js
             assistant in footer-scripts.hbs). Leave unset for production until the feature is ready to launch. --}}
-      {{!-- Never shown on any AgentSpot layout (old or new); spottercode.js is not loaded there either. --}}
-      {{#if (and env.SPOTLINE_AI (not (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs') (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index'))))}}
+      {{!-- Never shown on any AgentSpot or Mobile layout (Ask AI launches on Cloud and Software only); spottercode.js is
+            not loaded there either. --}}
+      {{#if (and env.SPOTLINE_AI (not (or (eq @root.page.layout 'default-agentspot-docs') (eq @root.page.layout 'default-agentspot-docs-wide') (eq @root.page.layout 'default-agentspot-docs-release-notes') (eq @root.page.layout 'home-branch-agentspot-docs') (eq @root.page.layout 'default-agentspot-no-index') (eq @root.page.layout 'default-agentspot-no-index-wide') (eq @root.page.layout 'default-agentspot-release-notes') (eq @root.page.layout 'home-branch-agentspot-no-index') (eq @root.page.layout 'default-mobile') (eq @root.page.layout 'home-branch-mobile'))))}}
       <a class="ask-ai-btn" href="#" aria-label="Ask AI">
         <svg class="ask-ai-icon" viewBox="-0.87 0.84 20.37 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M13 4.5L15.08 8.92L19.5 11L15.08 13.08L13 17.5L10.92 13.08L6.5 11L10.92 8.92Z"/>

@@ -155,11 +155,11 @@
 {{> search-scripts}}
 {{/if}}
 
-{{!-- SpotLine AI / SpotterCode assistant (widgets/spottercode). For now it is loaded only on the Cloud, Software and
-      Mobile docs layouts listed below; AgentSpot, the home page and 404 do not get it. To add it to
+{{!-- SpotLine AI / SpotterCode assistant (widgets/spottercode). For now it is loaded only on the Cloud and Software
+      docs layouts listed below; Mobile, AgentSpot, the home page and 404 do not get it. To add it to
       AgentSpot later, add the default-agentspot-docs* / home-branch-agentspot-docs layout names to this list.
       Off unless the site is built with SPOTLINE_AI=true (also gates the header button in header-content.hbs).
       Optional SPOTTERCODE_URL overrides the backend base URL (defaults to the staging worker). --}}
-{{#if (and env.SPOTLINE_AI (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3') (eq @root.page.layout 'default-cloud-release-notes') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default') (eq @root.page.layout 'default-beta') (eq @root.page.layout 'default-early-access') (eq @root.page.layout 'home-branch') (eq @root.page.layout 'default-mobile') (eq @root.page.layout 'home-branch-mobile')))}}
+{{#if (and env.SPOTLINE_AI (or (eq @root.page.layout 'default-cloud') (eq @root.page.layout 'default-cloud-no-index') (eq @root.page.layout 'default-cloud-beta') (eq @root.page.layout 'default-cloud-beta-no-index') (eq @root.page.layout 'default-cloud-early-access') (eq @root.page.layout 'default-cloud-early-access-no-index') (eq @root.page.layout 'default-cloud-early-access-spotter-3') (eq @root.page.layout 'default-cloud-spotter-3') (eq @root.page.layout 'default-cloud-release-notes') (eq @root.page.layout 'home-branch-cloud') (eq @root.page.layout 'home-branch-cloud-no-index') (eq @root.page.layout 'default') (eq @root.page.layout 'default-beta') (eq @root.page.layout 'default-early-access') (eq @root.page.layout 'home-branch')))}}
 <script defer src="{{{uiRootPath}}}/js/spottercode.js"{{#if env.SPOTTERCODE_URL}} data-base-url="{{env.SPOTTERCODE_URL}}"{{/if}}></script>
 {{/if}}
